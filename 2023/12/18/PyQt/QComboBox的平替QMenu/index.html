@@ -27,10 +27,10 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://aryagala0.github.io/images/Pyqt/QComboBox_Substitute.gif">
 <meta property="article:published_time" content="2023-12-18T10:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-12T13:53:57.285Z">
+<meta property="article:modified_time" content="2026-12-12T14:41:12.898Z">
 <meta property="article:author" content="AryaGala">
-<meta property="article:tag" content="python">
 <meta property="article:tag" content="PyQt">
+<meta property="article:tag" content="python">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://aryagala0.github.io/images/Pyqt/QComboBox_Substitute.gif">
     
@@ -366,8 +366,8 @@
     
         <span class="article-date article-meta-item">
             <i class="fa-regular fa-wrench"></i>&nbsp;
-            <span class="desktop">2026-12-12 21:53:57</span>
-            <span class="mobile">2026-12-12 21:53:57</span>
+            <span class="desktop">2026-12-12 22:41:12</span>
+            <span class="mobile">2026-12-12 22:41:12</span>
             <span class="hover-info">更新</span>
         </span>
     
@@ -405,11 +405,11 @@
             <ul>
                 
                     <li>
-                        <a href="/tags/python/">python</a>&nbsp;
+                        <a href="/tags/PyQt/">PyQt</a>&nbsp;
                     </li>
                 
                     <li>
-                        | <a href="/tags/PyQt/">PyQt</a>&nbsp;
+                        | <a href="/tags/python/">python</a>&nbsp;
                     </li>
                 
             </ul>
@@ -439,6 +439,85 @@
 <h2 id="正文📋"><a href="#正文📋" class="headerlink" title="正文📋"></a>正文📋</h2><p>实现思路是在 QPushButton 上挂载一个 QMenu，通过 <code>addAction</code> 添加菜单项并绑定槽函数；在槽函数中取得 sender 的 text，再将其设为按钮的显示文字。<br><a class="link"   target="_blank" rel="noopener" href="https://doc.qt.io/qt-5/qpushbutton.html#menu" >参考来自 <i class="fa-regular fa-arrow-up-right-from-square fa-sm"></i></a></p>
 <p><img src="/images/Pyqt/QComboBox_Substitute.gif" alt="comboBox_subtitude"></p>
 <div class="highlight-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> PySide2 <span class="keyword">import</span> QtWidgets</span><br><span class="line"><span class="keyword">import</span> sys</span><br><span class="line"><span class="keyword">from</span> functools <span class="keyword">import</span> partial</span><br><span class="line"><span class="keyword">class</span> <span class="title class_">MyFirstQtWin</span>(QtWidgets.QDialog):</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self</span>):</span><br><span class="line">        <span class="built_in">super</span>(MyFirstQtWin,self).__init__()</span><br><span class="line">        self.resize(<span class="number">250</span>,<span class="number">200</span>)</span><br><span class="line">        self.setWindowTitle(<span class="string">&quot;MyFirstQtWin&quot;</span>)</span><br><span class="line">        self._ui()</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">_ui</span>(<span class="params">self</span>):</span><br><span class="line">        self.createWidgets()</span><br><span class="line">        self.createLayouts()</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">createWidgets</span>(<span class="params">self</span>):</span><br><span class="line">        self.button=QtWidgets.QPushButton(<span class="string">&quot;button1&quot;</span>)                <span class="comment">#标题</span></span><br><span class="line">        self.menu=QtWidgets.QMenu()</span><br><span class="line">        self.menu.addAction(<span class="string">&quot;aaa&quot;</span>,self.set_button_text)             <span class="comment">#列表项目</span></span><br><span class="line">        self.menu.addAction(<span class="string">&quot;bbb&quot;</span>,self.set_button_text)</span><br><span class="line">        self.menu.addAction(<span class="string">&quot;ccc&quot;</span>,self.set_button_text)</span><br><span class="line">        self.button.setMenu(self.menu)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">createLayouts</span>(<span class="params">self</span>):</span><br><span class="line">        self.layout_outside=QtWidgets.QHBoxLayout(self)</span><br><span class="line">        self.HLayout=QtWidgets.QHBoxLayout()</span><br><span class="line">        self.HLayout.addWidget(self.button)</span><br><span class="line">        self.layout_outside.addLayout(self.HLayout)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">set_button_text</span>(<span class="params">self</span>):</span><br><span class="line">        self.button.setText(self.sender().text())           <span class="comment">#设置列表项目</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> __name__==<span class="string">&quot;__main__&quot;</span>:</span><br><span class="line">    app=QtWidgets.QApplication(sys.argv)</span><br><span class="line">    win=MyFirstQtWin()</span><br><span class="line">    win.show()</span><br><span class="line">    app.exec_()</span><br></pre></td></tr></table></figure></div>
+
+<h2 id="补充说明📌"><a href="#补充说明📌" class="headerlink" title="补充说明📌"></a>补充说明📌</h2><h3 id="为什么-QComboBox-的占位文本不生效"><a href="#为什么-QComboBox-的占位文本不生效" class="headerlink" title="为什么 QComboBox 的占位文本不生效"></a>为什么 QComboBox 的占位文本不生效</h3><p><code>QComboBox</code> 本身没有「占位文本」这个概念，它只有 <code>setPlaceholderText</code>，而这个方法只在可编辑（<code>setEditable(True)</code>）时才有意义，作用是把当前行显示成灰色提示文字。不可编辑的 QComboBox 上调用它，界面上什么都不会变，这就是当时实测没有效果的原因。</p>
+<p>如果只是想要「默认显示一个标题、点开后不选它」，QMenu 方案确实更直接；另一种做法是给 QComboBox 插入一个空项作为第一项，选中后再从列表里移除，也能达到类似效果，但维护起来比 QMenu 麻烦。</p>
+<h3 id="用-QAction-对象而不是字符串"><a href="#用-QAction-对象而不是字符串" class="headerlink" title="用 QAction 对象而不是字符串"></a>用 QAction 对象而不是字符串</h3><p>示例里 <code>addAction(&quot;aaa&quot;, self.set_button_text)</code> 传的是字符串，槽函数靠 <code>self.sender().text()</code> 反查文字。这种写法有两个隐患：菜单项文字改了以后，如果业务逻辑里硬编码判断文字，就会一起失效；文字本身也需要翻译时，<code>sender().text()</code> 拿到的已经是翻译后的文本。</p>
+<p>更稳妥的写法是先建 QAction，把真正的值放在 <code>data</code> 里：</p>
+<div class="highlight-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">createWidgets</span>(<span class="params">self</span>):</span><br><span class="line">    self.button = QtWidgets.QPushButton(<span class="string">&quot;请选择&quot;</span>)          <span class="comment">#标题</span></span><br><span class="line">    self.menu = QtWidgets.QMenu()</span><br><span class="line">    <span class="keyword">for</span> label, value <span class="keyword">in</span> [(<span class="string">&quot;aaa&quot;</span>, <span class="string">&quot;A&quot;</span>), (<span class="string">&quot;bbb&quot;</span>, <span class="string">&quot;B&quot;</span>), (<span class="string">&quot;ccc&quot;</span>, <span class="string">&quot;C&quot;</span>)]:</span><br><span class="line">        action = self.menu.addAction(label)</span><br><span class="line">        action.setData(value)                              <span class="comment">#把真实值挂在 data 上</span></span><br><span class="line">        action.triggered.connect(self.on_action_triggered)</span><br><span class="line">    self.button.setMenu(self.menu)</span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">on_action_triggered</span>(<span class="params">self</span>):</span><br><span class="line">    action = self.sender()</span><br><span class="line">    self.button.setText(action.text())                     <span class="comment">#显示文字</span></span><br><span class="line">    self.current_value = action.data()                     <span class="comment">#真实值</span></span><br></pre></td></tr></table></figure></div>
+
+<p>这样界面上显示什么、程序里用什么，两者可以分开，翻译时也不会把逻辑搞乱。</p>
+<h3 id="QMenu-弹出方式"><a href="#QMenu-弹出方式" class="headerlink" title="QMenu 弹出方式"></a>QMenu 弹出方式</h3><p>QPushButton 挂上 menu 后，默认是「点击按钮弹出菜单」，按钮本身的 <code>clicked</code> 信号不会触发。如果希望按钮点击仍然执行某个动作、菜单只在右键或长按时出现，可以改用 QToolButton：</p>
+<div class="highlight-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">self.tool_button = QtWidgets.QToolButton()</span><br><span class="line">self.tool_button.setText(<span class="string">&quot;请选择&quot;</span>)</span><br><span class="line">self.tool_button.setMenu(self.menu)</span><br><span class="line">self.tool_button.setPopupMode(QtWidgets.QToolButton.MenuButtonPopup)   <span class="comment">#左侧执行，右侧弹菜单</span></span><br><span class="line">self.tool_button.clicked.connect(self.on_button_clicked)</span><br></pre></td></tr></table></figure></div>
+
+<p><code>setPopupMode</code> 的三种取值：</p>
+<table>
+<thead>
+<tr>
+<th>取值</th>
+<th>行为</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>DelayedPopup</code></td>
+<td>长按后才弹出菜单（默认）</td>
+</tr>
+<tr>
+<td><code>MenuButtonPopup</code></td>
+<td>按钮分两块，主体执行动作，箭头弹出菜单</td>
+</tr>
+<tr>
+<td><code>InstantPopup</code></td>
+<td>点击立即弹出菜单，不触发 clicked</td>
+</tr>
+</tbody></table>
+<h3 id="与-QComboBox-的取舍"><a href="#与-QComboBox-的取舍" class="headerlink" title="与 QComboBox 的取舍"></a>与 QComboBox 的取舍</h3><table>
+<thead>
+<tr>
+<th>对比项</th>
+<th>QComboBox</th>
+<th>QPushButton + QMenu</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>默认显示标题</td>
+<td>需要额外处理</td>
+<td>天然支持，按钮文字就是标题</td>
+</tr>
+<tr>
+<td>选项带图标</td>
+<td>支持</td>
+<td>支持，<code>QAction.setIcon</code></td>
+</tr>
+<tr>
+<td>选项可勾选</td>
+<td>需要自定义 model</td>
+<td>支持，<code>QAction.setCheckable</code></td>
+</tr>
+<tr>
+<td>分组分隔</td>
+<td>不支持</td>
+<td>支持，<code>addSeparator()</code> &#x2F; <code>addSection()</code></td>
+</tr>
+<tr>
+<td>键盘输入跳转</td>
+<td>支持</td>
+<td>不支持</td>
+</tr>
+<tr>
+<td>大数据量</td>
+<td>支持 model&#x2F;view，性能好</td>
+<td>选项多时弹出慢</td>
+</tr>
+</tbody></table>
+<p>选项数量不多、需要标题或分组时用 QMenu 更省事；选项成百上千、需要搜索或键盘跳转时，QComboBox 更合适。</p>
+<h3 id="注意事项"><a href="#注意事项" class="headerlink" title="注意事项"></a>注意事项</h3><ul>
+<li><code>self.sender()</code> 只能在槽函数里用，且必须是从信号触发的调用；手动调用槽函数时它返回 <code>None</code>，此时再取 <code>.text()</code> 会直接报错。</li>
+<li>菜单是 <code>QPushButton</code> 的子对象，按钮销毁时菜单会一起销毁，但反过来不成立，别把菜单单独留给其他控件复用。</li>
+<li>每次 <code>addAction</code> 都返回一个 QAction，需要后续修改文字或状态时把它保存下来，别指望再用 <code>menu.actions()</code> 去找。</li>
+<li>用 <code>functools.partial</code> 绑定参数也是一种做法，但它和 <code>sender()</code> 混用时容易搞混「到底是哪个触发的」，二选一即可。</li>
+</ul>
+
         </div>
 
         
@@ -452,7 +531,7 @@
         
             <li>
                 <strong>更新于
-                    :</strong> 2026-12-12 21:53:57
+                    :</strong> 2026-12-12 22:41:12
             </li>
         
         <li>
@@ -477,11 +556,11 @@
             <ul class="post-tags-box">
                 
                     <li class="tag-item">
-                        <a href="/tags/python/">#python</a>&nbsp;
+                        <a href="/tags/PyQt/">#PyQt</a>&nbsp;
                     </li>
                 
                     <li class="tag-item">
-                        <a href="/tags/PyQt/">#PyQt</a>&nbsp;
+                        <a href="/tags/python/">#python</a>&nbsp;
                     </li>
                 
             </ul>
@@ -580,7 +659,7 @@
     <div class="post-toc">
         <div class="toc-title">此页目录</div>
         <div class="page-title">QComboBox的平替QMenu</div>
-        <ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%89%8D%E8%A8%80%E2%9C%A8"><span class="nav-text">前言✨</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%AD%A3%E6%96%87%F0%9F%93%8B"><span class="nav-text">正文📋</span></a></li></ol>
+        <ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%89%8D%E8%A8%80%E2%9C%A8"><span class="nav-text">前言✨</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%AD%A3%E6%96%87%F0%9F%93%8B"><span class="nav-text">正文📋</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%A1%A5%E5%85%85%E8%AF%B4%E6%98%8E%F0%9F%93%8C"><span class="nav-text">补充说明📌</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88-QComboBox-%E7%9A%84%E5%8D%A0%E4%BD%8D%E6%96%87%E6%9C%AC%E4%B8%8D%E7%94%9F%E6%95%88"><span class="nav-text">为什么 QComboBox 的占位文本不生效</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%94%A8-QAction-%E5%AF%B9%E8%B1%A1%E8%80%8C%E4%B8%8D%E6%98%AF%E5%AD%97%E7%AC%A6%E4%B8%B2"><span class="nav-text">用 QAction 对象而不是字符串</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#QMenu-%E5%BC%B9%E5%87%BA%E6%96%B9%E5%BC%8F"><span class="nav-text">QMenu 弹出方式</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%8E-QComboBox-%E7%9A%84%E5%8F%96%E8%88%8D"><span class="nav-text">与 QComboBox 的取舍</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9"><span class="nav-text">注意事项</span></a></li></ol></li></ol>
 
     </div>
 </div>

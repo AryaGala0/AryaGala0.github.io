@@ -26,7 +26,7 @@
 <meta property="og:description" content="▶️ 前言建一个属于自己的网站，这个念头在我心里存放了很久，却迟迟没有动手。原因很简单：我把“建博客”想得和“开发一个网站”一样复杂，以为必须先系统掌握前端与后端知识才能开工。真正让我迈出第一步的，是工作后接触到 GitHub 工作流——有了实践经验和一点底气，我才开始动手搭建自己的博客。 建完之后我才发现，搭建博客远比想象中简单：基于 Hexo 框架，安装几个依赖、执行几条命令，一个站点就成型了">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2023-07-31T14:09:52.000Z">
-<meta property="article:modified_time" content="2026-12-12T13:38:58.294Z">
+<meta property="article:modified_time" content="2026-12-12T14:43:32.434Z">
 <meta property="article:author" content="AryaGala">
 <meta property="article:tag" content="生活">
 <meta name="twitter:card" content="summary">
@@ -363,8 +363,8 @@
     
         <span class="article-date article-meta-item">
             <i class="fa-regular fa-wrench"></i>&nbsp;
-            <span class="desktop">2026-12-12 21:38:58</span>
-            <span class="mobile">2026-12-12 21:38:58</span>
+            <span class="desktop">2026-12-12 22:43:32</span>
+            <span class="mobile">2026-12-12 22:43:32</span>
             <span class="hover-info">更新</span>
         </span>
     
@@ -425,6 +425,28 @@
 <h2 id="🎖️-写在后面"><a href="#🎖️-写在后面" class="headerlink" title="🎖️ 写在后面"></a>🎖️ 写在后面</h2><p>工作一段时间后，我逐渐体会到 TA（技术美术）是一个“广度与深度并存”的职业：既涉及程序，也涉及三维；有时开发一款工具，还得自己充当产品经理——给自己提需求、设计使用逻辑、规划界面布局。我很喜欢这份工作，它有足够的挑战性，也能持续拉升我的能力上限。希望自己能在这条路上走得更远，就让这个博客作为见证。</p>
 <h2 id="博客迁移"><a href="#博客迁移" class="headerlink" title="博客迁移"></a>博客迁移</h2><p>因为离职，原博客需要从公司电脑迁移到个人电脑，中间遇到了一些问题，查阅资料后顺利完成，这里做一次复盘。</p>
 <p>首先是网络。GitHub 的连通性确实不稳定，换了几条网络都无法访问官网，最终只能借助代理登录。此前在公司部署时，办公网可直连外网，不存在代理问题（具体网络策略不得而知），所以部署一直很顺利。而在个人电脑上访问 GitHub 必须走代理，因此用 Git 对 GitHub 执行 push&#x2F;pull 之前，需要重新设置代理端口，命令行才能正常连通。</p>
+<h3 id="给-Git-单独设置代理"><a href="#给-Git-单独设置代理" class="headerlink" title="给 Git 单独设置代理"></a>给 Git 单独设置代理</h3><p>浏览器能打开 GitHub，不代表 Git 命令行也能连通——两者走的是不同的网络配置，Git 需要单独指定代理端口。先查清代理软件使用的端口（常见是 7890、1080、10809），再执行：</p>
+<div class="highlight-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 设置 HTTP 与 HTTPS 代理</span></span><br><span class="line">git config --global http.proxy http://127.0.0.1:7890</span><br><span class="line">git config --global https.proxy http://127.0.0.1:7890</span><br><span class="line"></span><br><span class="line"><span class="comment"># 查看当前代理配置</span></span><br><span class="line">git config --global --get http.proxy</span><br><span class="line"></span><br><span class="line"><span class="comment"># 取消代理（换到能直连的网络时记得清掉，否则会连不上）</span></span><br><span class="line">git config --global --<span class="built_in">unset</span> http.proxy</span><br><span class="line">git config --global --<span class="built_in">unset</span> https.proxy</span><br></pre></td></tr></table></figure></div>
+
+<p>几个要点：</p>
+<ul>
+<li>端口填错时表现为连接超时，而不是直接报错，先确认代理软件实际监听的端口。</li>
+<li>只对 GitHub 设置代理可以用 <code>git config --global http.https://github.com.proxy ...</code>，避免影响公司内网的仓库访问。</li>
+<li>取消代理后如果仍然连不上，检查系统环境变量里有没有残留的 <code>HTTP_PROXY</code> &#x2F; <code>HTTPS_PROXY</code>。</li>
+<li>报 <code>Could not resolve host</code> 说明是 DNS 问题，不是代理问题，需要换网络或改 DNS。</li>
+</ul>
+<h3 id="迁移的具体步骤"><a href="#迁移的具体步骤" class="headerlink" title="迁移的具体步骤"></a>迁移的具体步骤</h3><p>Hexo 博客的「源码」与「生成的站点」是两回事：GitHub Pages 仓库里通常只存生成后的静态文件，迁移要拿的是存放 Markdown 源码的那个仓库。步骤大致如下：</p>
+<div class="highlight-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 1. 新机器上安装 Git 与 Node.js（版本尽量与原机器一致）</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 2. 克隆源码仓库</span></span><br><span class="line">git <span class="built_in">clone</span> https://github.com/用户名/博客源码仓库.git my_blog</span><br><span class="line"><span class="built_in">cd</span> my_blog</span><br><span class="line"></span><br><span class="line"><span class="comment"># 3. 安装依赖</span></span><br><span class="line">npm install</span><br><span class="line"></span><br><span class="line"><span class="comment"># 4. 本地预览，确认文章与主题都正常</span></span><br><span class="line">hexo clean</span><br><span class="line">hexo g</span><br><span class="line">hexo s</span><br></pre></td></tr></table></figure></div>
+
+<p>需要注意的几处：</p>
+<ul>
+<li><strong>主题文件夹</strong>：如果主题是克隆进去的，<code>.gitignore</code> 里可能把它忽略了，克隆下来是空目录，需要重新克隆主题，或把主题目录一并提交到仓库。</li>
+<li><strong><code>_config.yml</code> 与主题配置</strong>：根目录与主题目录下各有一份 <code>_config.yml</code>，后者常被 <code>.gitignore</code> 排除，迁移时要手动备份还原。</li>
+<li><strong><code>source</code> 目录</strong>：文章、图片、<code>about</code> 等页面都在这里，务必确认已提交；图片如果用图床，检查外链是否还有效。</li>
+<li><strong>部署插件</strong>：<code>hexo-deployer-git</code> 这类插件要重新装一遍：<code>npm install hexo-deployer-git --save</code>，否则 <code>hexo d</code> 会提示找不到部署器。</li>
+<li><strong>Node 版本</strong>：新旧机器 Node 版本差异过大时，<code>npm install</code> 会因依赖编译失败而中断，装一个与原机器相同的 LTS 版本最稳。</li>
+<li><strong>部署密钥</strong>：新机器的 SSH 公钥要重新加到 GitHub，或者改用 HTTPS 地址 + Token，否则 <code>hexo d</code> 会报权限错误。</li>
+</ul>
 <h2 id="不蒜子计数的替代方案"><a href="#不蒜子计数的替代方案" class="headerlink" title="不蒜子计数的替代方案"></a>不蒜子计数的替代方案</h2><p>有一段时间没能坚持写博客：换了公司之后，社交变多了，人也懒散了些；另一方面，AI 的能力越来越强，也让我一度怀疑坚持写作的意义。不过即便不写，我还是会定期回来看访问量、回顾以前写过的东西。</p>
 <p>没想到最近“不蒜子”服务崩溃，又把我拉回了维护博客的节奏。查了一圈使用不蒜子计数的 Hexo 站点，计数模块普遍无法显示，大概率是服务端出了问题。大肥鱼妹妹提醒我不蒜子的稳定性一直很差，建议改用 Vercount。我也很想现在就换，但此刻迁移无法继承历史访问总量（服务端已故障，拿不到原有数据），我实在舍不得此前三千多的访问量，所以打算等不蒜子服务端恢复后再迁移。</p>
 <p>对 Redefine 主题来说，迁移本身并不复杂，只需替换计数脚本的地址：</p>
@@ -445,7 +467,7 @@
         
             <li>
                 <strong>更新于
-                    :</strong> 2026-12-12 21:38:58
+                    :</strong> 2026-12-12 22:43:32
             </li>
         
         <li>
@@ -554,7 +576,7 @@
     <div class="post-toc">
         <div class="toc-title">此页目录</div>
         <div class="page-title">我的第一篇博客--建站心得</div>
-        <ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E2%96%B6%EF%B8%8F-%E5%89%8D%E8%A8%80"><span class="nav-text">▶️ 前言</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%F0%9F%91%90-%E5%BB%BA%E7%AB%99%E5%8E%86%E7%A8%8B"><span class="nav-text">👐 建站历程</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E2%9D%A3%EF%B8%8F-%E6%8C%91%E9%80%89%E4%B8%BB%E9%A2%98"><span class="nav-text">❣️ 挑选主题</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%F0%9F%98%80-%E9%83%A8%E7%BD%B2"><span class="nav-text">😀 部署</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%F0%9F%8E%96%EF%B8%8F-%E5%86%99%E5%9C%A8%E5%90%8E%E9%9D%A2"><span class="nav-text">🎖️ 写在后面</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8D%9A%E5%AE%A2%E8%BF%81%E7%A7%BB"><span class="nav-text">博客迁移</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%8D%E8%92%9C%E5%AD%90%E8%AE%A1%E6%95%B0%E7%9A%84%E6%9B%BF%E4%BB%A3%E6%96%B9%E6%A1%88"><span class="nav-text">不蒜子计数的替代方案</span></a></li></ol>
+        <ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E2%96%B6%EF%B8%8F-%E5%89%8D%E8%A8%80"><span class="nav-text">▶️ 前言</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%F0%9F%91%90-%E5%BB%BA%E7%AB%99%E5%8E%86%E7%A8%8B"><span class="nav-text">👐 建站历程</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E2%9D%A3%EF%B8%8F-%E6%8C%91%E9%80%89%E4%B8%BB%E9%A2%98"><span class="nav-text">❣️ 挑选主题</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%F0%9F%98%80-%E9%83%A8%E7%BD%B2"><span class="nav-text">😀 部署</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%F0%9F%8E%96%EF%B8%8F-%E5%86%99%E5%9C%A8%E5%90%8E%E9%9D%A2"><span class="nav-text">🎖️ 写在后面</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8D%9A%E5%AE%A2%E8%BF%81%E7%A7%BB"><span class="nav-text">博客迁移</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%BB%99-Git-%E5%8D%95%E7%8B%AC%E8%AE%BE%E7%BD%AE%E4%BB%A3%E7%90%86"><span class="nav-text">给 Git 单独设置代理</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%BF%81%E7%A7%BB%E7%9A%84%E5%85%B7%E4%BD%93%E6%AD%A5%E9%AA%A4"><span class="nav-text">迁移的具体步骤</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%8D%E8%92%9C%E5%AD%90%E8%AE%A1%E6%95%B0%E7%9A%84%E6%9B%BF%E4%BB%A3%E6%96%B9%E6%A1%88"><span class="nav-text">不蒜子计数的替代方案</span></a></li></ol>
 
     </div>
 </div>

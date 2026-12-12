@@ -28,10 +28,10 @@
 <meta property="og:image" content="https://aryagala0.github.io/images/Pyqt/firstProject.png">
 <meta property="og:image" content="https://aryagala0.github.io/images/Pyqt/firstDialog.png">
 <meta property="article:published_time" content="2023-11-06T10:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-12T13:54:20.808Z">
+<meta property="article:modified_time" content="2026-12-12T14:39:07.983Z">
 <meta property="article:author" content="AryaGala">
-<meta property="article:tag" content="python">
 <meta property="article:tag" content="PyQt">
+<meta property="article:tag" content="python">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://aryagala0.github.io/images/Pyqt/firstProject.png">
     
@@ -367,8 +367,8 @@
     
         <span class="article-date article-meta-item">
             <i class="fa-regular fa-wrench"></i>&nbsp;
-            <span class="desktop">2026-12-12 21:54:20</span>
-            <span class="mobile">2026-12-12 21:54:20</span>
+            <span class="desktop">2026-12-12 22:39:07</span>
+            <span class="mobile">2026-12-12 22:39:07</span>
             <span class="hover-info">更新</span>
         </span>
     
@@ -406,11 +406,11 @@
             <ul>
                 
                     <li>
-                        <a href="/tags/python/">python</a>&nbsp;
+                        <a href="/tags/PyQt/">PyQt</a>&nbsp;
                     </li>
                 
                     <li>
-                        | <a href="/tags/PyQt/">PyQt</a>&nbsp;
+                        | <a href="/tags/python/">python</a>&nbsp;
                     </li>
                 
             </ul>
@@ -450,6 +450,73 @@
 <p>结果：<br><img src="/images/Pyqt/firstDialog.png" alt="PyQtDialog"></p>
 <h2 id="内嵌到-Maya-的-PyQt-程序"><a href="#内嵌到-Maya-的-PyQt-程序" class="headerlink" title="内嵌到 Maya 的 PyQt 程序"></a>内嵌到 Maya 的 PyQt 程序</h2><p>若要把窗口内嵌到 Maya 中，需通过 Maya API 获取 Maya 主窗口的指针，再以其为父级。由于这里是用 Python 扩展 Maya 的 C++ 程序，因此需要 Shiboken Generator。<br><a class="link"   target="_blank" rel="noopener" href="https://doc.qt.io/qtforpython-6/faq/whatisshiboken.html" >参考自 Qt 文档 <i class="fa-regular fa-arrow-up-right-from-square fa-sm"></i></a></p>
 <div class="highlight-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> PySide2 <span class="keyword">import</span> QtWidgets</span><br><span class="line"><span class="keyword">import</span> maya.OpenMayaUI <span class="keyword">as</span> omui</span><br><span class="line"><span class="keyword">from</span> shiboken2 <span class="keyword">import</span> wrapInstance</span><br><span class="line"><span class="keyword">def</span> <span class="title function_">getMayaWindowPtr</span>():</span><br><span class="line">    ptr=omui.MQtUtil.mainWindow()</span><br><span class="line">    mayaWin=wrapInstance(<span class="built_in">int</span>(ptr),QtWidgets.QMainWindow)</span><br><span class="line">    <span class="keyword">return</span> mayaWin</span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">MayaWinProject</span>(QtWidgets.QDialog):</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self,parent=getMayaWindowPtr(<span class="params"></span>)</span>):</span><br><span class="line">        <span class="built_in">super</span>(MayaWinProject,self).__init__(parent)</span><br><span class="line"></span><br><span class="line">        ...</span><br></pre></td></tr></table></figure></div>
+
+<p>上面这段只是个开头，实际写完还需要处理关闭与重复打开的问题，完整写法如下：</p>
+<div class="highlight-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> PySide2 <span class="keyword">import</span> QtWidgets, QtCore</span><br><span class="line"><span class="keyword">import</span> maya.OpenMayaUI <span class="keyword">as</span> omui</span><br><span class="line"><span class="keyword">from</span> shiboken2 <span class="keyword">import</span> wrapInstance</span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">maya_main_window</span>():</span><br><span class="line">    ptr = omui.MQtUtil.mainWindow()</span><br><span class="line">    <span class="keyword">if</span> ptr <span class="keyword">is</span> <span class="literal">None</span>:</span><br><span class="line">        <span class="keyword">return</span> <span class="literal">None</span></span><br><span class="line">    <span class="keyword">return</span> wrapInstance(<span class="built_in">int</span>(ptr), QtWidgets.QWidget)</span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">MayaTool</span>(QtWidgets.QDialog):</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self, parent=maya_main_window(<span class="params"></span>)</span>):</span><br><span class="line">        <span class="built_in">super</span>(MayaTool, self).__init__(parent)</span><br><span class="line">        self.setWindowTitle(<span class="string">&quot;MayaTool&quot;</span>)</span><br><span class="line">        self.setMinimumWidth(<span class="number">300</span>)</span><br><span class="line">        <span class="comment">#去掉标题栏上的问号按钮</span></span><br><span class="line">        self.setWindowFlags(self.windowFlags() ^ QtCore.Qt.WindowContextHelpButtonHint)</span><br><span class="line">        self.create_widgets()</span><br><span class="line">        self.create_layouts()</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">create_widgets</span>(<span class="params">self</span>):</span><br><span class="line">        self.label = QtWidgets.QLabel(<span class="string">&quot;Hello Maya&quot;</span>)</span><br><span class="line">        self.button = QtWidgets.QPushButton(<span class="string">&quot;执行&quot;</span>)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">create_layouts</span>(<span class="params">self</span>):</span><br><span class="line">        layout = QtWidgets.QVBoxLayout(self)</span><br><span class="line">        layout.addWidget(self.label)</span><br><span class="line">        layout.addWidget(self.button)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">closeEvent</span>(<span class="params">self, event</span>):</span><br><span class="line">        <span class="comment">#关闭时真正销毁控件，避免内存泄漏</span></span><br><span class="line">        self.deleteLater()</span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">show_tool</span>():</span><br><span class="line">    <span class="comment">#先关掉已打开的窗口，避免重复打开多个实例</span></span><br><span class="line">    <span class="keyword">global</span> maya_tool</span><br><span class="line">    <span class="keyword">try</span>:</span><br><span class="line">        maya_tool.close()</span><br><span class="line">        maya_tool.deleteLater()</span><br><span class="line">    <span class="keyword">except</span> NameError:</span><br><span class="line">        <span class="keyword">pass</span></span><br><span class="line">    maya_tool = MayaTool()</span><br><span class="line">    maya_tool.show()</span><br><span class="line"></span><br><span class="line">show_tool()</span><br></pre></td></tr></table></figure></div>
+
+<p>要点：</p>
+<ul>
+<li><code>MQtUtil.mainWindow()</code> 拿到的是 C++ 指针，必须用 <code>wrapInstance</code> 转成 Python 对象才能当父级用。</li>
+<li><code>wrapInstance</code> 的类型要和实际窗口类型对应，Maya 主窗口是 <code>QMainWindow</code>，子窗口用 <code>QWidget</code> 也能正常当父级。</li>
+<li>关闭窗口时重写 <code>closeEvent</code> 并调用 <code>deleteLater()</code>，否则窗口对象会一直留在内存里，反复打开会让 Maya 越来越卡。</li>
+<li>重复执行脚本时先关掉旧窗口，或者用单例模式保存全局变量，否则会出现多个同名窗口。</li>
+<li>Maya 里运行脚本前，确认 Maya 自带的 Python 版本与 PySide2 版本匹配，混用不同版本的 shiboken 会导致崩溃。</li>
+<li>想在 Maya 里做成停靠面板，需要把窗口转成 <code>QDockWidget</code> 并调用 <code>cmds.workspaceControl</code>，比浮动窗口复杂一些，入门阶段先用浮动窗口即可。</li>
+</ul>
+<h2 id="一些补充说明"><a href="#一些补充说明" class="headerlink" title="一些补充说明"></a>一些补充说明</h2><h3 id="PyQt-与-PySide2-的关系"><a href="#PyQt-与-PySide2-的关系" class="headerlink" title="PyQt 与 PySide2 的关系"></a>PyQt 与 PySide2 的关系</h3><p>文章开头介绍的是 PyQt，但示例代码用的是 PySide2，两者是两套不同的绑定：</p>
+<table>
+<thead>
+<tr>
+<th>对比项</th>
+<th>PyQt</th>
+<th>PySide2</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>开发方</td>
+<td>Riverbank Computing</td>
+<td>Qt 官方</td>
+</tr>
+<tr>
+<td>授权</td>
+<td>GPL 或商业授权</td>
+<td>LGPL</td>
+</tr>
+<tr>
+<td>模块名</td>
+<td><code>PyQt5</code></td>
+<td><code>PySide2</code></td>
+</tr>
+<tr>
+<td>信号槽写法</td>
+<td><code>pyqtSignal</code></td>
+<td><code>Signal</code></td>
+</tr>
+<tr>
+<td>Maya 内嵌</td>
+<td>使用 sip，无法直接用 <code>shiboken2</code></td>
+<td>原生支持 <code>shiboken2</code></td>
+</tr>
+</tbody></table>
+<p>在 Maya、Houdini 这类软件里做工具，通常跟着软件自带的绑定走：Maya 2022 及以前用 PySide2，之后逐步过渡到 PySide6。纯 Python 桌面程序则两者皆可，团队统一一种即可。</p>
+<h3 id="exec-与-exec"><a href="#exec-与-exec" class="headerlink" title="exec_() 与 exec()"></a>exec_() 与 exec()</h3><p><code>app.exec_()</code> 与 <code>app.exec()</code> 功能相同，带下划线的是 PyQt5 &#x2F; PySide2 为了避开 Python 2 的关键字而保留的写法。新版本里两种都能用，写新代码时统一用 <code>exec()</code> 即可。</p>
+<h3 id="信号与槽入门"><a href="#信号与槽入门" class="headerlink" title="信号与槽入门"></a>信号与槽入门</h3><p>窗口有了，但点按钮还没反应，需要把信号连接到函数（槽）：</p>
+<div class="highlight-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">self.button.clicked.connect(self.on_button_clicked)</span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">on_button_clicked</span>(<span class="params">self</span>):</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;按钮被点击了&quot;</span>)</span><br></pre></td></tr></table></figure></div>
+
+<ul>
+<li><code>clicked</code> 是信号，<code>connect</code> 把信号接到槽函数上，参数会按信号定义自动传入。</li>
+<li>连接可以断开：<code>self.button.clicked.disconnect()</code>。</li>
+<li>同一个信号可以连接多个槽，执行顺序与连接顺序一致。</li>
+</ul>
+<h3 id="常见问题"><a href="#常见问题" class="headerlink" title="常见问题"></a>常见问题</h3><ul>
+<li><strong>窗口一闪就消失</strong>：没有调用 <code>app.exec_()</code>，或者没有把窗口对象保存为变量导致被垃圾回收。</li>
+<li><strong>窗口不显示</strong>：忘了调用 <code>show()</code>；<code>QMainWindow</code> 上直接调 <code>setLayout()</code> 也会出问题，它自带布局，要用 <code>setCentralWidget()</code>。</li>
+<li><strong>控件重叠</strong>：没有设置布局，控件默认都在左上角，必须用布局管理器组织。</li>
+<li><strong>Maya 里报找不到 PySide2</strong>：脚本用的解释器不是 Maya 自带的 Python，检查 <code>sys.executable</code>。</li>
+<li><strong>高 DPI 屏幕下界面模糊</strong>：在创建 <code>QApplication</code> 之前设置 <code>QtWidgets.QApplication.setAttribute(QtCore.Qt.AA_EnableHighDpiScaling)</code>。</li>
+<li><strong>关闭 Maya 时窗口报错</strong>：窗口没有跟随 Maya 主窗口销毁，加上 <code>deleteLater()</code> 或在 Maya 退出回调里关闭窗口。</li>
+</ul>
+
         </div>
 
         
@@ -463,7 +530,7 @@
         
             <li>
                 <strong>更新于
-                    :</strong> 2026-12-12 21:54:20
+                    :</strong> 2026-12-12 22:39:07
             </li>
         
         <li>
@@ -488,11 +555,11 @@
             <ul class="post-tags-box">
                 
                     <li class="tag-item">
-                        <a href="/tags/python/">#python</a>&nbsp;
+                        <a href="/tags/PyQt/">#PyQt</a>&nbsp;
                     </li>
                 
                     <li class="tag-item">
-                        <a href="/tags/PyQt/">#PyQt</a>&nbsp;
+                        <a href="/tags/python/">#python</a>&nbsp;
                     </li>
                 
             </ul>
@@ -591,7 +658,7 @@
     <div class="post-toc">
         <div class="toc-title">此页目录</div>
         <div class="page-title">Windows下的第一个PyQt程序</div>
-        <ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%89%8D%E8%A8%80%E2%9C%A8"><span class="nav-text">前言✨</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%89%E8%A3%85-PySide2"><span class="nav-text">安装 PySide2</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%AC%AC%E4%B8%80%E4%B8%AA-PyQt-%E7%A8%8B%E5%BA%8F"><span class="nav-text">第一个 PyQt 程序</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%AC%AC%E4%B8%80%E4%B8%AA%E5%AF%B9%E8%AF%9D%E6%A1%86%EF%BC%88%E5%B8%83%E5%B1%80%EF%BC%89%E7%A8%8B%E5%BA%8F"><span class="nav-text">第一个对话框（布局）程序</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%86%85%E5%B5%8C%E5%88%B0-Maya-%E7%9A%84-PyQt-%E7%A8%8B%E5%BA%8F"><span class="nav-text">内嵌到 Maya 的 PyQt 程序</span></a></li></ol>
+        <ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%89%8D%E8%A8%80%E2%9C%A8"><span class="nav-text">前言✨</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%89%E8%A3%85-PySide2"><span class="nav-text">安装 PySide2</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%AC%AC%E4%B8%80%E4%B8%AA-PyQt-%E7%A8%8B%E5%BA%8F"><span class="nav-text">第一个 PyQt 程序</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%AC%AC%E4%B8%80%E4%B8%AA%E5%AF%B9%E8%AF%9D%E6%A1%86%EF%BC%88%E5%B8%83%E5%B1%80%EF%BC%89%E7%A8%8B%E5%BA%8F"><span class="nav-text">第一个对话框（布局）程序</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%86%85%E5%B5%8C%E5%88%B0-Maya-%E7%9A%84-PyQt-%E7%A8%8B%E5%BA%8F"><span class="nav-text">内嵌到 Maya 的 PyQt 程序</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E4%BA%9B%E8%A1%A5%E5%85%85%E8%AF%B4%E6%98%8E"><span class="nav-text">一些补充说明</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#PyQt-%E4%B8%8E-PySide2-%E7%9A%84%E5%85%B3%E7%B3%BB"><span class="nav-text">PyQt 与 PySide2 的关系</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#exec-%E4%B8%8E-exec"><span class="nav-text">exec_() 与 exec()</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BF%A1%E5%8F%B7%E4%B8%8E%E6%A7%BD%E5%85%A5%E9%97%A8"><span class="nav-text">信号与槽入门</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98"><span class="nav-text">常见问题</span></a></li></ol></li></ol>
 
     </div>
 </div>
