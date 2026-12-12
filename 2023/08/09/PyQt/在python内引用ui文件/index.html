@@ -18,15 +18,15 @@
     <meta name="googlebot" content="index,follow">
     <meta name="revisit-after" content="1 days">
     
-        <meta name="description" content="🍕前言最近总是在用pyqt写界面，一般用pyqt写界面时，较复杂的界面会在qtDesigner中制作出来，并生成ui文件。那要如何将ui文件导入python文件中进行引用呢？ 🧐方法：1.将ui文件用pyuic转成py文件，然后以py文件的方式导入：python安装pyqt后，在ui文件路径下用控制台运行下面的命令 1python -m PyQt5.uic.pyuic 需要转写的ui文件名称（">
+        <meta name="description" content="🍕前言最近经常用 PyQt 写界面。较复杂的界面一般在 Qt Designer 中制作，并导出为 ui 文件。那么，如何把 ui 文件引入 Python 代码中使用呢？ 🧐方法1. 用 pyuic 将 ui 文件转为 py 文件，再以模块方式导入安装 PyQt 后，在 ui 文件所在目录用控制台执行： 1python -m PyQt5.uic.pyuic 需要转写的ui文件名称（带扩展名） -">
 <meta property="og:type" content="article">
 <meta property="og:title" content="在python中使用.ui文件">
 <meta property="og:url" content="https://aryagala0.github.io/2023/08/09/PyQt/%E5%9C%A8python%E5%86%85%E5%BC%95%E7%94%A8ui%E6%96%87%E4%BB%B6/index.html">
 <meta property="og:site_name" content="AryaGala&#39;s Bolg">
-<meta property="og:description" content="🍕前言最近总是在用pyqt写界面，一般用pyqt写界面时，较复杂的界面会在qtDesigner中制作出来，并生成ui文件。那要如何将ui文件导入python文件中进行引用呢？ 🧐方法：1.将ui文件用pyuic转成py文件，然后以py文件的方式导入：python安装pyqt后，在ui文件路径下用控制台运行下面的命令 1python -m PyQt5.uic.pyuic 需要转写的ui文件名称（">
+<meta property="og:description" content="🍕前言最近经常用 PyQt 写界面。较复杂的界面一般在 Qt Designer 中制作，并导出为 ui 文件。那么，如何把 ui 文件引入 Python 代码中使用呢？ 🧐方法1. 用 pyuic 将 ui 文件转为 py 文件，再以模块方式导入安装 PyQt 后，在 ui 文件所在目录用控制台执行： 1python -m PyQt5.uic.pyuic 需要转写的ui文件名称（带扩展名） -">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2023-08-09T15:09:52.000Z">
-<meta property="article:modified_time" content="2024-03-12T11:27:03.888Z">
+<meta property="article:modified_time" content="2026-12-12T14:30:29.808Z">
 <meta property="article:author" content="AryaGala">
 <meta property="article:tag" content="python">
 <meta property="article:tag" content="PyQt">
@@ -364,8 +364,8 @@
     
         <span class="article-date article-meta-item">
             <i class="fa-regular fa-wrench"></i>&nbsp;
-            <span class="desktop">2024-03-12 19:27:03</span>
-            <span class="mobile">2024-03-12 19:27:03</span>
+            <span class="desktop">2026-12-12 22:30:29</span>
+            <span class="mobile">2026-12-12 22:30:29</span>
             <span class="hover-info">更新</span>
         </span>
     
@@ -433,14 +433,55 @@
 
 
         <div class="article-content markdown-body">
-            <h4 id="🍕前言"><a href="#🍕前言" class="headerlink" title="🍕前言"></a>🍕前言</h4><p>最近总是在用pyqt写界面，一般用pyqt写界面时，较复杂的界面会在qtDesigner中制作出来，并生成ui文件。那要如何将ui文件导入python文件中进行引用呢？</p>
-<h4 id="🧐方法："><a href="#🧐方法：" class="headerlink" title="🧐方法："></a>🧐方法：</h4><h5 id="1-将ui文件用pyuic转成py文件，然后以py文件的方式导入："><a href="#1-将ui文件用pyuic转成py文件，然后以py文件的方式导入：" class="headerlink" title="1.将ui文件用pyuic转成py文件，然后以py文件的方式导入："></a>1.将ui文件用pyuic转成py文件，然后以py文件的方式导入：</h5><p>python安装pyqt后，在ui文件路径下用控制台运行下面的命令</p>
+            <h4 id="🍕前言"><a href="#🍕前言" class="headerlink" title="🍕前言"></a>🍕前言</h4><p>最近经常用 PyQt 写界面。较复杂的界面一般在 Qt Designer 中制作，并导出为 ui 文件。那么，如何把 ui 文件引入 Python 代码中使用呢？</p>
+<h4 id="🧐方法"><a href="#🧐方法" class="headerlink" title="🧐方法"></a>🧐方法</h4><h5 id="1-用-pyuic-将-ui-文件转为-py-文件，再以模块方式导入"><a href="#1-用-pyuic-将-ui-文件转为-py-文件，再以模块方式导入" class="headerlink" title="1. 用 pyuic 将 ui 文件转为 py 文件，再以模块方式导入"></a>1. 用 pyuic 将 ui 文件转为 py 文件，再以模块方式导入</h5><p>安装 PyQt 后，在 ui 文件所在目录用控制台执行：</p>
 <div class="highlight-container" data-rel="Cmd"><figure class="iseeu highlight cmd"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">python -m PyQt5.uic.pyuic 需要转写的ui文件名称（带扩展名） -o 输出的py文件名称（带扩展名）</span><br></pre></td></tr></table></figure></div>
-<p>优点：可以具体对组件进行更细的操作<br>缺点：需要转写，修改不太容易，需要操作的步骤有点多</p>
-<h5 id="2-导入QUiLoader库，直接引用文件"><a href="#2-导入QUiLoader库，直接引用文件" class="headerlink" title="2.导入QUiLoader库，直接引用文件"></a>2.导入QUiLoader库，直接引用文件</h5><p><a class="link"   target="_blank" rel="noopener" href="https://doc.qt.io/qtforpython-6/tutorials/basictutorial/uifiles.html" >参考地址 <i class="fa-regular fa-arrow-up-right-from-square fa-sm"></i></a></p>
+<p>优点：可以对组件进行更细致的操作。<br>缺点：需要转写，修改不够方便，操作步骤偏多。</p>
+<h5 id="2-引入-QUiLoader，直接加载文件"><a href="#2-引入-QUiLoader，直接加载文件" class="headerlink" title="2. 引入 QUiLoader，直接加载文件"></a>2. 引入 QUiLoader，直接加载文件</h5><p><a class="link"   target="_blank" rel="noopener" href="https://doc.qt.io/qtforpython-6/tutorials/basictutorial/uifiles.html" >参考地址 <i class="fa-regular fa-arrow-up-right-from-square fa-sm"></i></a></p>
 <div class="highlight-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> PySide2.QtWidgets <span class="keyword">import</span> QApplication, QWidget</span><br><span class="line"><span class="keyword">from</span> PySide2.QtCore <span class="keyword">import</span> *</span><br><span class="line"><span class="keyword">from</span> PySide2.QtUiTools <span class="keyword">import</span> QUiLoader</span><br><span class="line"></span><br><span class="line">loader = QUiLoader()</span><br><span class="line">path = <span class="string">&quot;D://test_ui.ui&quot;</span>        <span class="comment">#ui文件路径</span></span><br><span class="line">ui_file = QFile(path)</span><br><span class="line">ui_file.<span class="built_in">open</span>(QFile.ReadOnly)</span><br><span class="line">_ui = loader.load(ui_file, self)       <span class="comment">#通过访问_ui即可访问文件里的pyqt组件</span></span><br><span class="line">                                                        <span class="comment"># 调用通过_ui.one_来调用</span></span><br><span class="line">ui_file.close()</span><br></pre></td></tr></table></figure></div>
-<p>优点：方便修改<br>缺点：没法控制具体操作</p>
-<h5 id="3-使用uic"><a href="#3-使用uic" class="headerlink" title="3.使用uic"></a>3.使用uic</h5><div class="highlight-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> PyQt5 <span class="keyword">import</span> uic</span><br><span class="line"><span class="keyword">from</span> PyQt5.QtWidgets <span class="keyword">import</span> QMainWindow</span><br><span class="line"><span class="keyword">class</span> <span class="title class_">App</span>(<span class="title class_ inherited__">QMainWindow</span>):</span><br><span class="line">    path=<span class="string">&quot;AryaUI.ui&quot;</span></span><br><span class="line">    uic.loadUi(path,self)           <span class="comment">#ui中的组件会被传入self中，调用可以直接通过</span></span><br><span class="line">                                            <span class="comment"># self.one_btn来调用</span></span><br></pre></td></tr></table></figure></div>
+<p>优点：便于修改。<br>缺点：无法对具体操作进行精细控制。</p>
+<h5 id="3-使用-uic"><a href="#3-使用-uic" class="headerlink" title="3. 使用 uic"></a>3. 使用 uic</h5><div class="highlight-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> PyQt5 <span class="keyword">import</span> uic</span><br><span class="line"><span class="keyword">from</span> PyQt5.QtWidgets <span class="keyword">import</span> QMainWindow</span><br><span class="line"><span class="keyword">class</span> <span class="title class_">App</span>(<span class="title class_ inherited__">QMainWindow</span>):</span><br><span class="line">    path=<span class="string">&quot;AryaUI.ui&quot;</span></span><br><span class="line">    uic.loadUi(path,self)           <span class="comment">#ui中的组件会被传入self中，调用可以直接通过</span></span><br><span class="line">                                            <span class="comment"># self.one_btn来调用</span></span><br></pre></td></tr></table></figure></div>
+<p>优点：一行代码即可加载，组件直接挂到 <code>self</code> 上，访问方式和普通属性一样，改完 ui 文件立即生效，不需要重新转写。<br>缺点：只有 PyQt5 &#x2F; PySide2 及以上版本提供 <code>uic.loadUi</code>；加载发生在运行时，出错只能在运行时暴露；对自定义控件需要额外注册，否则加载会失败。</p>
+<h5 id="4-三种方式的对比"><a href="#4-三种方式的对比" class="headerlink" title="4. 三种方式的对比"></a>4. 三种方式的对比</h5><table>
+<thead>
+<tr>
+<th>方式</th>
+<th>是否需转写</th>
+<th>修改 ui 后</th>
+<th>组件访问</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>pyuic</td>
+<td>需要</td>
+<td>重新执行一次命令</td>
+<td><code>self.ui.xxx</code></td>
+<td>界面稳定、需要精细控制</td>
+</tr>
+<tr>
+<td>QUiLoader</td>
+<td>不需要</td>
+<td>立即生效</td>
+<td><code>_ui.xxx</code></td>
+<td>需要在运行时动态换界面</td>
+</tr>
+<tr>
+<td>uic.loadUi</td>
+<td>不需要</td>
+<td>立即生效</td>
+<td><code>self.xxx</code></td>
+<td>大多数日常开发</td>
+</tr>
+</tbody></table>
+<h4 id="💡补充说明"><a href="#💡补充说明" class="headerlink" title="💡补充说明"></a>💡补充说明</h4><ul>
+<li>用 <code>uic.loadUi</code> 时，如果 ui 里有自定义提升（promote）的控件，需要先把该类注册到 <code>uic</code>，否则加载会报找不到类。</li>
+<li>用 <code>pyuic</code> 转出的 py 文件属于生成物，不建议手动修改，因为下次转写会把改动覆盖；需要定制时应在生成的文件之外再做继承。</li>
+<li>用 <code>QUiLoader</code> 时，<code>load</code> 的第二个参数是父控件，传入 <code>self</code> 可以让 ui 里的控件挂到当前窗口下；没有父控件时加载出来的界面是独立窗口。</li>
+<li>PySide6 中 <code>QUiLoader</code> 位于 <code>PySide6.QtUiTools</code>，需要额外安装 <code>PySide6</code> 的完整包才能使用。</li>
+<li>ui 文件路径建议用相对路径配合 <code>os.path.dirname(__file__)</code>，避免打包或换机器后找不到文件。</li>
+</ul>
+
         </div>
 
         
@@ -454,7 +495,7 @@
         
             <li>
                 <strong>更新于
-                    :</strong> 2024-03-12 19:27:03
+                    :</strong> 2026-12-12 22:30:29
             </li>
         
         <li>
@@ -610,7 +651,7 @@
               <span>2023</span>
               -
             
-            2025&nbsp;&nbsp;<i class="fa-solid fa-heart fa-beat" style="--fa-animation-duration: 0.5s; color: #f54545"></i>&nbsp;&nbsp;<a href="/">Arya</a>
+            2026&nbsp;&nbsp;<i class="fa-solid fa-heart fa-beat" style="--fa-animation-duration: 0.5s; color: #f54545"></i>&nbsp;&nbsp;<a href="/">Arya</a>
         </div>
         
             <script data-swup-reload-script src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>

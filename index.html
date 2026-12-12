@@ -465,7 +465,7 @@
                 </div>
                 <div class="statistics">
                     <a class="item" href="/tags">
-                        <div class="number">11</div>
+                        <div class="number">12</div>
                         <div class="label">标签</div>
                     </a>
                     <a class="item" href="/categories">
@@ -473,7 +473,7 @@
                         <div class="label">分类</div>
                     </a>
                     <a class="item" href="/archives">
-                        <div class="number">27</div>
+                        <div class="number">28</div>
                         <div class="label">文章</div>
                     </a>
                 </div>
@@ -500,6 +500,56 @@
                 
 
                 <h3 class="home-article-title">
+                    <a href="/2025/07/25/%E7%BB%91%E5%AE%9A/%E7%BB%91%E5%AE%9A%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/">
+                        绑定基础
+                    </a>
+                </h3>
+
+                <div class="home-article-content markdown-body">
+                    
+                        前言前段时间离职了，也对自己的职业规划做了一些思考。原本应继续找 pipeline 相关工作，但我在工作流程中并未涉及特效与渲染部分的需求，因此对部分公司的动画岗位来说并不十分匹配。加之此前在公司的 pipeline 经历和几次面试，让我开始思考自己...
+                    
+                </div>
+
+                <div class="home-article-meta-info-container">
+    <div class="home-article-meta-info">
+        <span><i class="fa-solid fa-calendars"></i>&nbsp;
+            <span class="home-article-date" data-date="Fri Jul 25 2025 00:00:00 GMT+0800">
+                
+                    2025-07-25
+                
+            </span>
+        </span>
+        
+        
+            <span class="home-article-tag">
+                <i class="fa-solid fa-tags"></i>&nbsp;
+                <ul>
+                    
+                        <li>
+                            
+                            <a href="/tags/%E7%BB%91%E5%AE%9A/">绑定</a>&nbsp;
+                        </li>
+                    
+                </ul>
+            </span>
+        
+    </div>
+
+    <a href="/2025/07/25/%E7%BB%91%E5%AE%9A/%E7%BB%91%E5%AE%9A%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/">阅读全文<span class="seo-reader-text">绑定基础</span>&nbsp;<i class="fa-solid fa-angle-right"></i></a>
+</div>
+
+            </li>
+        
+            <li class="home-article-item">
+
+                
+
+                
+
+                
+
+                <h3 class="home-article-title">
                     <a href="/2025/03/25/cmds/maya%20cmds%E5%91%BD%E4%BB%A4/">
                         关于maya cmds命令
                     </a>
@@ -507,9 +557,9 @@
 
                 <div class="home-article-content markdown-body">
                     
-                        前言✨分类一些关于cmds一些常用命令
+                        前言✨这里按用途分类整理 cmds 命令，常用的和不常用的一并收录，查起来比翻文档快一些。每个条目只列高频参数，完整参数请以官方文档为准。
 文档链接 
-和参考节点相关的命令–cmds.referenceQuery()    -isLoaded -namespace -parent–cmds.file()    -namespace -referen...
+参考节点相关命令12345678--cmds.referenceQuery()    -isLoa...
                     
                 </div>
 
@@ -530,7 +580,7 @@
                     
                         <li>
                             
-                            <a href="/tags/Git/">Git</a>&nbsp;
+                            <a href="/tags/Maya/">Maya</a>&nbsp;
                         </li>
                     
                 </ul>
@@ -559,7 +609,9 @@
 
                 <div class="home-article-content markdown-body">
                     
-                        前言✨最近在整合拍屏插件，因为最近用rez进行了环境变量的设置，所以不同项目会设置不同的环境变量。正巧有个项目进入到动画阶段了，但是动画师说使用qt拍屏总会显示错误：Unable to create video track.Check format....
+                        前言✨最近在整合拍屏插件。由于改用 rez 管理环境变量，不同项目会设置不同的变量。恰好有个项目进入动画阶段，动画师反馈用 Qt 拍屏时总是报错：Unable to create video track.Check format.
+
+排查与解决原因：...
                     
                 </div>
 
@@ -609,8 +661,8 @@
 
                 <div class="home-article-content markdown-body">
                     
-                        ⏸️前言这时，制片哐哐哐地踩着她的步子走到我跟前，问我说能不能在每次发布之前先小范围测试一下，再发布给全部用户使用。基于现在开发人员只有我一个，用git拉取库的方法是不可能让用户使用的。那怎么办，再弄个测试包放到网盘里？
-后续 其实只要再新建一份re...
+                        ⏸️前言这天PM快步走到我面前，问能否在每次发布前先做小范围测试，再开放给全部用户使用。但当前开发只有我一个人，用 Git 拉库的方式显然不适合让用户使用。那该怎么办？再做一个测试包放到网盘？
+后续其实只要新建一份 rez 配置文件 rezconfi...
                     
                 </div>
 
@@ -660,8 +712,8 @@
 
                 <div class="home-article-content markdown-body">
                     
-                        Maya有很多环境变量，可以对maya的环境变量进行设置，从而对maya进行个性化定制。下面记录一下平时需要的环境变量
-MAYA_CMD_FILE_OUTPUT把这个路径设置为某个.log或者某个.txt文件路径，打开maya软件后maya cmd窗...
+                        Maya 提供了大量环境变量，通过设置这些变量可以对 Maya 进行个性化定制。下面记录日常会用到的几个。
+MAYA_CMD_FILE_OUTPUT将该变量设置为某个 .log 或 .txt 文件的路径后，Maya 启动时命令行窗口的输出也会同步写入...
                     
                 </div>
 
@@ -711,7 +763,8 @@ MAYA_CMD_FILE_OUTPUT把这个路径设置为某个.log或者某个.txt文件路�
 
                 <div class="home-article-content markdown-body">
                     
-                        Rez中的概念Rezrez是一个包管理软件，它既可以管理普通的python包，也可以管理软件安装包，又或者可以只是一些简单的安装代码和一些配置文件（我猜这个应该是补丁也可以）。rez允许你自由地调用不同的包合成不同的配置环境，如果需求合理，它会对你给...
+                        Rez 中的概念Rezrez 是一款包管理软件：既能管理普通的 Python 包，也能管理软件安装包，或仅是一些安装脚本与配置文件（我理解补丁类内容也应属于此类）。
+rez 允许自由地组合不同的包以生成不同的环境配置。只要需求合理，它就会分析你给出的...
                     
                 </div>
 
@@ -761,7 +814,8 @@ MAYA_CMD_FILE_OUTPUT把这个路径设置为某个.log或者某个.txt文件路�
 
                 <div class="home-article-content markdown-body">
                     
-                        1rez-config packages_path            # 查看rez包的搜索路径
+                        前言✨rez 的命令大多以 rez- 开头，下面按用途分类整理。使用某个命令前可以先执行 rez-xxx --help 查看完整参数。
+配置与环境123456rez-config packages_path            # 查看 rez 包...
                     
                 </div>
 
@@ -811,8 +865,8 @@ MAYA_CMD_FILE_OUTPUT把这个路径设置为某个.log或者某个.txt文件路�
 
                 <div class="home-article-content markdown-body">
                     
-                        介绍unittest是支持测试自动化并将测试与报告框架独立的单元测试框架。它包含一些特殊的概念，比如测试开始前的清理工作，建立测试用例，使用测试套件以及使用测试运行器运行结果。参考文档 
-使用继承自unittest.TestCase的类即为一个测试用...
+                        介绍unittest 是一个支持测试自动化、并将测试与报告框架解耦的单元测试框架。它包含若干专门的概念，例如测试前的清理工作、建立测试用例、使用测试套件，以及使用测试运行器输出结果。参考文档 
+使用继承自 unittest.TestCase 的类即为...
                     
                 </div>
 
@@ -862,9 +916,9 @@ MAYA_CMD_FILE_OUTPUT把这个路径设置为某个.log或者某个.txt文件路�
 
                 <div class="home-article-content markdown-body">
                     
-                        前言✨最近跟总监远程，他发现我git掌握滴不素那么很好。建议我花多点时间学习一下这个强大的版本控制工具。也就在这里帮大家翻一下文档，顺便说说我的理解。
+                        前言✨最近和总监远程协作时，他发现我对 Git 的掌握还不够熟练，建议我多花些时间学习这个强大的版本控制工具。于是我把官方文档翻译整理了一遍，并结合自己的理解记录在此。
 文档链接 
-关于GitGit是一种软件配置管理工具(Software Config Manager...
+关于 GitGit 是一种软件配置管理工具（Software Con...
                     
                 </div>
 
@@ -914,8 +968,8 @@ MAYA_CMD_FILE_OUTPUT把这个路径设置为某个.log或者某个.txt文件路�
 
                 <div class="home-article-content markdown-body">
                     
-                        ▶️前言来公司接近一年了，虽然前半年因为一些原因并没有系统的学到些什么，但自从新总监到来之后，也算是逐渐接触到了比较正式的代码交接流程。刚好最近有空，就来总结一下这一年学到的一些东西。
-🔥关于pep8我用的IDE是VSCode，为了方便pep8的规...
+                        ▶️前言来公司快一年了。虽然前半年因一些原因没有系统学到什么，但自新总监到来之后，也逐渐接触到比较正式的代码交接流程。正好最近有空，就来总结一下这一年学到的东西。
+🔥关于 PEP8我使用的 IDE 是 VSCode。为便于遵循 PEP8 规范，我安...
                     
                 </div>
 
@@ -949,57 +1003,6 @@ MAYA_CMD_FILE_OUTPUT把这个路径设置为某个.log或者某个.txt文件路�
 
             </li>
         
-            <li class="home-article-item">
-
-                
-
-                
-
-                
-
-                <h3 class="home-article-title">
-                    <a href="/2024/03/12/UE%E5%BC%80%E5%8F%91/UE%E7%BC%96%E7%A8%8B%E5%9F%BA%E7%A1%80/">
-                        UE编程基础
-                    </a>
-                </h3>
-
-                <div class="home-article-content markdown-body">
-                    
-                        ⏸️前言 都是一些零零碎碎的知识，做些笔记防止自己忘记
-打开UE项目的方式 （1）在Epic里面双击项目打开 （2）进入UE引擎，选择项目中的.uproject文件打开 （3）复制UE快捷方式，并且更改UE快捷方式的Target为 1&quot;D:...
-                    
-                </div>
-
-                <div class="home-article-meta-info-container">
-    <div class="home-article-meta-info">
-        <span><i class="fa-solid fa-calendars"></i>&nbsp;
-            <span class="home-article-date" data-date="Tue Mar 12 2024 09:00:00 GMT+0800">
-                
-                    2024-03-12
-                
-            </span>
-        </span>
-        
-        
-            <span class="home-article-tag">
-                <i class="fa-solid fa-tags"></i>&nbsp;
-                <ul>
-                    
-                        <li>
-                            
-                            <a href="/tags/UE/">UE</a>&nbsp;
-                        </li>
-                    
-                </ul>
-            </span>
-        
-    </div>
-
-    <a href="/2024/03/12/UE%E5%BC%80%E5%8F%91/UE%E7%BC%96%E7%A8%8B%E5%9F%BA%E7%A1%80/">阅读全文<span class="seo-reader-text">UE编程基础</span>&nbsp;<i class="fa-solid fa-angle-right"></i></a>
-</div>
-
-            </li>
-        
     </ul>
 
     <div class="home-paginator">
@@ -1029,7 +1032,7 @@ MAYA_CMD_FILE_OUTPUT把这个路径设置为某个.log或者某个.txt文件路�
               <span>2023</span>
               -
             
-            2025&nbsp;&nbsp;<i class="fa-solid fa-heart fa-beat" style="--fa-animation-duration: 0.5s; color: #f54545"></i>&nbsp;&nbsp;<a href="/">Arya</a>
+            2026&nbsp;&nbsp;<i class="fa-solid fa-heart fa-beat" style="--fa-animation-duration: 0.5s; color: #f54545"></i>&nbsp;&nbsp;<a href="/">Arya</a>
         </div>
         
             <script data-swup-reload-script src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>

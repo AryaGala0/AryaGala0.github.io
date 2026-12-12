@@ -18,15 +18,15 @@
     <meta name="googlebot" content="index,follow">
     <meta name="revisit-after" content="1 days">
     
-        <meta name="description" content="前言✨说到异步编程不得不提到yield这个关键字。yield相当于return，用于函数的返回，可以返回某个值也可以直接作为结束函数的返回，但是yield和return不同的是，yield可以从上次程序结束的地方开始重新运行。在执行yield所在的函数时，首先并不会直接执行函数，而是会生成一个生成器。然后运行next()方法，函数才开始正式执行，在执行函数过程中遇到了yield关键字，函数进行re">
+        <meta name="description" content="前言✨提到异步编程，就不得不提 yield 关键字。yield 类似于 return，用于函数返回，既可以返回某个值，也可以直接结束函数；但不同之处在于，yield 会让函数在下次被调用时从上次中断的位置继续运行。 执行包含 yield 的函数时，函数并不会立即运行，而是先返回一个生成器。调用 next() 后函数才真正开始执行；执行过程中遇到 yield，函数便返回并暂停；再次调用 next()">
 <meta property="og:type" content="article">
 <meta property="og:title" content="asynchronous programing异步编程基础">
 <meta property="og:url" content="https://aryagala0.github.io/2023/11/13/python%E5%9F%BA%E7%A1%80/asyn%E5%BC%82%E6%AD%A5%E7%BC%96%E7%A8%8B%E5%9F%BA%E7%A1%80/index.html">
 <meta property="og:site_name" content="AryaGala&#39;s Bolg">
-<meta property="og:description" content="前言✨说到异步编程不得不提到yield这个关键字。yield相当于return，用于函数的返回，可以返回某个值也可以直接作为结束函数的返回，但是yield和return不同的是，yield可以从上次程序结束的地方开始重新运行。在执行yield所在的函数时，首先并不会直接执行函数，而是会生成一个生成器。然后运行next()方法，函数才开始正式执行，在执行函数过程中遇到了yield关键字，函数进行re">
+<meta property="og:description" content="前言✨提到异步编程，就不得不提 yield 关键字。yield 类似于 return，用于函数返回，既可以返回某个值，也可以直接结束函数；但不同之处在于，yield 会让函数在下次被调用时从上次中断的位置继续运行。 执行包含 yield 的函数时，函数并不会立即运行，而是先返回一个生成器。调用 next() 后函数才真正开始执行；执行过程中遇到 yield，函数便返回并暂停；再次调用 next()">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2023-11-13T10:00:00.000Z">
-<meta property="article:modified_time" content="2023-11-15T09:06:00.433Z">
+<meta property="article:modified_time" content="2026-12-12T14:36:03.242Z">
 <meta property="article:author" content="AryaGala">
 <meta property="article:tag" content="python">
 <meta name="twitter:card" content="summary">
@@ -363,8 +363,8 @@
     
         <span class="article-date article-meta-item">
             <i class="fa-regular fa-wrench"></i>&nbsp;
-            <span class="desktop">2023-11-15 17:06</span>
-            <span class="mobile">2023-11-15 17:06</span>
+            <span class="desktop">2026-12-12 22:36:03</span>
+            <span class="mobile">2026-12-12 22:36:03</span>
             <span class="hover-info">更新</span>
         </span>
     
@@ -402,12 +402,106 @@
 
 
         <div class="article-content markdown-body">
-            <h2 id="前言✨"><a href="#前言✨" class="headerlink" title="前言✨"></a>前言✨</h2><p>说到异步编程不得不提到yield这个关键字。yield相当于return，用于函数的返回，可以返回某个值也可以直接作为结束函数的返回，但是yield和return不同的是，yield可以从上次程序结束的地方开始重新运行。<br><br>在执行yield所在的函数时，首先并不会直接执行函数，而是会生成一个生成器。然后运行next()方法，函数才开始正式执行，在执行函数过程中遇到了yield关键字，函数进行return并且暂停，再次运行next()方法后程序从上次结束的地方开始运行。<br><br>这便为异步编程打下了基础，我们在一个函数执行等待的期间，添加一个yield关键字，让它跳出函数执行，执行其他的函数，然后执行完后再从上一次的位置继续执行，就加快了程序整体的运行时间，避免了浪费，实现了异步效果。</p>
+            <h2 id="前言✨"><a href="#前言✨" class="headerlink" title="前言✨"></a>前言✨</h2><p>提到异步编程，就不得不提 <code>yield</code> 关键字。<code>yield</code> 类似于 <code>return</code>，用于函数返回，既可以返回某个值，也可以直接结束函数；但不同之处在于，<code>yield</code> 会让函数在下次被调用时从上次中断的位置继续运行。</p>
+<p>执行包含 <code>yield</code> 的函数时，函数并不会立即运行，而是先返回一个生成器。调用 <code>next()</code> 后函数才真正开始执行；执行过程中遇到 <code>yield</code>，函数便返回并暂停；再次调用 <code>next()</code>，程序从上次中断处继续。</p>
+<p>这为异步编程打下了基础：在函数需要等待的期间插入 <code>yield</code>，让它跳出并执行其他任务，之后再从中断处继续。如此便能缩短程序整体运行时间、避免空等，从而实现异步效果。</p>
 <h2 id="举个🌰："><a href="#举个🌰：" class="headerlink" title="举个🌰："></a>举个🌰：</h2><div class="highlight-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> time</span><br><span class="line"><span class="keyword">from</span> datetime <span class="keyword">import</span> datetime</span><br><span class="line"><span class="keyword">def</span> <span class="title function_">print_message_periodical</span>(<span class="params">interval_seconds,message=<span class="string">&#x27;keep alive&#x27;</span></span>):</span><br><span class="line">    <span class="keyword">while</span> <span class="literal">True</span>:</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">&quot;&#123;&#125;-&#123;&#125;&quot;</span>.<span class="built_in">format</span>(datetime.now(),message))</span><br><span class="line">        start=time.time()</span><br><span class="line">        end=start+interval_seconds</span><br><span class="line">        <span class="keyword">while</span> <span class="literal">True</span>:</span><br><span class="line">            <span class="keyword">yield</span></span><br><span class="line">            now=time.time()</span><br><span class="line">            <span class="keyword">if</span> now&gt;end:</span><br><span class="line">                <span class="keyword">break</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> __name__==<span class="string">&quot;__main__&quot;</span>:</span><br><span class="line">    a=print_message_periodical(<span class="number">3</span>,<span class="string">&#x27;three&#x27;</span>)</span><br><span class="line">    b=print_message_periodical(<span class="number">10</span>,<span class="string">&#x27;ten&#x27;</span>)</span><br><span class="line">    stack=[a,b]</span><br><span class="line">    <span class="keyword">while</span> <span class="literal">True</span>:</span><br><span class="line">        <span class="keyword">for</span> task <span class="keyword">in</span> stack:</span><br><span class="line">            <span class="built_in">next</span>(task)</span><br></pre></td></tr></table></figure></div>
-<p>上面的例子是一个计时打印的例子，利用yield关键字。在等待3秒和等待10秒的两个函数中不停切换，实现异步编程。</p>
-<p>上面的代码可以用python内置的asyncio进行转写,在需要进行异步的函数前面加上关键字asyncio，然后yield语句替换为await asyncio.sleep(0),用库中的get_event_loop()方法对异步程序进行循环，创建异步循环任务。</p>
-<div class="highlight-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> time</span><br><span class="line"><span class="keyword">from</span> datetime <span class="keyword">import</span> datetime</span><br><span class="line"><span class="keyword">import</span> asyncio</span><br><span class="line"><span class="keyword">async</span> <span class="keyword">def</span> <span class="title function_">print_message_periodical</span>(<span class="params">interval_seconds,message=<span class="string">&#x27;keep alive&#x27;</span></span>):</span><br><span class="line">    <span class="keyword">while</span> <span class="literal">True</span>:</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">&quot;&#123;&#125;-&#123;&#125;&quot;</span>.<span class="built_in">format</span>(datetime.now(),message))</span><br><span class="line">        start=time.time()</span><br><span class="line">        end=start+interval_seconds</span><br><span class="line">        <span class="keyword">while</span> <span class="literal">True</span>:</span><br><span class="line">            <span class="keyword">await</span> asyncio.sleep(<span class="number">0</span>)</span><br><span class="line">            now=time.time()</span><br><span class="line">            <span class="keyword">if</span> now&gt;end:</span><br><span class="line">                <span class="keyword">break</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> __name__==<span class="string">&quot;__main__&quot;</span>:</span><br><span class="line">    scheduler=asyncio.get_event_loop()</span><br><span class="line">    scheduler.create_task(</span><br><span class="line">        print_message_periodical(<span class="number">3</span>,<span class="string">&#x27;three&#x27;</span>)</span><br><span class="line">    )</span><br><span class="line">    scheduler.create_task(</span><br><span class="line">        print_message_periodical(<span class="number">10</span>,<span class="string">&#x27;ten&#x27;</span>)</span><br><span class="line">    )</span><br></pre></td></tr></table></figure></div>
-<p>代码参考来自：<a class="link"   target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=0t0RD9H_80s&list=PLfQqWeOCIH4ClkdjqvTuc9hnCnagSlBHE&index=4" >麦兜搞IT的教程 <i class="fa-regular fa-arrow-up-right-from-square fa-sm"></i></a><br>异步编程概念参考来自：<a class="link"   target="_blank" rel="noopener" href="https://blog.csdn.net/mieleizhi0522/article/details/82142856" >python中yield的用法详解——最简单，最清晰的解释 <i class="fa-regular fa-arrow-up-right-from-square fa-sm"></i></a></p>
+<p>上面的例子是一个定时打印的程序，借助 <code>yield</code> 关键字在“等待 3 秒”与“等待 10 秒”两个任务之间不断切换，从而实现异步。</p>
+<p>这段代码也可以用 Python 内置的 asyncio 改写：在需要异步的函数前加上 <code>async</code> 关键字，把 <code>yield</code> 语句替换为 <code>await asyncio.sleep(0)</code>，再用库中的 <code>get_event_loop()</code> 方法建立事件循环，并创建异步任务。</p>
+<div class="highlight-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> time</span><br><span class="line"><span class="keyword">from</span> datetime <span class="keyword">import</span> datetime</span><br><span class="line"><span class="keyword">import</span> asyncio</span><br><span class="line"><span class="keyword">async</span> <span class="keyword">def</span> <span class="title function_">print_message_periodical</span>(<span class="params">interval_seconds,message=<span class="string">&#x27;keep alive&#x27;</span></span>):</span><br><span class="line">    <span class="keyword">while</span> <span class="literal">True</span>:</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">&quot;&#123;&#125;-&#123;&#125;&quot;</span>.<span class="built_in">format</span>(datetime.now(),message))</span><br><span class="line">        start=time.time()</span><br><span class="line">        end=start+interval_seconds</span><br><span class="line">        <span class="keyword">while</span> <span class="literal">True</span>:</span><br><span class="line">            <span class="keyword">await</span> asyncio.sleep(<span class="number">0</span>)</span><br><span class="line">            now=time.time()</span><br><span class="line">            <span class="keyword">if</span> now&gt;end:</span><br><span class="line">                <span class="keyword">break</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> __name__==<span class="string">&quot;__main__&quot;</span>:</span><br><span class="line">    scheduler=asyncio.get_event_loop()</span><br><span class="line">    scheduler.create_task(</span><br><span class="line">        print_message_periodical(<span class="number">3</span>,<span class="string">&#x27;three&#x27;</span>)</span><br><span class="line">    )</span><br><span class="line">    scheduler.create_task(</span><br><span class="line">        print_message_periodical(<span class="number">10</span>,<span class="string">&#x27;ten&#x27;</span>)</span><br><span class="line">    )</span><br><span class="line">    scheduler.run_forever()</span><br></pre></td></tr></table></figure></div>
+<p>这里有一点容易漏：<code>create_task</code> 只是把协程排进事件循环的队列，并不会立刻执行，必须再调用 <code>run_forever()</code>（或 <code>run_until_complete()</code>）让循环真正跑起来，否则程序会直接结束。</p>
+<h2 id="async-await-的基本规则"><a href="#async-await-的基本规则" class="headerlink" title="async &#x2F; await 的基本规则"></a>async &#x2F; await 的基本规则</h2><ul>
+<li><code>async def</code> 定义的是协程函数，直接调用它只会得到一个协程对象，不会执行里面的代码。</li>
+<li><code>await</code> 用于等待一个协程或可等待对象，等待期间事件循环可以去执行别的任务。</li>
+<li><code>await</code> 只能写在 <code>async def</code> 函数内部，写在普通函数里会直接报语法错误。</li>
+<li>现代写法用 <code>asyncio.run()</code> 启动，它会自动创建事件循环、执行完再关闭，比手动管理 <code>get_event_loop()</code> 省事：</li>
+</ul>
+<div class="highlight-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> asyncio</span><br><span class="line"></span><br><span class="line"><span class="keyword">async</span> <span class="keyword">def</span> <span class="title function_">main</span>():</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;开始&quot;</span>)</span><br><span class="line">    <span class="keyword">await</span> asyncio.sleep(<span class="number">1</span>)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;一秒后&quot;</span>)</span><br><span class="line"></span><br><span class="line">asyncio.run(main())</span><br></pre></td></tr></table></figure></div>
+
+<h2 id="任务与并发"><a href="#任务与并发" class="headerlink" title="任务与并发"></a>任务与并发</h2><h3 id="create-task"><a href="#create-task" class="headerlink" title="create_task"></a>create_task</h3><p>把协程包装成任务后才会被事件循环调度，可以同时运行多个任务：</p>
+<div class="highlight-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">async</span> <span class="keyword">def</span> <span class="title function_">main</span>():</span><br><span class="line">    task_a = asyncio.create_task(print_message_periodical(<span class="number">3</span>, <span class="string">&quot;three&quot;</span>))</span><br><span class="line">    task_b = asyncio.create_task(print_message_periodical(<span class="number">10</span>, <span class="string">&quot;ten&quot;</span>))</span><br><span class="line">    <span class="keyword">await</span> asyncio.sleep(<span class="number">30</span>)</span><br><span class="line">    task_a.cancel()</span><br><span class="line">    task_b.cancel()</span><br><span class="line"></span><br><span class="line">asyncio.run(main())</span><br></pre></td></tr></table></figure></div>
+
+<p>任务对象支持 <code>cancel()</code>（请求取消）、<code>done()</code>（是否结束）、<code>result()</code>（获取结果）、<code>add_done_callback()</code>（结束时回调）。</p>
+<h3 id="gather"><a href="#gather" class="headerlink" title="gather"></a>gather</h3><p>同时等待多个协程，返回结果列表：</p>
+<div class="highlight-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">async</span> <span class="keyword">def</span> <span class="title function_">fetch</span>(<span class="params">name, seconds</span>):</span><br><span class="line">    <span class="keyword">await</span> asyncio.sleep(seconds)</span><br><span class="line">    <span class="keyword">return</span> name</span><br><span class="line"></span><br><span class="line"><span class="keyword">async</span> <span class="keyword">def</span> <span class="title function_">main</span>():</span><br><span class="line">    results = <span class="keyword">await</span> asyncio.gather(</span><br><span class="line">        fetch(<span class="string">&quot;a&quot;</span>, <span class="number">1</span>),</span><br><span class="line">        fetch(<span class="string">&quot;b&quot;</span>, <span class="number">2</span>),</span><br><span class="line">        fetch(<span class="string">&quot;c&quot;</span>, <span class="number">3</span>),</span><br><span class="line">    )</span><br><span class="line">    <span class="built_in">print</span>(results)      <span class="comment"># [&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;]</span></span><br></pre></td></tr></table></figure></div>
+
+<ul>
+<li><code>gather</code> 是并发执行的，总耗时约等于最慢的那个任务，而不是三者相加。</li>
+<li>加 <code>return_exceptions=True</code> 后，某个任务报错不会中断其他任务，错误会作为结果返回。</li>
+<li>不要写成 <code>await fetch(&quot;a&quot;); await fetch(&quot;b&quot;)</code>，那样是串行，耗时是相加的。</li>
+</ul>
+<h3 id="wait-for-与-wait"><a href="#wait-for-与-wait" class="headerlink" title="wait_for 与 wait"></a>wait_for 与 wait</h3><div class="highlight-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">await</span> asyncio.wait_for(fetch(<span class="string">&quot;a&quot;</span>, <span class="number">5</span>), timeout=<span class="number">2</span>)    <span class="comment"># 超时会抛 TimeoutError</span></span><br><span class="line"><span class="keyword">await</span> asyncio.wait([task_a, task_b], timeout=<span class="number">3</span>, return_when=asyncio.FIRST_COMPLETED)</span><br></pre></td></tr></table></figure></div>
+
+<p><code>wait_for</code> 用于给单个任务加超时，<code>wait</code> 用于等待一组任务中的某个或全部完成。</p>
+<h2 id="常用工具"><a href="#常用工具" class="headerlink" title="常用工具"></a>常用工具</h2><table>
+<thead>
+<tr>
+<th>工具</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>asyncio.run(coro)</code></td>
+<td>启动事件循环并执行协程</td>
+</tr>
+<tr>
+<td><code>asyncio.sleep(秒)</code></td>
+<td>异步等待，不阻塞事件循环</td>
+</tr>
+<tr>
+<td><code>asyncio.create_task(coro)</code></td>
+<td>把协程变成可调度的任务</td>
+</tr>
+<tr>
+<td><code>asyncio.gather(*coros)</code></td>
+<td>并发执行并收集结果</td>
+</tr>
+<tr>
+<td><code>asyncio.wait_for(coro, timeout)</code></td>
+<td>带超时的等待</td>
+</tr>
+<tr>
+<td><code>asyncio.Queue()</code></td>
+<td>异步队列，<code>await queue.put()</code> &#x2F; <code>await queue.get()</code></td>
+</tr>
+<tr>
+<td><code>asyncio.Lock()</code></td>
+<td>异步锁，保护共享资源</td>
+</tr>
+<tr>
+<td><code>asyncio.Semaphore(n)</code></td>
+<td>限制同时运行的任务数量</td>
+</tr>
+<tr>
+<td><code>asyncio.Event()</code></td>
+<td>事件通知，<code>set()</code> &#x2F; <code>wait()</code></td>
+</tr>
+<tr>
+<td><code>asyncio.to_thread(func, *args)</code></td>
+<td>把阻塞函数丢到线程池执行</td>
+</tr>
+<tr>
+<td><code>asyncio.shield(task)</code></td>
+<td>保护任务不被外层取消</td>
+</tr>
+</tbody></table>
+<p>限制并发数量时用信号量，比手动计数简单：</p>
+<div class="highlight-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">async</span> <span class="keyword">def</span> <span class="title function_">worker</span>(<span class="params">name, semaphore</span>):</span><br><span class="line">    <span class="keyword">async</span> <span class="keyword">with</span> semaphore:</span><br><span class="line">        <span class="keyword">await</span> asyncio.sleep(<span class="number">1</span>)</span><br><span class="line">        <span class="built_in">print</span>(name)</span><br><span class="line"></span><br><span class="line"><span class="keyword">async</span> <span class="keyword">def</span> <span class="title function_">main</span>():</span><br><span class="line">    semaphore = asyncio.Semaphore(<span class="number">3</span>)</span><br><span class="line">    <span class="keyword">await</span> asyncio.gather(*[worker(<span class="built_in">str</span>(i), semaphore) <span class="keyword">for</span> i <span class="keyword">in</span> <span class="built_in">range</span>(<span class="number">10</span>)])</span><br></pre></td></tr></table></figure></div>
+
+<h2 id="同步与异步的混用"><a href="#同步与异步的混用" class="headerlink" title="同步与异步的混用"></a>同步与异步的混用</h2><ul>
+<li>协程里不要直接调用 <code>time.sleep()</code>、<code>requests.get()</code> 这类阻塞函数，它们会卡住整个事件循环，所有任务一起停摆。</li>
+<li>需要等待用 <code>await asyncio.sleep()</code>；需要发请求用 <code>aiohttp</code>、<code>httpx</code> 这类异步库。</li>
+<li>实在只有同步实现时，用 <code>await asyncio.to_thread(func, ...)</code> 把它放到线程池里跑。</li>
+<li>在同步代码里调用协程，用 <code>asyncio.run()</code>；如果当前已经处在事件循环里（比如 Jupyter、Maya 的某些环境），再调 <code>asyncio.run()</code> 会报错，此时应改用 <code>create_task</code> 或 <code>run_coroutine_threadsafe</code>。</li>
+</ul>
+<h2 id="常见问题"><a href="#常见问题" class="headerlink" title="常见问题"></a>常见问题</h2><ul>
+<li>**<code>RuntimeWarning: coroutine was never awaited</code>**：调用了协程函数但没加 <code>await</code>，或者没有交给 <code>create_task</code>。</li>
+<li>**<code>RuntimeError: asyncio.run() cannot be called from a running event loop</code>**：事件循环里又套了一层 <code>asyncio.run()</code>，改用 <code>await</code> 直接等待协程。</li>
+<li><strong>任务报错却看不到异常</strong>：任务没人等待时，异常会被吞掉。用 <code>gather(return_exceptions=True)</code>，或者给任务加 <code>add_done_callback</code> 打印异常。</li>
+<li><strong><code>get_event_loop()</code> 的弃用警告</strong>：新代码统一用 <code>asyncio.run()</code>，不要自己取循环再手动关闭。</li>
+<li><strong>异步并没有变快</strong>：多半是里面混入了阻塞调用，或者多个任务是串行 <code>await</code> 的，检查是否用上了 <code>gather</code> 或 <code>create_task</code>。</li>
+</ul>
+<p>代码参考自：<a class="link"   target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=0t0RD9H_80s&list=PLfQqWeOCIH4ClkdjqvTuc9hnCnagSlBHE&index=4" >麦兜搞IT的教程 <i class="fa-regular fa-arrow-up-right-from-square fa-sm"></i></a><br>异步编程概念参考自：<a class="link"   target="_blank" rel="noopener" href="https://blog.csdn.net/mieleizhi0522/article/details/82142856" >python中yield的用法详解——最简单，最清晰的解释 <i class="fa-regular fa-arrow-up-right-from-square fa-sm"></i></a></p>
 
         </div>
 
@@ -422,7 +516,7 @@
         
             <li>
                 <strong>更新于
-                    :</strong> 2023-11-15 17:06:00
+                    :</strong> 2026-12-12 22:36:03
             </li>
         
         <li>
@@ -546,7 +640,7 @@
     <div class="post-toc">
         <div class="toc-title">此页目录</div>
         <div class="page-title">asynchronous programing异步编程基础</div>
-        <ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%89%8D%E8%A8%80%E2%9C%A8"><span class="nav-text">前言✨</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%BE%E4%B8%AA%F0%9F%8C%B0%EF%BC%9A"><span class="nav-text">举个🌰：</span></a></li></ol>
+        <ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%89%8D%E8%A8%80%E2%9C%A8"><span class="nav-text">前言✨</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%BE%E4%B8%AA%F0%9F%8C%B0%EF%BC%9A"><span class="nav-text">举个🌰：</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#async-await-%E7%9A%84%E5%9F%BA%E6%9C%AC%E8%A7%84%E5%88%99"><span class="nav-text">async &#x2F; await 的基本规则</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BB%BB%E5%8A%A1%E4%B8%8E%E5%B9%B6%E5%8F%91"><span class="nav-text">任务与并发</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#create-task"><span class="nav-text">create_task</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#gather"><span class="nav-text">gather</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#wait-for-%E4%B8%8E-wait"><span class="nav-text">wait_for 与 wait</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B8%B8%E7%94%A8%E5%B7%A5%E5%85%B7"><span class="nav-text">常用工具</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%90%8C%E6%AD%A5%E4%B8%8E%E5%BC%82%E6%AD%A5%E7%9A%84%E6%B7%B7%E7%94%A8"><span class="nav-text">同步与异步的混用</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98"><span class="nav-text">常见问题</span></a></li></ol>
 
     </div>
 </div>
@@ -574,7 +668,7 @@
               <span>2023</span>
               -
             
-            2025&nbsp;&nbsp;<i class="fa-solid fa-heart fa-beat" style="--fa-animation-duration: 0.5s; color: #f54545"></i>&nbsp;&nbsp;<a href="/">Arya</a>
+            2026&nbsp;&nbsp;<i class="fa-solid fa-heart fa-beat" style="--fa-animation-duration: 0.5s; color: #f54545"></i>&nbsp;&nbsp;<a href="/">Arya</a>
         </div>
         
             <script data-swup-reload-script src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>

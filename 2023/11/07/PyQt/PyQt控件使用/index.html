@@ -18,15 +18,15 @@
     <meta name="googlebot" content="index,follow">
     <meta name="revisit-after" content="1 days">
     
-        <meta name="description" content="前言✨     “QtCore”模块主要包含了一些非GUI的基础功能，包含事件循环与Qt的信号机制。此外，还提供了跨平台的Unicode、线程、内存映射文件、共享内存、正则表达式和用户设置。     “QtWigets”模块包含了大多数的控件类型。包含按钮、文本框、列表等常见控件     ““uic”子模块能够将Qt的窗体文件转换为Python代码，能够即时读入窗体文件并且显示出来。  参考来自于">
+        <meta name="description" content="前言✨ QtCore 模块主要提供非 GUI 的基础功能，包括事件循环与 Qt 的信号机制，此外还提供跨平台的 Unicode、线程、内存映射文件、共享内存、正则表达式与用户设置。 QtWidgets 模块包含大多数控件类型，例如按钮、文本框、列表等常见控件。 uic 子模块可将 Qt 的窗体文件转换为 Python 代码，并能即时读入窗体文件并显示。  参考自维基百科  PyQt 控件的使用⛏️">
 <meta property="og:type" content="article">
 <meta property="og:title" content="PyQt控件使用">
 <meta property="og:url" content="https://aryagala0.github.io/2023/11/07/PyQt/PyQt%E6%8E%A7%E4%BB%B6%E4%BD%BF%E7%94%A8/index.html">
 <meta property="og:site_name" content="AryaGala&#39;s Bolg">
-<meta property="og:description" content="前言✨     “QtCore”模块主要包含了一些非GUI的基础功能，包含事件循环与Qt的信号机制。此外，还提供了跨平台的Unicode、线程、内存映射文件、共享内存、正则表达式和用户设置。     “QtWigets”模块包含了大多数的控件类型。包含按钮、文本框、列表等常见控件     ““uic”子模块能够将Qt的窗体文件转换为Python代码，能够即时读入窗体文件并且显示出来。  参考来自于">
+<meta property="og:description" content="前言✨ QtCore 模块主要提供非 GUI 的基础功能，包括事件循环与 Qt 的信号机制，此外还提供跨平台的 Unicode、线程、内存映射文件、共享内存、正则表达式与用户设置。 QtWidgets 模块包含大多数控件类型，例如按钮、文本框、列表等常见控件。 uic 子模块可将 Qt 的窗体文件转换为 Python 代码，并能即时读入窗体文件并显示。  参考自维基百科  PyQt 控件的使用⛏️">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2023-11-07T10:30:00.000Z">
-<meta property="article:modified_time" content="2024-03-12T11:25:48.346Z">
+<meta property="article:modified_time" content="2026-12-12T14:33:48.334Z">
 <meta property="article:author" content="AryaGala">
 <meta property="article:tag" content="python">
 <meta property="article:tag" content="PyQt">
@@ -364,8 +364,8 @@
     
         <span class="article-date article-meta-item">
             <i class="fa-regular fa-wrench"></i>&nbsp;
-            <span class="desktop">2024-03-12 19:25:48</span>
-            <span class="mobile">2024-03-12 19:25:48</span>
+            <span class="desktop">2026-12-12 22:33:48</span>
+            <span class="mobile">2026-12-12 22:33:48</span>
             <span class="hover-info">更新</span>
         </span>
     
@@ -433,15 +433,14 @@
 
 
         <div class="article-content markdown-body">
-            <h1 id="前言✨"><a href="#前言✨" class="headerlink" title="前言✨"></a>前言✨</h1><ul>
-    <li>“QtCore”模块主要包含了一些非GUI的基础功能，包含事件循环与Qt的信号机制。此外，还提供了跨平台的Unicode、线程、内存映射文件、共享内存、正则表达式和用户设置。</li>
-    <li>“QtWigets”模块包含了大多数的控件类型。包含按钮、文本框、列表等常见控件</li>
-    <li>““uic”子模块能够将Qt的窗体文件转换为Python代码，能够即时读入窗体文件并且显示出来。</li>
+            <h2 id="前言✨"><a href="#前言✨" class="headerlink" title="前言✨"></a>前言✨</h2><ul>
+<li><code>QtCore</code> 模块主要提供非 GUI 的基础功能，包括事件循环与 Qt 的信号机制，此外还提供跨平台的 Unicode、线程、内存映射文件、共享内存、正则表达式与用户设置。</li>
+<li><code>QtWidgets</code> 模块包含大多数控件类型，例如按钮、文本框、列表等常见控件。</li>
+<li><code>uic</code> 子模块可将 Qt 的窗体文件转换为 Python 代码，并能即时读入窗体文件并显示。</li>
 </ul>
-参考来自于[维基百科](https://zh.wikipedia.org/wiki/PyQt)
-
-<h1 id="PyQt控件的使用⛏️"><a href="#PyQt控件的使用⛏️" class="headerlink" title="PyQt控件的使用⛏️"></a>PyQt控件的使用⛏️</h1><p>PyQt控件通常在QtWidgets模块下，通过<a class="link"   target="_blank" rel="noopener" href="https://doc.qt.io/qtforpython-6/PySide6/QtWidgets/index.html" >PyQt文档 <i class="fa-regular fa-arrow-up-right-from-square fa-sm"></i></a>可以查询具体的用法。下面是我常用的一些PyQt控件的用法总结：</p>
-<h2 id="QFrame🖽🏷️📋"><a href="#QFrame🖽🏷️📋" class="headerlink" title="QFrame🖽🏷️📋"></a>QFrame🖽🏷️📋</h2><p>QFrame是一些有边框控件的基类，这些控件包括QLabel,QSrollArea,QListWidget,QTableWidget等等<br>下面是QFrame的一些方法，用于调整边框样式。<br><a class="link"   target="_blank" rel="noopener" href="https://doc.qt.io/qtforpython-6/PySide6/QtWidgets/QFrame.html" >参考来自:Qt文档 <i class="fa-regular fa-arrow-up-right-from-square fa-sm"></i></a></p>
+<p>参考自<a class="link"   target="_blank" rel="noopener" href="https://zh.wikipedia.org/wiki/PyQt" >维基百科 <i class="fa-regular fa-arrow-up-right-from-square fa-sm"></i></a></p>
+<h2 id="PyQt-控件的使用⛏️"><a href="#PyQt-控件的使用⛏️" class="headerlink" title="PyQt 控件的使用⛏️"></a>PyQt 控件的使用⛏️</h2><p>PyQt 控件通常位于 <code>QtWidgets</code> 模块下，具体用法可查阅 <a class="link"   target="_blank" rel="noopener" href="https://doc.qt.io/qtforpython-6/PySide6/QtWidgets/index.html" >PyQt 文档 <i class="fa-regular fa-arrow-up-right-from-square fa-sm"></i></a>。下面总结我常用的一些控件用法：</p>
+<h2 id="QFrame🖽🏷️📋"><a href="#QFrame🖽🏷️📋" class="headerlink" title="QFrame🖽🏷️📋"></a>QFrame🖽🏷️📋</h2><p>QFrame 是一类带边框控件的基类，包括 QLabel、QScrollArea、QListWidget、QTableWidget 等。<br>下面列出 QFrame 中用于调整边框样式的方法。<br><a class="link"   target="_blank" rel="noopener" href="https://doc.qt.io/qtforpython-6/PySide6/QtWidgets/QFrame.html" >参考自 Qt 文档 <i class="fa-regular fa-arrow-up-right-from-square fa-sm"></i></a></p>
 <table>
     <thead>
         <tr>
@@ -532,15 +531,11 @@
         </tr>
         <tr>
             <th>addItems(list)</th>
-            <th>往列表框中添加一些项目</th>
-        </tr>
-        <tr>
-            <th>addItems(list)</th>
-            <th>往列表框中添加一些项目</th>
+            <th>往列表框中批量添加项目</th>
         </tr>
         <tr>
             <th>setCurrentItem(item)</th>
-            <th>把当前选择项设置为</th>
+            <th>将给定项目设为当前选中项</th>
         </tr>
         <tr>
             <th>removeItemWidget(item)</th>
@@ -578,7 +573,7 @@
     </tbody>
 </table>
 
-<h3 id="QListWidgetItem"><a href="#QListWidgetItem" class="headerlink" title="QListWidgetItem"></a>QListWidgetItem</h3><p>列表项目类，是QListWiget中的列表项。<br><br>下面是QListWidgetItem中的方法🌰：<br><a class="link"   target="_blank" rel="noopener" href="https://doc.qt.io/qtforpython-6/PySide6/QtWidgets/QListWidgetItem.html" >参考来自:Qt文档 <i class="fa-regular fa-arrow-up-right-from-square fa-sm"></i></a></p>
+<h3 id="QListWidgetItem"><a href="#QListWidgetItem" class="headerlink" title="QListWidgetItem"></a>QListWidgetItem</h3><p>列表项类，即 QListWidget 中的单个列表项。<br><br>下面是 QListWidgetItem 中的方法🌰：<br><a class="link"   target="_blank" rel="noopener" href="https://doc.qt.io/qtforpython-6/PySide6/QtWidgets/QListWidgetItem.html" >参考自 Qt 文档 <i class="fa-regular fa-arrow-up-right-from-square fa-sm"></i></a></p>
 <table>
     <thead>
         <tr>
@@ -597,7 +592,7 @@
         </tr>
         <tr>
             <th>setTextAlignment(QtCore.Qt.AlignmentFlag)</th>
-            <th>设置每一项列表的背景颜色</th>
+            <th>设置项目文字的对齐方式</th>
         </tr>
         <tr>
             <th>setBackground(QtGui.QBrush)</th>
@@ -626,7 +621,7 @@
     </tbody>
 </table>
 
-<h3 id="QScrollArea"><a href="#QScrollArea" class="headerlink" title="QScrollArea"></a>QScrollArea</h3><p>滑块。给大块的控件提供可滑动视图。（有待研究）<br><br>下面是QListWidgetItem中的方法🌰：<br><a class="link"   target="_blank" rel="noopener" href="https://doc.qt.io/qtforpython-6/PySide6/QtWidgets/QScrollArea.html" >参考来自:Qt文档 <i class="fa-regular fa-arrow-up-right-from-square fa-sm"></i></a></p>
+<h3 id="QScrollArea"><a href="#QScrollArea" class="headerlink" title="QScrollArea"></a>QScrollArea</h3><p>滚动区域，为大块控件提供可滚动的视图（有待深入研究）。<br><br>下面是 QScrollArea 中的方法🌰：<br><a class="link"   target="_blank" rel="noopener" href="https://doc.qt.io/qtforpython-6/PySide6/QtWidgets/QScrollArea.html" >参考自 Qt 文档 <i class="fa-regular fa-arrow-up-right-from-square fa-sm"></i></a></p>
 <table>
     <thead>
         <tr>
@@ -647,7 +642,7 @@
 </table>
 
 
-<h2 id="QAbstractButton🖱️"><a href="#QAbstractButton🖱️" class="headerlink" title="QAbstractButton🖱️"></a>QAbstractButton🖱️</h2><p>QAbstractButton类为抽象类，不能实例化，是QPushButton，QToolButton，QRadioButton和QCheckBox等的基类。<br><br>下面的方法用于判断按钮的状态🌰：<br><br><a class="link"   target="_blank" rel="noopener" href="https://blog.csdn.net/jia666666/article/details/81513443" >参考来自：jia666666的博客 <i class="fa-regular fa-arrow-up-right-from-square fa-sm"></i></a></p>
+<h2 id="QAbstractButton🖱️"><a href="#QAbstractButton🖱️" class="headerlink" title="QAbstractButton🖱️"></a>QAbstractButton🖱️</h2><p>QAbstractButton 是抽象类，不能实例化，是 QPushButton、QToolButton、QRadioButton、QCheckBox 等按钮控件的基类。<br><br>下面的方法用于判断按钮的状态🌰：<br><br><a class="link"   target="_blank" rel="noopener" href="https://blog.csdn.net/jia666666/article/details/81513443" >参考来自：jia666666的博客 <i class="fa-regular fa-arrow-up-right-from-square fa-sm"></i></a></p>
 <table>
     <thead>
         <tr>
@@ -726,8 +721,8 @@
     </tbody>
 </table>
 
-<h3 id="QPushButton"><a href="#QPushButton" class="headerlink" title="QPushButton"></a>QPushButton</h3><p>QPushButton继承QAbstractButton的方法，基本上使用的方法都是QAbstractButton存在的，它自己的方法没有什么常用到的，这里就不过多赘述了。</p>
-<h3 id="QCheckBox"><a href="#QCheckBox" class="headerlink" title="QCheckBox"></a>QCheckBox</h3><p>复选框一般情况下有两种状态：勾选和不勾选，可以将复选框设置为三态模式，进行更多情况的使用，三态模式分别为：勾选、半勾选、不勾选。（PySide6.QtCore.Qt.CheckState）<br><br> <a class="link"   target="_blank" rel="noopener" href="https://blog.csdn.net/jia666666/article/details/81533763" >参考来自：jia666666的博客 <i class="fa-regular fa-arrow-up-right-from-square fa-sm"></i></a></p>
+<h3 id="QPushButton"><a href="#QPushButton" class="headerlink" title="QPushButton"></a>QPushButton</h3><p>QPushButton 继承 QAbstractButton 的方法，常用方法基本都来自父类；它自身并没有太多高频方法，此处不再展开。</p>
+<h3 id="QCheckBox"><a href="#QCheckBox" class="headerlink" title="QCheckBox"></a>QCheckBox</h3><p>复选框通常有两种状态：勾选与不勾选。也可以启用三态模式以获得更丰富的行为，三种状态分别为勾选、半勾选、不勾选（PySide6.QtCore.Qt.CheckState）。<br><br> <a class="link"   target="_blank" rel="noopener" href="https://blog.csdn.net/jia666666/article/details/81533763" >参考来自：jia666666的博客 <i class="fa-regular fa-arrow-up-right-from-square fa-sm"></i></a></p>
 <table>
     <thead>
         <tr>
@@ -786,7 +781,7 @@
     </tbody>
 </table>
 
-<h3 id="QRadioButton"><a href="#QRadioButton" class="headerlink" title="QRadioButton"></a>QRadioButton</h3><p>QRadioButton（单选框）继承QAbstractButton的方法，基本上使用的方法都是QAbstractButton存在的，唯一一点事QRaidoButton有组的特性，每一组RadioButton只能有一个按钮被激活。</p>
+<h3 id="QRadioButton"><a href="#QRadioButton" class="headerlink" title="QRadioButton"></a>QRadioButton</h3><p>QRadioButton（单选框）继承 QAbstractButton 的方法，常用方法基本都来自父类。它额外具备分组特性：同一组内只能有一个按钮处于选中状态。</p>
 <table>
     <thead>
         <tr>
@@ -802,7 +797,7 @@
     </tbody>
 </table>
 
-<h2 id="输入控件✒️"><a href="#输入控件✒️" class="headerlink" title="输入控件✒️"></a>输入控件✒️</h2><h3 id="QLineEdit"><a href="#QLineEdit" class="headerlink" title="QLineEdit"></a>QLineEdit</h3><p>该控件可以控制或者限制用户的输入行为。通过掩码属性（setInputMask）和验证器(setValidator)来达到。<br><br>下面是QLineEdit提供的一些方法🌰：<br><a class="link"   target="_blank" rel="noopener" href="https://doc.qt.io/qtforpython-6/PySide6/QtWidgets/QLineEdit.html#id11" >参考来自：Qt文档 <i class="fa-regular fa-arrow-up-right-from-square fa-sm"></i></a></p>
+<h2 id="输入控件✒️"><a href="#输入控件✒️" class="headerlink" title="输入控件✒️"></a>输入控件✒️</h2><h3 id="QLineEdit"><a href="#QLineEdit" class="headerlink" title="QLineEdit"></a>QLineEdit</h3><p>该控件可控制或限制用户的输入行为，主要借助掩码（setInputMask）与验证器（setValidator）实现。<br><br>下面是 QLineEdit 提供的一些方法🌰：<br><a class="link"   target="_blank" rel="noopener" href="https://doc.qt.io/qtforpython-6/PySide6/QtWidgets/QLineEdit.html#id11" >参考来自：Qt文档 <i class="fa-regular fa-arrow-up-right-from-square fa-sm"></i></a></p>
 <table>
     <thead>
         <tr>
@@ -829,11 +824,11 @@
         </tr>
         <tr>
             <th>placeholderText()</th>
-            <th>返回保持文本</th>
+            <th>返回占位文本</th>
         </tr>
         <tr>
             <th>setPlaceholderText(string)</th>
-            <th>设置保持文本</th>
+            <th>设置占位文本</th>
         </tr>
         <tr>
             <th>alignment()</th>
@@ -887,7 +882,7 @@
 
 
 
-<h3 id="QComboBox"><a href="#QComboBox" class="headerlink" title="QComboBox"></a>QComboBox</h3><p>下拉列表框，在下拉列表中提供一些选项供给选择<br><br>下面是QComboBox提供的一些方法🌰：<br><a class="link"   target="_blank" rel="noopener" href="https://doc.qt.io/qtforpython-6/PySide6/QtWidgets/QComboBox.html" >参考来自：Qt文档 <i class="fa-regular fa-arrow-up-right-from-square fa-sm"></i></a></p>
+<h3 id="QComboBox"><a href="#QComboBox" class="headerlink" title="QComboBox"></a>QComboBox</h3><p>下拉列表框，在下拉列表中提供若干选项供用户选择。<br><br>下面是 QComboBox 提供的一些方法🌰：<br><a class="link"   target="_blank" rel="noopener" href="https://doc.qt.io/qtforpython-6/PySide6/QtWidgets/QComboBox.html" >参考来自：Qt文档 <i class="fa-regular fa-arrow-up-right-from-square fa-sm"></i></a></p>
 <table>
     <thead>
         <tr>
@@ -950,7 +945,7 @@
     </tbody>
 </table>
 
-<h2 id="QAbstractSlider🎚️"><a href="#QAbstractSlider🎚️" class="headerlink" title="QAbstractSlider🎚️"></a>QAbstractSlider🎚️</h2><p>可以滑动的控件，提供输入一个范围内的数的类，是QSlider、QScrollBar等的基类<br><br>下面是QAbstractSlider提供的一些方法🌰：</p>
+<h2 id="QAbstractSlider🎚️"><a href="#QAbstractSlider🎚️" class="headerlink" title="QAbstractSlider🎚️"></a>QAbstractSlider🎚️</h2><p>可滑动控件，用于输入某个范围内的数值，是 QSlider、QScrollBar 等的基类。<br><br>下面是 QAbstractSlider 提供的一些方法🌰：</p>
 <table>
     <thead>
         <tr>
@@ -997,7 +992,7 @@
     </tbody>
 </table>
 
-<h3 id="QSlider"><a href="#QSlider" class="headerlink" title="QSlider"></a>QSlider</h3><p>滑块，滑动输入数值，下面是QSlider提供的一些方法🌰：<br><a class="link"   target="_blank" rel="noopener" href="https://doc.qt.io/qtforpython-6/PySide6/QtWidgets/QAbstractSlider.html" >参考来自：Qt文档 <i class="fa-regular fa-arrow-up-right-from-square fa-sm"></i></a></p>
+<h3 id="QSlider"><a href="#QSlider" class="headerlink" title="QSlider"></a>QSlider</h3><p>滑块，通过拖动输入数值。下面是 QSlider 提供的一些方法🌰：<br><a class="link"   target="_blank" rel="noopener" href="https://doc.qt.io/qtforpython-6/PySide6/QtWidgets/QAbstractSlider.html" >参考来自：Qt文档 <i class="fa-regular fa-arrow-up-right-from-square fa-sm"></i></a></p>
 <table>
     <thead>
         <tr>
@@ -1053,7 +1048,7 @@
     </tbody>
 </table>
 
-<h3 id="QPrograssBar"><a href="#QPrograssBar" class="headerlink" title="QPrograssBar"></a>QPrograssBar</h3><p>进度条，显示程序（一般用于循环程序）的进度。下面是QPrograssBar提供的一些方法🌰：<br><a class="link"   target="_blank" rel="noopener" href="https://doc.qt.io/qtforpython-6/PySide6/QtWidgets/QProgressBar.html" >参考来自：Qt文档 <i class="fa-regular fa-arrow-up-right-from-square fa-sm"></i></a></p>
+<h3 id="QProgressBar"><a href="#QProgressBar" class="headerlink" title="QProgressBar"></a>QProgressBar</h3><p>进度条，用于显示程序（通常是循环流程）的进度。下面是 QProgressBar 提供的一些方法🌰：<br><a class="link"   target="_blank" rel="noopener" href="https://doc.qt.io/qtforpython-6/PySide6/QtWidgets/QProgressBar.html" >参考来自：Qt文档 <i class="fa-regular fa-arrow-up-right-from-square fa-sm"></i></a></p>
 <table>
     <thead>
         <tr>
@@ -1088,9 +1083,1251 @@
         </tr>
     </tbody>
 </table>
-更改PrograssBar进度条的颜色可以在stylesheet中使用qss更改，🌰：
+要修改 QProgressBar 进度条的颜色，可通过 stylesheet 中的 QSS 实现，🌰：
 <div class="highlight-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">QWidgets.QPrograssBar.setStyleSheet(&quot;QProgressBar &#123; border: 4px solid grey; &quot;</span><br><span class="line">&quot;border-radius: 10px; background-color: #FFFFFF; text-align: center;&quot;</span><br><span class="line">&quot;color:rgb(80,80,80);font: 15pt &#x27;Comic Sans MS&#x27;;&#125;&quot;</span><br><span class="line">&quot;QProgressBar::chunk &#123;background:QLinearGradient(x1:0,y1:0,x2:2,y2:0,stop:0 rgb(47,161,202),&quot;</span><br><span class="line">&quot;stop:1  rgb(43,220,112));&#125;&quot;)</span><br></pre></td></tr></table></figure></div>
 
+<h2 id="通用方法与信号"><a href="#通用方法与信号" class="headerlink" title="通用方法与信号"></a>通用方法与信号</h2><p>不管哪种控件，下面这些方法都能用，先掌握它们可以省掉很多查文档的时间：</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>setEnabled(bool)</code></td>
+<td>启用或禁用控件</td>
+</tr>
+<tr>
+<td><code>setVisible(bool)</code> &#x2F; <code>show()</code> &#x2F; <code>hide()</code></td>
+<td>显示或隐藏</td>
+</tr>
+<tr>
+<td><code>setGeometry(x, y, w, h)</code></td>
+<td>设置位置与大小</td>
+</tr>
+<tr>
+<td><code>resize(w, h)</code> &#x2F; <code>move(x, y)</code></td>
+<td>只改大小或只改位置</td>
+</tr>
+<tr>
+<td><code>setFixedSize(w, h)</code></td>
+<td>固定大小</td>
+</tr>
+<tr>
+<td><code>setMinimumSize(w, h)</code> &#x2F; <code>setMaximumSize(w, h)</code></td>
+<td>限制大小范围</td>
+</tr>
+<tr>
+<td><code>setWindowTitle(str)</code></td>
+<td>设置窗口标题</td>
+</tr>
+<tr>
+<td><code>setWindowIcon(QIcon)</code></td>
+<td>设置窗口图标</td>
+</tr>
+<tr>
+<td><code>setToolTip(str)</code> &#x2F; <code>setStatusTip(str)</code></td>
+<td>设置提示信息</td>
+</tr>
+<tr>
+<td><code>setStyleSheet(str)</code></td>
+<td>设置 QSS 样式</td>
+</tr>
+<tr>
+<td><code>setObjectName(str)</code></td>
+<td>设置对象名，供 QSS 的 <code>#名字</code> 使用</td>
+</tr>
+<tr>
+<td><code>setFocus()</code></td>
+<td>让控件获得焦点</td>
+</tr>
+<tr>
+<td><code>setLayout(QLayout)</code> &#x2F; <code>layout()</code></td>
+<td>设置或获取布局</td>
+</tr>
+<tr>
+<td><code>setContentsMargins(l, t, r, b)</code></td>
+<td>设置控件内边距</td>
+</tr>
+<tr>
+<td><code>setSizePolicy(h, v)</code></td>
+<td>设置伸缩策略</td>
+</tr>
+<tr>
+<td><code>parent()</code> &#x2F; <code>children()</code></td>
+<td>获取父控件与子控件</td>
+</tr>
+<tr>
+<td><code>findChild(类型, 名字)</code> &#x2F; <code>findChildren(类型)</code></td>
+<td>按类型查找子控件</td>
+</tr>
+<tr>
+<td><code>grab()</code></td>
+<td>截取控件图像，返回 QPixmap</td>
+</tr>
+<tr>
+<td><code>update()</code> &#x2F; <code>repaint()</code></td>
+<td>请求重绘</td>
+</tr>
+<tr>
+<td><code>close()</code> &#x2F; <code>deleteLater()</code></td>
+<td>关闭或延迟销毁</td>
+</tr>
+</tbody></table>
+<p>信号方面，<code>destroyed</code> 在控件销毁时发出，<code>objectNameChanged</code> 在对象名变化时发出，其余信号与具体控件有关。</p>
+<h2 id="布局"><a href="#布局" class="headerlink" title="布局"></a>布局</h2><p>控件的位置不建议靠 <code>move()</code> 一个个摆，用布局管理器可以让界面随窗口自动伸缩。</p>
+<h3 id="QHBoxLayout-QVBoxLayout"><a href="#QHBoxLayout-QVBoxLayout" class="headerlink" title="QHBoxLayout &#x2F; QVBoxLayout"></a>QHBoxLayout &#x2F; QVBoxLayout</h3><p>水平布局与垂直布局，两者的方法完全一致，只是排列方向不同。</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>addWidget(widget, stretch, alignment)</code></td>
+<td>添加控件</td>
+</tr>
+<tr>
+<td><code>addLayout(layout)</code></td>
+<td>嵌套子布局</td>
+</tr>
+<tr>
+<td><code>addStretch(int)</code></td>
+<td>添加弹簧，占位用</td>
+</tr>
+<tr>
+<td><code>addSpacing(int)</code></td>
+<td>添加固定间距</td>
+</tr>
+<tr>
+<td><code>insertWidget(index, widget)</code></td>
+<td>在指定位置插入控件</td>
+</tr>
+<tr>
+<td><code>removeWidget(widget)</code></td>
+<td>移除控件（不会销毁）</td>
+</tr>
+<tr>
+<td><code>setSpacing(int)</code></td>
+<td>设置控件间距</td>
+</tr>
+<tr>
+<td><code>setContentsMargins(l, t, r, b)</code></td>
+<td>设置布局外边距</td>
+</tr>
+<tr>
+<td><code>setStretch(index, stretch)</code></td>
+<td>设置某项的伸缩比例</td>
+</tr>
+<tr>
+<td><code>setAlignment(widget, alignment)</code></td>
+<td>设置控件对齐方式</td>
+</tr>
+<tr>
+<td><code>count()</code> &#x2F; <code>itemAt(index)</code> &#x2F; <code>takeAt(index)</code></td>
+<td>统计与遍历布局项</td>
+</tr>
+</tbody></table>
+<h3 id="QGridLayout"><a href="#QGridLayout" class="headerlink" title="QGridLayout"></a>QGridLayout</h3><p>网格布局，适合表单、矩阵排列。</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>addWidget(widget, row, col, rowSpan, colSpan, alignment)</code></td>
+<td>添加控件，可跨行跨列</td>
+</tr>
+<tr>
+<td><code>addLayout(layout, row, col, rowSpan, colSpan)</code></td>
+<td>添加子布局</td>
+</tr>
+<tr>
+<td><code>setRowStretch(row, stretch)</code></td>
+<td>设置某行的伸缩比例</td>
+</tr>
+<tr>
+<td><code>setColumnStretch(col, stretch)</code></td>
+<td>设置某列的伸缩比例</td>
+</tr>
+<tr>
+<td><code>setRowMinimumHeight(row, h)</code></td>
+<td>设置行最小高度</td>
+</tr>
+<tr>
+<td><code>setColumnMinimumWidth(col, w)</code></td>
+<td>设置列最小宽度</td>
+</tr>
+<tr>
+<td><code>setSpacing(int)</code></td>
+<td>设置间距</td>
+</tr>
+<tr>
+<td><code>setContentsMargins(l, t, r, b)</code></td>
+<td>设置外边距</td>
+</tr>
+</tbody></table>
+<h3 id="QFormLayout"><a href="#QFormLayout" class="headerlink" title="QFormLayout"></a>QFormLayout</h3><p>表单布局，左边标签、右边输入控件，成对添加。</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>addRow(label, field)</code></td>
+<td>添加一行，label 可以是字符串或控件</td>
+</tr>
+<tr>
+<td><code>insertRow(index, label, field)</code></td>
+<td>在指定位置插入一行</td>
+</tr>
+<tr>
+<td><code>setLabelAlignment(alignment)</code></td>
+<td>设置标签对齐</td>
+</tr>
+<tr>
+<td><code>setFormAlignment(alignment)</code></td>
+<td>设置整体对齐</td>
+</tr>
+<tr>
+<td><code>setFieldGrowthPolicy(policy)</code></td>
+<td>设置右侧控件如何拉伸</td>
+</tr>
+<tr>
+<td><code>setRowWrapPolicy(policy)</code></td>
+<td>设置是否允许换行排列</td>
+</tr>
+<tr>
+<td><code>setHorizontalSpacing(int)</code> &#x2F; <code>setVerticalSpacing(int)</code></td>
+<td>设置横纵间距</td>
+</tr>
+</tbody></table>
+<h3 id="QStackedLayout-QStackedWidget"><a href="#QStackedLayout-QStackedWidget" class="headerlink" title="QStackedLayout &#x2F; QStackedWidget"></a>QStackedLayout &#x2F; QStackedWidget</h3><p>多个界面叠放在一起，同一时间只显示一个，常用于「设置页」「多步骤向导」。</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>addWidget(widget)</code></td>
+<td>添加一页</td>
+</tr>
+<tr>
+<td><code>insertWidget(index, widget)</code></td>
+<td>插入一页</td>
+</tr>
+<tr>
+<td><code>removeWidget(widget)</code></td>
+<td>移除一页</td>
+</tr>
+<tr>
+<td><code>setCurrentIndex(int)</code> &#x2F; <code>setCurrentWidget(widget)</code></td>
+<td>切换当前页</td>
+</tr>
+<tr>
+<td><code>currentIndex()</code> &#x2F; <code>currentWidget()</code></td>
+<td>获取当前页</td>
+</tr>
+<tr>
+<td><code>count()</code> &#x2F; <code>widget(index)</code></td>
+<td>统计与获取指定页</td>
+</tr>
+</tbody></table>
+<h3 id="QSplitter"><a href="#QSplitter" class="headerlink" title="QSplitter"></a>QSplitter</h3><p>可拖拽的分割布局，常见于左边列表、右边详情的界面。</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>setOrientation(Qt.Horizontal / Qt.Vertical)</code></td>
+<td>设置分割方向</td>
+</tr>
+<tr>
+<td><code>addWidget(widget)</code> &#x2F; <code>insertWidget(index, widget)</code></td>
+<td>添加控件</td>
+</tr>
+<tr>
+<td><code>setSizes(list)</code></td>
+<td>设置各块的初始尺寸</td>
+</tr>
+<tr>
+<td><code>sizes()</code></td>
+<td>获取当前尺寸</td>
+</tr>
+<tr>
+<td><code>setStretchFactor(index, factor)</code></td>
+<td>设置伸缩比例</td>
+</tr>
+<tr>
+<td><code>setCollapsible(index, bool)</code></td>
+<td>是否允许拖到完全折叠</td>
+</tr>
+<tr>
+<td><code>setChildrenCollapsible(bool)</code></td>
+<td>是否允许子控件折叠</td>
+</tr>
+<tr>
+<td><code>setHandleWidth(int)</code></td>
+<td>设置分割条宽度</td>
+</tr>
+<tr>
+<td><code>count()</code> &#x2F; <code>widget(index)</code> &#x2F; <code>indexOf(widget)</code></td>
+<td>统计与查找</td>
+</tr>
+<tr>
+<td><code>saveState()</code> &#x2F; <code>restoreState(state)</code></td>
+<td>保存与恢复布局状态</td>
+</tr>
+</tbody></table>
+<p>布局可以嵌套使用，下面是一个常见的「上面表单、下面按钮」的组合：</p>
+<div class="highlight-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> PyQt5.QtWidgets <span class="keyword">import</span> (QWidget, QVBoxLayout, QFormLayout,</span><br><span class="line">                             QHBoxLayout, QLineEdit, QPushButton, QSpinBox)</span><br><span class="line"></span><br><span class="line">widget = QWidget()</span><br><span class="line">main_layout = QVBoxLayout(widget)</span><br><span class="line"></span><br><span class="line">form_layout = QFormLayout()</span><br><span class="line">name_edit = QLineEdit()</span><br><span class="line">count_spin = QSpinBox()</span><br><span class="line">form_layout.addRow(<span class="string">&quot;名称&quot;</span>, name_edit)</span><br><span class="line">form_layout.addRow(<span class="string">&quot;数量&quot;</span>, count_spin)</span><br><span class="line"></span><br><span class="line">button_layout = QHBoxLayout()</span><br><span class="line">button_layout.addStretch()          <span class="comment"># 把按钮推到右边</span></span><br><span class="line">ok_button = QPushButton(<span class="string">&quot;确定&quot;</span>)</span><br><span class="line">cancel_button = QPushButton(<span class="string">&quot;取消&quot;</span>)</span><br><span class="line">button_layout.addWidget(ok_button)</span><br><span class="line">button_layout.addWidget(cancel_button)</span><br><span class="line"></span><br><span class="line">main_layout.addLayout(form_layout)</span><br><span class="line">main_layout.addLayout(button_layout)</span><br></pre></td></tr></table></figure></div>
+
+<h2 id="数值输入"><a href="#数值输入" class="headerlink" title="数值输入"></a>数值输入</h2><h3 id="QSpinBox"><a href="#QSpinBox" class="headerlink" title="QSpinBox"></a>QSpinBox</h3><p>整数输入框，带上下按钮，也支持键盘输入。</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>setRange(min, max)</code></td>
+<td>设置取值范围</td>
+</tr>
+<tr>
+<td><code>setValue(int)</code> &#x2F; <code>value()</code></td>
+<td>设置与获取当前值</td>
+</tr>
+<tr>
+<td><code>setSingleStep(int)</code></td>
+<td>设置每次增减的步长</td>
+</tr>
+<tr>
+<td><code>setPrefix(str)</code> &#x2F; <code>setSuffix(str)</code></td>
+<td>设置前缀与后缀，如 <code>$</code>、<code>cm</code></td>
+</tr>
+<tr>
+<td><code>setSpecialValueText(str)</code></td>
+<td>最小值时显示的替代文本</td>
+</tr>
+<tr>
+<td><code>setWrapping(bool)</code></td>
+<td>到最大值后是否回绕到最小值</td>
+</tr>
+<tr>
+<td><code>setReadOnly(bool)</code></td>
+<td>是否只读</td>
+</tr>
+<tr>
+<td><code>setAccelerated(bool)</code></td>
+<td>按住按钮是否加速增减</td>
+</tr>
+<tr>
+<td><code>setKeyboardTracking(bool)</code></td>
+<td>输入过程中是否实时发出信号</td>
+</tr>
+<tr>
+<td><code>setGroupSeparatorShown(bool)</code></td>
+<td>是否显示千位分隔符</td>
+</tr>
+</tbody></table>
+<p>信号：<code>valueChanged(int)</code>、<code>textChanged(str)</code>、<code>editingFinished()</code>。</p>
+<h3 id="QDoubleSpinBox"><a href="#QDoubleSpinBox" class="headerlink" title="QDoubleSpinBox"></a>QDoubleSpinBox</h3><p>浮点数版本，方法与 QSpinBox 基本一致，另外多出两个方法：</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>setDecimals(int)</code></td>
+<td>设置小数位数</td>
+</tr>
+<tr>
+<td><code>setSingleStep(float)</code></td>
+<td>设置浮点步长</td>
+</tr>
+</tbody></table>
+<p>信号：<code>valueChanged(float)</code>、<code>textChanged(str)</code>、<code>editingFinished()</code>。</p>
+<h2 id="多行文本"><a href="#多行文本" class="headerlink" title="多行文本"></a>多行文本</h2><h3 id="QTextEdit"><a href="#QTextEdit" class="headerlink" title="QTextEdit"></a>QTextEdit</h3><p>富文本编辑器，支持 HTML、格式化、查找等，适合显示带样式的文本。</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>setPlainText(str)</code> &#x2F; <code>toPlainText()</code></td>
+<td>设置与获取纯文本</td>
+</tr>
+<tr>
+<td><code>setHtml(str)</code> &#x2F; <code>toHtml()</code></td>
+<td>设置与获取 HTML</td>
+</tr>
+<tr>
+<td><code>append(str)</code></td>
+<td>在末尾追加一段</td>
+</tr>
+<tr>
+<td><code>insertPlainText(str)</code></td>
+<td>在光标处插入文本</td>
+</tr>
+<tr>
+<td><code>setPlaceholderText(str)</code></td>
+<td>设置占位提示</td>
+</tr>
+<tr>
+<td><code>setReadOnly(bool)</code></td>
+<td>是否只读</td>
+</tr>
+<tr>
+<td><code>setAcceptRichText(bool)</code></td>
+<td>是否接受富文本粘贴</td>
+</tr>
+<tr>
+<td><code>setLineWrapMode(mode)</code></td>
+<td>设置换行模式</td>
+</tr>
+<tr>
+<td><code>setTextColor(QColor)</code></td>
+<td>设置文字颜色</td>
+</tr>
+<tr>
+<td><code>setFontPointSize(float)</code></td>
+<td>设置字号</td>
+</tr>
+<tr>
+<td><code>setFontWeight(int)</code> &#x2F; <code>setFontItalic(bool)</code></td>
+<td>设置粗体、斜体</td>
+</tr>
+<tr>
+<td><code>find(str, flags)</code></td>
+<td>查找文本</td>
+</tr>
+<tr>
+<td><code>zoomIn(int)</code> &#x2F; <code>zoomOut(int)</code></td>
+<td>缩放</td>
+</tr>
+<tr>
+<td><code>textCursor()</code> &#x2F; <code>setTextCursor(cursor)</code></td>
+<td>获取与设置光标</td>
+</tr>
+<tr>
+<td><code>clear()</code></td>
+<td>清空内容</td>
+</tr>
+</tbody></table>
+<p>信号：<code>textChanged()</code>、<code>cursorPositionChanged()</code>、<code>selectionChanged()</code>、<code>copyAvailable(bool)</code>。</p>
+<h3 id="QPlainTextEdit"><a href="#QPlainTextEdit" class="headerlink" title="QPlainTextEdit"></a>QPlainTextEdit</h3><p>纯文本编辑器，性能比 QTextEdit 好，适合日志、大段代码。</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>setPlainText(str)</code> &#x2F; <code>toPlainText()</code></td>
+<td>设置与获取文本</td>
+</tr>
+<tr>
+<td><code>appendPlainText(str)</code></td>
+<td>追加一行</td>
+</tr>
+<tr>
+<td><code>setMaximumBlockCount(int)</code></td>
+<td>限制最大行数，超出自动删除最早的</td>
+</tr>
+<tr>
+<td><code>setReadOnly(bool)</code></td>
+<td>是否只读</td>
+</tr>
+<tr>
+<td><code>setLineWrapMode(mode)</code></td>
+<td>设置换行模式</td>
+</tr>
+<tr>
+<td><code>setPlaceholderText(str)</code></td>
+<td>设置占位提示</td>
+</tr>
+<tr>
+<td><code>centerOnCursor()</code></td>
+<td>让光标所在行居中显示</td>
+</tr>
+<tr>
+<td><code>zoomIn(int)</code> &#x2F; <code>zoomOut(int)</code></td>
+<td>缩放</td>
+</tr>
+</tbody></table>
+<p>信号：<code>textChanged()</code>、<code>cursorPositionChanged()</code>、<code>blockCountChanged(int)</code>。</p>
+<h2 id="表格"><a href="#表格" class="headerlink" title="表格"></a>表格</h2><h3 id="QTableWidget"><a href="#QTableWidget" class="headerlink" title="QTableWidget"></a>QTableWidget</h3><p>表格控件，适合展示结构化数据，支持单元格内放控件。</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>setRowCount(int)</code> &#x2F; <code>setColumnCount(int)</code></td>
+<td>设置行列数</td>
+</tr>
+<tr>
+<td><code>setHorizontalHeaderLabels(list)</code></td>
+<td>设置表头文字</td>
+</tr>
+<tr>
+<td><code>setVerticalHeaderLabels(list)</code></td>
+<td>设置行标题</td>
+</tr>
+<tr>
+<td><code>setItem(row, col, item)</code> &#x2F; <code>item(row, col)</code></td>
+<td>设置与获取单元格</td>
+</tr>
+<tr>
+<td><code>setCellWidget(row, col, widget)</code> &#x2F; <code>cellWidget(row, col)</code></td>
+<td>单元格内嵌控件</td>
+</tr>
+<tr>
+<td><code>setSpan(row, col, rowSpan, colSpan)</code></td>
+<td>合并单元格</td>
+</tr>
+<tr>
+<td><code>insertRow(int)</code> &#x2F; <code>insertColumn(int)</code></td>
+<td>插入行列</td>
+</tr>
+<tr>
+<td><code>removeRow(int)</code> &#x2F; <code>removeColumn(int)</code></td>
+<td>删除行列</td>
+</tr>
+<tr>
+<td><code>clearContents()</code></td>
+<td>清空内容但保留行列</td>
+</tr>
+<tr>
+<td><code>clear()</code></td>
+<td>清空内容与行列</td>
+</tr>
+<tr>
+<td><code>setColumnWidth(col, w)</code> &#x2F; <code>setRowHeight(row, h)</code></td>
+<td>设置列宽与行高</td>
+</tr>
+<tr>
+<td><code>resizeColumnsToContents()</code></td>
+<td>列宽自适应内容</td>
+</tr>
+<tr>
+<td><code>setSortingEnabled(bool)</code> &#x2F; <code>sortItems(col, order)</code></td>
+<td>排序</td>
+</tr>
+<tr>
+<td><code>setEditTriggers(flags)</code></td>
+<td>设置哪些操作可以进入编辑</td>
+</tr>
+<tr>
+<td><code>setSelectionBehavior(behavior)</code></td>
+<td>选中整行还是单个单元格</td>
+</tr>
+<tr>
+<td><code>setSelectionMode(mode)</code></td>
+<td>单选、多选等</td>
+</tr>
+<tr>
+<td><code>currentRow()</code> &#x2F; <code>currentColumn()</code> &#x2F; <code>currentItem()</code></td>
+<td>获取当前行列与单元格</td>
+</tr>
+<tr>
+<td><code>setCurrentCell(row, col)</code></td>
+<td>设置当前单元格</td>
+</tr>
+<tr>
+<td><code>selectRow(int)</code> &#x2F; <code>selectColumn(int)</code></td>
+<td>选中整行或整列</td>
+</tr>
+<tr>
+<td><code>horizontalHeader()</code> &#x2F; <code>verticalHeader()</code></td>
+<td>获取表头对象</td>
+</tr>
+</tbody></table>
+<p>信号：<code>cellClicked(row, col)</code>、<code>cellDoubleClicked(row, col)</code>、<code>cellChanged(row, col)</code>、<code>itemSelectionChanged()</code>、<code>currentCellChanged(row, col, prevRow, prevCol)</code>。</p>
+<h3 id="QTableWidgetItem"><a href="#QTableWidgetItem" class="headerlink" title="QTableWidgetItem"></a>QTableWidgetItem</h3><p>表格单元格对象，负责一个格子里的内容与样式。</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>setText(str)</code> &#x2F; <code>text()</code></td>
+<td>设置与获取文字</td>
+</tr>
+<tr>
+<td><code>setIcon(QIcon)</code></td>
+<td>设置图标</td>
+</tr>
+<tr>
+<td><code>setBackground(QBrush)</code> &#x2F; <code>setForeground(QBrush)</code></td>
+<td>设置背景色与文字颜色</td>
+</tr>
+<tr>
+<td><code>setTextAlignment(alignment)</code></td>
+<td>设置文字对齐</td>
+</tr>
+<tr>
+<td><code>setCheckState(state)</code> &#x2F; <code>checkState()</code></td>
+<td>设置勾选状态</td>
+</tr>
+<tr>
+<td><code>setFlags(flags)</code></td>
+<td>设置可编辑、可选中等属性</td>
+</tr>
+<tr>
+<td><code>setData(role, value)</code> &#x2F; <code>data(role)</code></td>
+<td>存取自定义数据</td>
+</tr>
+<tr>
+<td><code>setToolTip(str)</code></td>
+<td>设置提示</td>
+</tr>
+</tbody></table>
+<p>常用角色：<code>Qt.DisplayRole</code>（显示内容）、<code>Qt.EditRole</code>（编辑内容）、<code>Qt.UserRole</code>（自定义数据）、<code>Qt.CheckStateRole</code>、<code>Qt.BackgroundRole</code>、<code>Qt.ForegroundRole</code>、<code>Qt.FontRole</code>、<code>Qt.TextAlignmentRole</code>、<code>Qt.DecorationRole</code>（图标）。</p>
+<h2 id="树"><a href="#树" class="headerlink" title="树"></a>树</h2><h3 id="QTreeWidget"><a href="#QTreeWidget" class="headerlink" title="QTreeWidget"></a>QTreeWidget</h3><p>树形控件，适合层级数据，例如资产目录、骨骼结构。</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>setHeaderLabels(list)</code></td>
+<td>设置表头</td>
+</tr>
+<tr>
+<td><code>addTopLevelItem(item)</code></td>
+<td>添加顶层节点</td>
+</tr>
+<tr>
+<td><code>insertTopLevelItem(index, item)</code></td>
+<td>插入顶层节点</td>
+</tr>
+<tr>
+<td><code>topLevelItem(index)</code> &#x2F; <code>topLevelItemCount()</code></td>
+<td>获取顶层节点与数量</td>
+</tr>
+<tr>
+<td><code>invisibleRootItem()</code></td>
+<td>获取隐藏的根节点，用于遍历</td>
+</tr>
+<tr>
+<td><code>setColumnCount(int)</code></td>
+<td>设置列数</td>
+</tr>
+<tr>
+<td><code>expandAll()</code> &#x2F; <code>collapseAll()</code></td>
+<td>展开或收起全部</td>
+</tr>
+<tr>
+<td><code>setSortingEnabled(bool)</code> &#x2F; <code>sortItems(col, order)</code></td>
+<td>排序</td>
+</tr>
+<tr>
+<td><code>setHeaderHidden(bool)</code> &#x2F; <code>setIndentation(int)</code></td>
+<td>隐藏表头、设置缩进</td>
+</tr>
+<tr>
+<td><code>setRootIsDecorated(bool)</code></td>
+<td>顶层节点是否显示展开箭头</td>
+</tr>
+<tr>
+<td><code>currentItem()</code> &#x2F; <code>selectedItems()</code></td>
+<td>获取当前项与选中项</td>
+</tr>
+<tr>
+<td><code>itemAt(pos)</code></td>
+<td>按坐标获取节点</td>
+</tr>
+<tr>
+<td><code>takeTopLevelItem(index)</code></td>
+<td>取出并移除顶层节点</td>
+</tr>
+<tr>
+<td><code>clear()</code></td>
+<td>清空</td>
+</tr>
+</tbody></table>
+<p>信号：<code>itemClicked(item, col)</code>、<code>itemDoubleClicked(item, col)</code>、<code>itemExpanded(item)</code>、<code>itemCollapsed(item)</code>、<code>currentItemChanged(cur, prev)</code>、<code>itemSelectionChanged()</code>。</p>
+<h3 id="QTreeWidgetItem"><a href="#QTreeWidgetItem" class="headerlink" title="QTreeWidgetItem"></a>QTreeWidgetItem</h3><p>树节点对象。</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>setText(col, str)</code> &#x2F; <code>text(col)</code></td>
+<td>设置与获取某一列的文本</td>
+</tr>
+<tr>
+<td><code>addChild(item)</code> &#x2F; <code>addChildren(list)</code></td>
+<td>添加子节点</td>
+</tr>
+<tr>
+<td><code>child(index)</code> &#x2F; <code>childCount()</code></td>
+<td>获取子节点与数量</td>
+</tr>
+<tr>
+<td><code>parent()</code></td>
+<td>获取父节点</td>
+</tr>
+<tr>
+<td><code>takeChild(index)</code> &#x2F; <code>removeChild(item)</code></td>
+<td>移除子节点</td>
+</tr>
+<tr>
+<td><code>setExpanded(bool)</code> &#x2F; <code>isExpanded()</code></td>
+<td>展开状态</td>
+</tr>
+<tr>
+<td><code>setCheckState(col, state)</code></td>
+<td>勾选状态</td>
+</tr>
+<tr>
+<td><code>setIcon(col, QIcon)</code></td>
+<td>设置图标</td>
+</tr>
+<tr>
+<td><code>setData(col, role, value)</code> &#x2F; <code>data(col, role)</code></td>
+<td>存取自定义数据</td>
+</tr>
+<tr>
+<td><code>setSelected(bool)</code> &#x2F; <code>setHidden(bool)</code></td>
+<td>选中与隐藏</td>
+</tr>
+<tr>
+<td><code>setToolTip(col, str)</code></td>
+<td>设置提示</td>
+</tr>
+</tbody></table>
+<h2 id="容器与分页"><a href="#容器与分页" class="headerlink" title="容器与分页"></a>容器与分页</h2><h3 id="QTabWidget"><a href="#QTabWidget" class="headerlink" title="QTabWidget"></a>QTabWidget</h3><p>标签页容器，每个标签对应一个子界面。</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>addTab(widget, label)</code></td>
+<td>添加一页</td>
+</tr>
+<tr>
+<td><code>insertTab(index, widget, label)</code></td>
+<td>插入一页</td>
+</tr>
+<tr>
+<td><code>removeTab(index)</code></td>
+<td>移除一页</td>
+</tr>
+<tr>
+<td><code>setCurrentIndex(int)</code> &#x2F; <code>setCurrentWidget(widget)</code></td>
+<td>切换当前页</td>
+</tr>
+<tr>
+<td><code>currentIndex()</code> &#x2F; <code>currentWidget()</code></td>
+<td>获取当前页</td>
+</tr>
+<tr>
+<td><code>count()</code> &#x2F; <code>widget(index)</code></td>
+<td>统计与获取指定页</td>
+</tr>
+<tr>
+<td><code>setTabText(index, str)</code> &#x2F; <code>tabText(index)</code></td>
+<td>设置与获取标签文字</td>
+</tr>
+<tr>
+<td><code>setTabIcon(index, QIcon)</code></td>
+<td>设置标签图标</td>
+</tr>
+<tr>
+<td><code>setTabPosition(pos)</code></td>
+<td>标签位置（上、下、左、右）</td>
+</tr>
+<tr>
+<td><code>setTabShape(shape)</code></td>
+<td>标签形状</td>
+</tr>
+<tr>
+<td><code>setMovable(bool)</code></td>
+<td>是否可拖动换位</td>
+</tr>
+<tr>
+<td><code>setTabsClosable(bool)</code></td>
+<td>是否显示关闭按钮</td>
+</tr>
+<tr>
+<td><code>setDocumentMode(bool)</code></td>
+<td>文档模式，外观更简洁</td>
+</tr>
+<tr>
+<td><code>setElideMode(mode)</code></td>
+<td>标签文字过长时的省略方式</td>
+</tr>
+</tbody></table>
+<p>信号：<code>currentChanged(int)</code>、<code>tabCloseRequested(int)</code>、<code>tabBarClicked(int)</code>、<code>tabBarDoubleClicked(int)</code>。</p>
+<h3 id="QGroupBox"><a href="#QGroupBox" class="headerlink" title="QGroupBox"></a>QGroupBox</h3><p>分组框，带标题的容器，可以把相关控件归到一起。</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>setTitle(str)</code> &#x2F; <code>title()</code></td>
+<td>设置与获取标题</td>
+</tr>
+<tr>
+<td><code>setCheckable(bool)</code></td>
+<td>标题前是否带复选框</td>
+</tr>
+<tr>
+<td><code>setChecked(bool)</code> &#x2F; <code>isChecked()</code></td>
+<td>分组是否启用</td>
+</tr>
+<tr>
+<td><code>setFlat(bool)</code></td>
+<td>扁平样式，不画边框</td>
+</tr>
+<tr>
+<td><code>setAlignment(alignment)</code></td>
+<td>标题对齐</td>
+</tr>
+</tbody></table>
+<p>信号：<code>toggled(bool)</code>、<code>clicked(bool)</code>。</p>
+<h3 id="QStackedWidget"><a href="#QStackedWidget" class="headerlink" title="QStackedWidget"></a>QStackedWidget</h3><p>与 QStackedLayout 作用相同，但本身是一个控件，可以直接放进布局。</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>addWidget(widget)</code> &#x2F; <code>insertWidget(index, widget)</code></td>
+<td>添加页面</td>
+</tr>
+<tr>
+<td><code>removeWidget(widget)</code></td>
+<td>移除页面</td>
+</tr>
+<tr>
+<td><code>setCurrentIndex(int)</code> &#x2F; <code>setCurrentWidget(widget)</code></td>
+<td>切换页面</td>
+</tr>
+<tr>
+<td><code>currentIndex()</code> &#x2F; <code>currentWidget()</code></td>
+<td>获取当前页</td>
+</tr>
+<tr>
+<td><code>count()</code> &#x2F; <code>widget(index)</code></td>
+<td>统计与获取</td>
+</tr>
+</tbody></table>
+<p>信号：<code>currentChanged(int)</code>、<code>widgetRemoved(int)</code>。</p>
+<h2 id="对话框"><a href="#对话框" class="headerlink" title="对话框"></a>对话框</h2><h3 id="QDialog"><a href="#QDialog" class="headerlink" title="QDialog"></a>QDialog</h3><p>所有对话框的基类。</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>exec()</code> &#x2F; <code>exec_()</code></td>
+<td>以模态方式显示，阻塞直到关闭</td>
+</tr>
+<tr>
+<td><code>show()</code></td>
+<td>以非模态方式显示</td>
+</tr>
+<tr>
+<td><code>open()</code></td>
+<td>以窗口模态显示，不阻塞</td>
+</tr>
+<tr>
+<td><code>accept()</code> &#x2F; <code>reject()</code></td>
+<td>接受或取消，对应返回值 1 &#x2F; 0</td>
+</tr>
+<tr>
+<td><code>done(int)</code></td>
+<td>关闭并设置返回值</td>
+</tr>
+<tr>
+<td><code>result()</code></td>
+<td>获取返回值</td>
+</tr>
+<tr>
+<td><code>setModal(bool)</code></td>
+<td>设置是否模态</td>
+</tr>
+<tr>
+<td><code>setFixedSize(w, h)</code></td>
+<td>固定大小</td>
+</tr>
+</tbody></table>
+<p>信号：<code>accepted()</code>、<code>rejected()</code>、<code>finished(int)</code>。</p>
+<h3 id="QMessageBox"><a href="#QMessageBox" class="headerlink" title="QMessageBox"></a>QMessageBox</h3><p>消息提示框，常用的是几个静态方法，一行就能弹出：</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>information(parent, title, text)</code></td>
+<td>信息提示</td>
+</tr>
+<tr>
+<td><code>warning(parent, title, text)</code></td>
+<td>警告提示</td>
+</tr>
+<tr>
+<td><code>critical(parent, title, text)</code></td>
+<td>错误提示</td>
+</tr>
+<tr>
+<td><code>question(parent, title, text, buttons)</code></td>
+<td>询问框，返回用户点击的按钮</td>
+</tr>
+<tr>
+<td><code>about(parent, title, text)</code></td>
+<td>关于对话框</td>
+</tr>
+<tr>
+<td><code>aboutQt(parent, title)</code></td>
+<td>关于 Qt 的对话框</td>
+</tr>
+</tbody></table>
+<p>实例方法：<code>setText(str)</code>、<code>setInformativeText(str)</code>、<code>setDetailedText(str)</code>、<code>setIcon(icon)</code>、<code>setStandardButtons(buttons)</code>、<code>setDefaultButton(button)</code>、<code>addButton(str, role)</code>、<code>clickedButton()</code>、<code>exec()</code>。</p>
+<div class="highlight-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> PyQt5.QtWidgets <span class="keyword">import</span> QMessageBox</span><br><span class="line"></span><br><span class="line">reply = QMessageBox.question(self, <span class="string">&quot;确认&quot;</span>, <span class="string">&quot;是否覆盖已有文件？&quot;</span>,</span><br><span class="line">                             QMessageBox.Yes | QMessageBox.No,</span><br><span class="line">                             QMessageBox.No)</span><br><span class="line"><span class="keyword">if</span> reply == QMessageBox.Yes:</span><br><span class="line">    <span class="keyword">pass</span></span><br></pre></td></tr></table></figure></div>
+
+<h3 id="QFileDialog"><a href="#QFileDialog" class="headerlink" title="QFileDialog"></a>QFileDialog</h3><p>文件选择对话框，同样以静态方法为主。</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>getOpenFileName(parent, caption, dir, filter)</code></td>
+<td>选择单个文件，返回 <code>(路径, 过滤器)</code></td>
+</tr>
+<tr>
+<td><code>getOpenFileNames(...)</code></td>
+<td>选择多个文件，返回 <code>(路径列表, 过滤器)</code></td>
+</tr>
+<tr>
+<td><code>getSaveFileName(...)</code></td>
+<td>选择保存路径</td>
+</tr>
+<tr>
+<td><code>getExistingDirectory(parent, caption, dir)</code></td>
+<td>选择目录</td>
+</tr>
+</tbody></table>
+<p>实例方法：<code>setFileMode(mode)</code>、<code>setNameFilter(str)</code>、<code>setNameFilters(list)</code>、<code>setDirectory(str)</code>、<code>selectFile(str)</code>、<code>selectedFiles()</code>、<code>setOption(option, bool)</code>。</p>
+<h3 id="QInputDialog"><a href="#QInputDialog" class="headerlink" title="QInputDialog"></a>QInputDialog</h3><p>简易输入框，适合只要一个值的场景。</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>getText(parent, title, label)</code></td>
+<td>输入单行文本，返回 <code>(文本, 是否确认)</code></td>
+</tr>
+<tr>
+<td><code>getMultiLineText(...)</code></td>
+<td>输入多行文本</td>
+</tr>
+<tr>
+<td><code>getInt(parent, title, label, min, max, step)</code></td>
+<td>输入整数</td>
+</tr>
+<tr>
+<td><code>getDouble(...)</code></td>
+<td>输入浮点数</td>
+</tr>
+<tr>
+<td><code>getItem(parent, title, label, items, current)</code></td>
+<td>从下拉列表中选择</td>
+</tr>
+</tbody></table>
+<h3 id="QColorDialog-QFontDialog"><a href="#QColorDialog-QFontDialog" class="headerlink" title="QColorDialog &#x2F; QFontDialog"></a>QColorDialog &#x2F; QFontDialog</h3><div class="highlight-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> PyQt5.QtWidgets <span class="keyword">import</span> QColorDialog, QFontDialog</span><br><span class="line"></span><br><span class="line">color = QColorDialog.getColor()                  <span class="comment"># 返回 QColor</span></span><br><span class="line">font, ok = QFontDialog.getFont()                 <span class="comment"># 返回 (QFont, 是否确认)</span></span><br></pre></td></tr></table></figure></div>
+
+<h2 id="菜单、工具栏与状态栏"><a href="#菜单、工具栏与状态栏" class="headerlink" title="菜单、工具栏与状态栏"></a>菜单、工具栏与状态栏</h2><h3 id="QMenuBar"><a href="#QMenuBar" class="headerlink" title="QMenuBar"></a>QMenuBar</h3><p>菜单栏，一般挂在 QMainWindow 上。</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>addMenu(str)</code> &#x2F; <code>addMenu(QMenu)</code></td>
+<td>添加菜单，返回 QMenu</td>
+</tr>
+<tr>
+<td><code>addAction(QAction)</code></td>
+<td>直接添加一个动作</td>
+</tr>
+<tr>
+<td><code>clear()</code></td>
+<td>清空</td>
+</tr>
+<tr>
+<td><code>setNativeMenuBar(bool)</code></td>
+<td>是否使用系统原生菜单栏（macOS 常用）</td>
+</tr>
+</tbody></table>
+<h3 id="QMenu"><a href="#QMenu" class="headerlink" title="QMenu"></a>QMenu</h3><p>下拉菜单。</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>addAction(str)</code> &#x2F; <code>addAction(QAction)</code></td>
+<td>添加菜单项，返回 QAction</td>
+</tr>
+<tr>
+<td><code>addSeparator()</code></td>
+<td>添加分隔线</td>
+</tr>
+<tr>
+<td><code>addSection(str)</code></td>
+<td>添加分组标题</td>
+</tr>
+<tr>
+<td><code>addMenu(str)</code> &#x2F; <code>addMenu(QMenu)</code></td>
+<td>添加子菜单</td>
+</tr>
+<tr>
+<td><code>popup(QPoint)</code> &#x2F; <code>exec(QPoint)</code></td>
+<td>在指定位置弹出</td>
+</tr>
+<tr>
+<td><code>setTitle(str)</code> &#x2F; <code>setIcon(QIcon)</code></td>
+<td>设置标题与图标</td>
+</tr>
+<tr>
+<td><code>actions()</code> &#x2F; <code>clear()</code></td>
+<td>获取全部动作、清空</td>
+</tr>
+</tbody></table>
+<p>信号：<code>triggered(QAction)</code>、<code>hovered(QAction)</code>、<code>aboutToShow()</code>、<code>aboutToHide()</code>。</p>
+<h3 id="QAction"><a href="#QAction" class="headerlink" title="QAction"></a>QAction</h3><p>菜单项与工具栏按钮共用的动作对象，把逻辑挂在它身上，菜单和工具栏可以复用同一个动作。</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>setText(str)</code> &#x2F; <code>text()</code></td>
+<td>设置与获取显示文字</td>
+</tr>
+<tr>
+<td><code>setIcon(QIcon)</code></td>
+<td>设置图标</td>
+</tr>
+<tr>
+<td><code>setShortcut(str)</code></td>
+<td>设置快捷键，如 <code>Ctrl+S</code></td>
+</tr>
+<tr>
+<td><code>setCheckable(bool)</code> &#x2F; <code>setChecked(bool)</code></td>
+<td>是否可勾选、是否勾选</td>
+</tr>
+<tr>
+<td><code>setEnabled(bool)</code></td>
+<td>是否可用</td>
+</tr>
+<tr>
+<td><code>setToolTip(str)</code> &#x2F; <code>setStatusTip(str)</code></td>
+<td>设置提示</td>
+</tr>
+<tr>
+<td><code>setData(value)</code></td>
+<td>附加自定义数据</td>
+</tr>
+<tr>
+<td><code>trigger()</code></td>
+<td>主动触发一次</td>
+</tr>
+</tbody></table>
+<p>信号：<code>triggered(bool)</code>、<code>toggled(bool)</code>、<code>hovered()</code>、<code>changed()</code>。</p>
+<h3 id="QToolBar"><a href="#QToolBar" class="headerlink" title="QToolBar"></a>QToolBar</h3><p>工具栏。</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>addAction(QAction)</code></td>
+<td>添加动作</td>
+</tr>
+<tr>
+<td><code>addWidget(QWidget)</code></td>
+<td>添加控件</td>
+</tr>
+<tr>
+<td><code>addSeparator()</code></td>
+<td>添加分隔线</td>
+</tr>
+<tr>
+<td><code>setMovable(bool)</code></td>
+<td>是否可拖动</td>
+</tr>
+<tr>
+<td><code>setIconSize(QSize)</code></td>
+<td>设置图标大小</td>
+</tr>
+<tr>
+<td><code>setToolButtonStyle(style)</code></td>
+<td>图标与文字如何排列</td>
+</tr>
+</tbody></table>
+<h3 id="QToolButton"><a href="#QToolButton" class="headerlink" title="QToolButton"></a>QToolButton</h3><p>工具栏上的按钮，比 QPushButton 多出菜单相关能力。</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>setMenu(QMenu)</code></td>
+<td>绑定下拉菜单</td>
+</tr>
+<tr>
+<td><code>setPopupMode(mode)</code></td>
+<td>菜单弹出方式（点击即弹、长按弹等）</td>
+</tr>
+<tr>
+<td><code>setDefaultAction(QAction)</code></td>
+<td>绑定默认动作</td>
+</tr>
+<tr>
+<td><code>setArrowType(type)</code></td>
+<td>显示箭头图标</td>
+</tr>
+<tr>
+<td><code>setAutoRaise(bool)</code></td>
+<td>悬停时才显示边框</td>
+</tr>
+<tr>
+<td><code>setToolButtonStyle(style)</code></td>
+<td>图标与文字排列方式</td>
+</tr>
+<tr>
+<td><code>showMenu()</code></td>
+<td>主动弹出菜单</td>
+</tr>
+</tbody></table>
+<p>信号：<code>clicked()</code>、<code>triggered(QAction)</code>。</p>
+<h3 id="QStatusBar"><a href="#QStatusBar" class="headerlink" title="QStatusBar"></a>QStatusBar</h3><p>状态栏，一般挂在 QMainWindow 上。</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>showMessage(str, msec)</code></td>
+<td>显示临时消息，超时自动清除</td>
+</tr>
+<tr>
+<td><code>clearMessage()</code> &#x2F; <code>currentMessage()</code></td>
+<td>清除与获取当前消息</td>
+</tr>
+<tr>
+<td><code>addWidget(widget)</code></td>
+<td>在左侧添加控件</td>
+</tr>
+<tr>
+<td><code>addPermanentWidget(widget)</code></td>
+<td>在右侧添加常驻控件</td>
+</tr>
+<tr>
+<td><code>removeWidget(widget)</code></td>
+<td>移除控件</td>
+</tr>
+<tr>
+<td><code>setSizeGripEnabled(bool)</code></td>
+<td>是否显示右下角缩放柄</td>
+</tr>
+</tbody></table>
+<h2 id="滚动条"><a href="#滚动条" class="headerlink" title="滚动条"></a>滚动条</h2><h3 id="QScrollBar"><a href="#QScrollBar" class="headerlink" title="QScrollBar"></a>QScrollBar</h3><p>独立滚动条，多数场景下由 QScrollArea 或表格自带，需要自定义时才直接使用。</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>setRange(min, max)</code></td>
+<td>设置范围</td>
+</tr>
+<tr>
+<td><code>setValue(int)</code> &#x2F; <code>value()</code></td>
+<td>设置与获取当前值</td>
+</tr>
+<tr>
+<td><code>setPageStep(int)</code></td>
+<td>设置翻页步长</td>
+</tr>
+<tr>
+<td><code>setSingleStep(int)</code></td>
+<td>设置单步滚动量</td>
+</tr>
+<tr>
+<td><code>setOrientation(Qt.Horizontal / Qt.Vertical)</code></td>
+<td>设置方向</td>
+</tr>
+<tr>
+<td><code>setInvertedAppearance(bool)</code></td>
+<td>是否反向显示</td>
+</tr>
+</tbody></table>
+<p>信号：<code>valueChanged(int)</code>、<code>sliderMoved(int)</code>、<code>sliderPressed()</code>、<code>sliderReleased()</code>、<code>actionTriggered(int)</code>。</p>
 <h2 id="附：【对齐参数、掩码表格、验证器、EchoMode】"><a href="#附：【对齐参数、掩码表格、验证器、EchoMode】" class="headerlink" title="附：【对齐参数、掩码表格、验证器、EchoMode】"></a>附：【对齐参数、掩码表格、验证器、EchoMode】</h2><h3 id="对齐参数"><a href="#对齐参数" class="headerlink" title="对齐参数"></a>对齐参数</h3><p>文本对齐样式类型<br>水平方向对齐：</p>
 <table>
     <thead>
@@ -1267,7 +2504,7 @@
         </tr>
         <tr>
             <th>QLineEdit.NoEcho</th>
-            <th>啥都不显示</th>
+            <th>不显示任何字符</th>
         </tr>
         <tr>
             <th>QLineEdit.Password</th>
@@ -1292,7 +2529,7 @@
         
             <li>
                 <strong>更新于
-                    :</strong> 2024-03-12 19:25:48
+                    :</strong> 2026-12-12 22:33:48
             </li>
         
         <li>
@@ -1420,7 +2657,7 @@
     <div class="post-toc">
         <div class="toc-title">此页目录</div>
         <div class="page-title">PyQt控件使用</div>
-        <ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%89%8D%E8%A8%80%E2%9C%A8"><span class="nav-text">前言✨</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#PyQt%E6%8E%A7%E4%BB%B6%E7%9A%84%E4%BD%BF%E7%94%A8%E2%9B%8F%EF%B8%8F"><span class="nav-text">PyQt控件的使用⛏️</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#QFrame%F0%9F%96%BD%F0%9F%8F%B7%EF%B8%8F%F0%9F%93%8B"><span class="nav-text">QFrame🖽🏷️📋</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#QLabel"><span class="nav-text">QLabel</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#QListWidget"><span class="nav-text">QListWidget</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#QListWidgetItem"><span class="nav-text">QListWidgetItem</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#QScrollArea"><span class="nav-text">QScrollArea</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#QAbstractButton%F0%9F%96%B1%EF%B8%8F"><span class="nav-text">QAbstractButton🖱️</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#QPushButton"><span class="nav-text">QPushButton</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#QCheckBox"><span class="nav-text">QCheckBox</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#QRadioButton"><span class="nav-text">QRadioButton</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%BE%93%E5%85%A5%E6%8E%A7%E4%BB%B6%E2%9C%92%EF%B8%8F"><span class="nav-text">输入控件✒️</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#QLineEdit"><span class="nav-text">QLineEdit</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#QComboBox"><span class="nav-text">QComboBox</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#QAbstractSlider%F0%9F%8E%9A%EF%B8%8F"><span class="nav-text">QAbstractSlider🎚️</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#QSlider"><span class="nav-text">QSlider</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#QPrograssBar"><span class="nav-text">QPrograssBar</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%99%84%EF%BC%9A%E3%80%90%E5%AF%B9%E9%BD%90%E5%8F%82%E6%95%B0%E3%80%81%E6%8E%A9%E7%A0%81%E8%A1%A8%E6%A0%BC%E3%80%81%E9%AA%8C%E8%AF%81%E5%99%A8%E3%80%81EchoMode%E3%80%91"><span class="nav-text">附：【对齐参数、掩码表格、验证器、EchoMode】</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AF%B9%E9%BD%90%E5%8F%82%E6%95%B0"><span class="nav-text">对齐参数</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%8E%A9%E7%A0%81%E8%A1%A8%E6%A0%BC%EF%BC%9A"><span class="nav-text">掩码表格：</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%AA%8C%E8%AF%81%E5%99%A8%EF%BC%9A"><span class="nav-text">验证器：</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#EchoMode%EF%BC%9A"><span class="nav-text">EchoMode：</span></a></li></ol></li></ol></li></ol>
+        <ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%89%8D%E8%A8%80%E2%9C%A8"><span class="nav-text">前言✨</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#PyQt-%E6%8E%A7%E4%BB%B6%E7%9A%84%E4%BD%BF%E7%94%A8%E2%9B%8F%EF%B8%8F"><span class="nav-text">PyQt 控件的使用⛏️</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#QFrame%F0%9F%96%BD%F0%9F%8F%B7%EF%B8%8F%F0%9F%93%8B"><span class="nav-text">QFrame🖽🏷️📋</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#QLabel"><span class="nav-text">QLabel</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#QListWidget"><span class="nav-text">QListWidget</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#QListWidgetItem"><span class="nav-text">QListWidgetItem</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#QScrollArea"><span class="nav-text">QScrollArea</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#QAbstractButton%F0%9F%96%B1%EF%B8%8F"><span class="nav-text">QAbstractButton🖱️</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#QPushButton"><span class="nav-text">QPushButton</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#QCheckBox"><span class="nav-text">QCheckBox</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#QRadioButton"><span class="nav-text">QRadioButton</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%BE%93%E5%85%A5%E6%8E%A7%E4%BB%B6%E2%9C%92%EF%B8%8F"><span class="nav-text">输入控件✒️</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#QLineEdit"><span class="nav-text">QLineEdit</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#QComboBox"><span class="nav-text">QComboBox</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#QAbstractSlider%F0%9F%8E%9A%EF%B8%8F"><span class="nav-text">QAbstractSlider🎚️</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#QSlider"><span class="nav-text">QSlider</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#QProgressBar"><span class="nav-text">QProgressBar</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%80%9A%E7%94%A8%E6%96%B9%E6%B3%95%E4%B8%8E%E4%BF%A1%E5%8F%B7"><span class="nav-text">通用方法与信号</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B8%83%E5%B1%80"><span class="nav-text">布局</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#QHBoxLayout-QVBoxLayout"><span class="nav-text">QHBoxLayout &#x2F; QVBoxLayout</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#QGridLayout"><span class="nav-text">QGridLayout</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#QFormLayout"><span class="nav-text">QFormLayout</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#QStackedLayout-QStackedWidget"><span class="nav-text">QStackedLayout &#x2F; QStackedWidget</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#QSplitter"><span class="nav-text">QSplitter</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%95%B0%E5%80%BC%E8%BE%93%E5%85%A5"><span class="nav-text">数值输入</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#QSpinBox"><span class="nav-text">QSpinBox</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#QDoubleSpinBox"><span class="nav-text">QDoubleSpinBox</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%A4%9A%E8%A1%8C%E6%96%87%E6%9C%AC"><span class="nav-text">多行文本</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#QTextEdit"><span class="nav-text">QTextEdit</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#QPlainTextEdit"><span class="nav-text">QPlainTextEdit</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%A1%A8%E6%A0%BC"><span class="nav-text">表格</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#QTableWidget"><span class="nav-text">QTableWidget</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#QTableWidgetItem"><span class="nav-text">QTableWidgetItem</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%A0%91"><span class="nav-text">树</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#QTreeWidget"><span class="nav-text">QTreeWidget</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#QTreeWidgetItem"><span class="nav-text">QTreeWidgetItem</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%B9%E5%99%A8%E4%B8%8E%E5%88%86%E9%A1%B5"><span class="nav-text">容器与分页</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#QTabWidget"><span class="nav-text">QTabWidget</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#QGroupBox"><span class="nav-text">QGroupBox</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#QStackedWidget"><span class="nav-text">QStackedWidget</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AF%B9%E8%AF%9D%E6%A1%86"><span class="nav-text">对话框</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#QDialog"><span class="nav-text">QDialog</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#QMessageBox"><span class="nav-text">QMessageBox</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#QFileDialog"><span class="nav-text">QFileDialog</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#QInputDialog"><span class="nav-text">QInputDialog</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#QColorDialog-QFontDialog"><span class="nav-text">QColorDialog &#x2F; QFontDialog</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%8F%9C%E5%8D%95%E3%80%81%E5%B7%A5%E5%85%B7%E6%A0%8F%E4%B8%8E%E7%8A%B6%E6%80%81%E6%A0%8F"><span class="nav-text">菜单、工具栏与状态栏</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#QMenuBar"><span class="nav-text">QMenuBar</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#QMenu"><span class="nav-text">QMenu</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#QAction"><span class="nav-text">QAction</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#QToolBar"><span class="nav-text">QToolBar</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#QToolButton"><span class="nav-text">QToolButton</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#QStatusBar"><span class="nav-text">QStatusBar</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%BB%9A%E5%8A%A8%E6%9D%A1"><span class="nav-text">滚动条</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#QScrollBar"><span class="nav-text">QScrollBar</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%99%84%EF%BC%9A%E3%80%90%E5%AF%B9%E9%BD%90%E5%8F%82%E6%95%B0%E3%80%81%E6%8E%A9%E7%A0%81%E8%A1%A8%E6%A0%BC%E3%80%81%E9%AA%8C%E8%AF%81%E5%99%A8%E3%80%81EchoMode%E3%80%91"><span class="nav-text">附：【对齐参数、掩码表格、验证器、EchoMode】</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AF%B9%E9%BD%90%E5%8F%82%E6%95%B0"><span class="nav-text">对齐参数</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%8E%A9%E7%A0%81%E8%A1%A8%E6%A0%BC%EF%BC%9A"><span class="nav-text">掩码表格：</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%AA%8C%E8%AF%81%E5%99%A8%EF%BC%9A"><span class="nav-text">验证器：</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#EchoMode%EF%BC%9A"><span class="nav-text">EchoMode：</span></a></li></ol></li></ol>
 
     </div>
 </div>
@@ -1448,7 +2685,7 @@
               <span>2023</span>
               -
             
-            2025&nbsp;&nbsp;<i class="fa-solid fa-heart fa-beat" style="--fa-animation-duration: 0.5s; color: #f54545"></i>&nbsp;&nbsp;<a href="/">Arya</a>
+            2026&nbsp;&nbsp;<i class="fa-solid fa-heart fa-beat" style="--fa-animation-duration: 0.5s; color: #f54545"></i>&nbsp;&nbsp;<a href="/">Arya</a>
         </div>
         
             <script data-swup-reload-script src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>

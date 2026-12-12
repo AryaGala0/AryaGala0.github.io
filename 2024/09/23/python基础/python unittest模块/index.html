@@ -18,15 +18,15 @@
     <meta name="googlebot" content="index,follow">
     <meta name="revisit-after" content="1 days">
     
-        <meta name="description" content="介绍unittest是支持测试自动化并将测试与报告框架独立的单元测试框架。它包含一些特殊的概念，比如测试开始前的清理工作，建立测试用例，使用测试套件以及使用测试运行器运行结果。参考文档  使用继承自unittest.TestCase的类即为一个测试用例，可以定义类方法，以test开头。然后在函数内使用断言方法，这样可以使测试运行器收集所有测试结果并生成报告。 unittest通过命令行运行文件模块">
+        <meta name="description" content="介绍unittest 是一个支持测试自动化、并将测试与报告框架解耦的单元测试框架。它包含若干专门的概念，例如测试前的清理工作、建立测试用例、使用测试套件，以及使用测试运行器输出结果。参考文档  使用继承自 unittest.TestCase 的类即为一个测试用例，其中可定义以 test 开头的方法，并在方法内使用断言方法。这样测试运行器便能收集全部测试结果并生成报告。 unittest 支持通过命">
 <meta property="og:type" content="article">
 <meta property="og:title" content="python unittest 单元测试框架">
 <meta property="og:url" content="https://aryagala0.github.io/2024/09/23/python%E5%9F%BA%E7%A1%80/python%20unittest%E6%A8%A1%E5%9D%97/index.html">
 <meta property="og:site_name" content="AryaGala&#39;s Bolg">
-<meta property="og:description" content="介绍unittest是支持测试自动化并将测试与报告框架独立的单元测试框架。它包含一些特殊的概念，比如测试开始前的清理工作，建立测试用例，使用测试套件以及使用测试运行器运行结果。参考文档  使用继承自unittest.TestCase的类即为一个测试用例，可以定义类方法，以test开头。然后在函数内使用断言方法，这样可以使测试运行器收集所有测试结果并生成报告。 unittest通过命令行运行文件模块">
+<meta property="og:description" content="介绍unittest 是一个支持测试自动化、并将测试与报告框架解耦的单元测试框架。它包含若干专门的概念，例如测试前的清理工作、建立测试用例、使用测试套件，以及使用测试运行器输出结果。参考文档  使用继承自 unittest.TestCase 的类即为一个测试用例，其中可定义以 test 开头的方法，并在方法内使用断言方法。这样测试运行器便能收集全部测试结果并生成报告。 unittest 支持通过命">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2024-09-23T10:30:00.000Z">
-<meta property="article:modified_time" content="2024-09-24T06:31:04.366Z">
+<meta property="article:modified_time" content="2026-12-12T14:29:38.225Z">
 <meta property="article:author" content="AryaGala">
 <meta property="article:tag" content="python">
 <meta name="twitter:card" content="summary">
@@ -363,8 +363,8 @@
     
         <span class="article-date article-meta-item">
             <i class="fa-regular fa-wrench"></i>&nbsp;
-            <span class="desktop">2024-09-24 14:31:04</span>
-            <span class="mobile">2024-09-24 14:31:04</span>
+            <span class="desktop">2026-12-12 22:29:38</span>
+            <span class="mobile">2026-12-12 22:29:38</span>
             <span class="hover-info">更新</span>
         </span>
     
@@ -402,12 +402,138 @@
 
 
         <div class="article-content markdown-body">
-            <h2 id="介绍"><a href="#介绍" class="headerlink" title="介绍"></a>介绍</h2><p>unittest是支持测试自动化并将测试与报告框架独立的单元测试框架。它包含一些特殊的概念，比如测试开始前的清理工作，建立测试用例，使用测试套件以及使用测试运行器运行结果。<br><a class="link"   target="_blank" rel="noopener" href="https://docs.python.org/zh-cn/3.12/library/unittest.html" >参考文档 <i class="fa-regular fa-arrow-up-right-from-square fa-sm"></i></a></p>
-<h2 id="使用"><a href="#使用" class="headerlink" title="使用"></a>使用</h2><p>继承自unittest.TestCase的类即为一个测试用例，可以定义类方法，以test开头。然后在函数内使用断言方法，这样可以使测试运行器收集所有测试结果并生成报告。</p>
-<p>unittest通过命令行运行文件模块、类和独立方法进行测试</p>
+            <h2 id="介绍"><a href="#介绍" class="headerlink" title="介绍"></a>介绍</h2><p>unittest 是一个支持测试自动化、并将测试与报告框架解耦的单元测试框架。它包含若干专门的概念，例如测试前的清理工作、建立测试用例、使用测试套件，以及使用测试运行器输出结果。<br><a class="link"   target="_blank" rel="noopener" href="https://docs.python.org/zh-cn/3.12/library/unittest.html" >参考文档 <i class="fa-regular fa-arrow-up-right-from-square fa-sm"></i></a></p>
+<h2 id="使用"><a href="#使用" class="headerlink" title="使用"></a>使用</h2><p>继承自 <code>unittest.TestCase</code> 的类即为一个测试用例，其中可定义以 <code>test</code> 开头的方法，并在方法内使用断言方法。这样测试运行器便能收集全部测试结果并生成报告。</p>
+<p>unittest 支持通过命令行运行文件模块、类和独立方法进行测试：</p>
 <div class="highlight-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">python -m unittest tests/test_something.py</span><br><span class="line">python -m unittest test_module1 test_module2</span><br><span class="line">python -m unittest test_module.TestClass</span><br><span class="line">python -m unittest test_module.TestClass.test_method</span><br></pre></td></tr></table></figure></div>
 
-<h2 id="命令行选项"><a href="#命令行选项" class="headerlink" title="命令行选项"></a>命令行选项</h2><div class="highlight-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">python -m unittest -b test_module1 test_module2             <span class="comment"># 丢弃成功输出，只输出测试失败信息</span></span><br><span class="line">python -m unittest -k foo       <span class="comment"># 测试该目录下名称中含有“foo“的模块</span></span><br><span class="line"></span><br></pre></td></tr></table></figure></div>
+<h2 id="命令行选项"><a href="#命令行选项" class="headerlink" title="命令行选项"></a>命令行选项</h2><div class="highlight-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">python -m unittest -b test_module1 test_module2             <span class="comment"># 丢弃成功输出，只输出测试失败信息</span></span><br><span class="line">python -m unittest -k foo       <span class="comment"># 测试该目录下名称中含有“foo“的模块</span></span><br><span class="line"></span><br><span class="line">python -m unittest -v test_module       <span class="comment"># 显示每个用例的详细结果</span></span><br><span class="line">python -m unittest discover -s tests    <span class="comment"># 自动发现并运行 tests 目录下的测试</span></span><br><span class="line">python -m unittest discover -p <span class="string">&quot;*_test.py&quot;</span>  <span class="comment"># 自定义文件名匹配规则</span></span><br><span class="line">python -m unittest -f           <span class="comment"># 遇到第一个失败就停止</span></span><br></pre></td></tr></table></figure></div>
+
+<h2 id="前置与后置处理"><a href="#前置与后置处理" class="headerlink" title="前置与后置处理"></a>前置与后置处理</h2><p><code>setUp</code>、<code>tearDown</code> 在每个测试方法执行前后各调用一次，适合准备临时数据；<code>setUpClass</code>、<code>tearDownClass</code> 在整个测试类中只调用一次，适合开销较大的准备工作，必须加上 <code>@classmethod</code> 装饰器。</p>
+<div class="highlight-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> unittest</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">TestFileTool</span>(unittest.TestCase):</span><br><span class="line"></span><br><span class="line"><span class="meta">    @classmethod</span></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">setUpClass</span>(<span class="params">cls</span>):</span><br><span class="line">        cls.temp_dir = <span class="string">&quot;D:/temp/test&quot;</span></span><br><span class="line">        <span class="built_in">print</span>(<span class="string">&quot;整个类只执行一次&quot;</span>)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">setUp</span>(<span class="params">self</span>):</span><br><span class="line">        self.data = [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>]</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">&quot;每个用例执行前都会执行&quot;</span>)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">tearDown</span>(<span class="params">self</span>):</span><br><span class="line">        self.data.clear()</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">&quot;每个用例执行后都会执行&quot;</span>)</span><br><span class="line"></span><br><span class="line"><span class="meta">    @classmethod</span></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">tearDownClass</span>(<span class="params">cls</span>):</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">&quot;整个类结束时执行一次&quot;</span>)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">test_len</span>(<span class="params">self</span>):</span><br><span class="line">        self.assertEqual(<span class="built_in">len</span>(self.data), <span class="number">3</span>)</span><br></pre></td></tr></table></figure></div>
+
+<h2 id="常用断言"><a href="#常用断言" class="headerlink" title="常用断言"></a>常用断言</h2><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>assertEqual(a, b)</code></td>
+<td>a 等于 b</td>
+</tr>
+<tr>
+<td><code>assertNotEqual(a, b)</code></td>
+<td>a 不等于 b</td>
+</tr>
+<tr>
+<td><code>assertTrue(x)</code></td>
+<td>x 为真</td>
+</tr>
+<tr>
+<td><code>assertFalse(x)</code></td>
+<td>x 为假</td>
+</tr>
+<tr>
+<td><code>assertIs(a, b)</code></td>
+<td>a 与 b 是同一个对象</td>
+</tr>
+<tr>
+<td><code>assertIsNot(a, b)</code></td>
+<td>a 与 b 不是同一个对象</td>
+</tr>
+<tr>
+<td><code>assertIsNone(x)</code></td>
+<td>x 为 None</td>
+</tr>
+<tr>
+<td><code>assertIsNotNone(x)</code></td>
+<td>x 不为 None</td>
+</tr>
+<tr>
+<td><code>assertIn(a, b)</code></td>
+<td>a 在 b 中</td>
+</tr>
+<tr>
+<td><code>assertNotIn(a, b)</code></td>
+<td>a 不在 b 中</td>
+</tr>
+<tr>
+<td><code>assertIsInstance(a, b)</code></td>
+<td>a 是 b 的实例</td>
+</tr>
+<tr>
+<td><code>assertNotIsInstance(a, b)</code></td>
+<td>a 不是 b 的实例</td>
+</tr>
+<tr>
+<td><code>assertAlmostEqual(a, b)</code></td>
+<td>浮点数近似相等（默认比较 7 位小数）</td>
+</tr>
+<tr>
+<td><code>assertGreater(a, b)</code></td>
+<td>a 大于 b</td>
+</tr>
+<tr>
+<td><code>assertLess(a, b)</code></td>
+<td>a 小于 b</td>
+</tr>
+<tr>
+<td><code>assertGreaterEqual(a, b)</code></td>
+<td>a 大于等于 b</td>
+</tr>
+<tr>
+<td><code>assertLessEqual(a, b)</code></td>
+<td>a 小于等于 b</td>
+</tr>
+<tr>
+<td><code>assertRegex(s, r)</code></td>
+<td>字符串 s 匹配正则 r</td>
+</tr>
+<tr>
+<td><code>assertCountEqual(a, b)</code></td>
+<td>两个序列元素相同，忽略顺序</td>
+</tr>
+<tr>
+<td><code>assertListEqual(a, b)</code></td>
+<td>两个列表完全相等</td>
+</tr>
+<tr>
+<td><code>assertDictEqual(a, b)</code></td>
+<td>两个字典完全相等</td>
+</tr>
+<tr>
+<td><code>assertRaises(异常, 函数, 参数)</code></td>
+<td>调用时抛出指定异常</td>
+</tr>
+<tr>
+<td><code>assertRaisesRegex(异常, 正则, 函数, 参数)</code></td>
+<td>抛出指定异常且信息匹配正则</td>
+</tr>
+</tbody></table>
+<p><code>assertRaises</code> 更常用的写法是上下文管理器，可以拿到异常对象：</p>
+<div class="highlight-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">with</span> self.assertRaises(ZeroDivisionError) <span class="keyword">as</span> ctx:</span><br><span class="line">    value = <span class="number">1</span> / <span class="number">0</span></span><br><span class="line"><span class="built_in">print</span>(ctx.exception)</span><br></pre></td></tr></table></figure></div>
+
+<h2 id="跳过与预期失败"><a href="#跳过与预期失败" class="headerlink" title="跳过与预期失败"></a>跳过与预期失败</h2><div class="highlight-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> unittest</span><br><span class="line"><span class="keyword">import</span> sys</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">TestDemo</span>(unittest.TestCase):</span><br><span class="line"></span><br><span class="line"><span class="meta">    @unittest.skip(<span class="params"><span class="string">&quot;暂时不测试&quot;</span></span>)</span></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">test_a</span>(<span class="params">self</span>):</span><br><span class="line">        <span class="keyword">pass</span></span><br><span class="line"></span><br><span class="line"><span class="meta">    @unittest.skipIf(<span class="params">sys.version_info &lt; (<span class="params"><span class="number">3</span>, <span class="number">10</span></span>), <span class="string">&quot;版本过低&quot;</span></span>)</span></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">test_b</span>(<span class="params">self</span>):</span><br><span class="line">        <span class="keyword">pass</span></span><br><span class="line"></span><br><span class="line"><span class="meta">    @unittest.skipUnless(<span class="params">sys.platform == <span class="string">&quot;win32&quot;</span>, <span class="string">&quot;仅在 Windows 下测试&quot;</span></span>)</span></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">test_c</span>(<span class="params">self</span>):</span><br><span class="line">        <span class="keyword">pass</span></span><br><span class="line"></span><br><span class="line"><span class="meta">    @unittest.expectedFailure</span></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">test_d</span>(<span class="params">self</span>):</span><br><span class="line">        self.assertEqual(<span class="number">1</span>, <span class="number">2</span>)      <span class="comment"># 预期失败，失败时算通过</span></span><br></pre></td></tr></table></figure></div>
+
+<h2 id="子测试"><a href="#子测试" class="headerlink" title="子测试"></a>子测试</h2><p>同一组数据需要跑多次时，用 <code>subTest</code> 可以避免第一个失败就中断后续检查，失败信息里还会带上具体的参数值：</p>
+<div class="highlight-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> unittest</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">TestAdd</span>(unittest.TestCase):</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">test_add</span>(<span class="params">self</span>):</span><br><span class="line">        <span class="keyword">for</span> a, b, expected <span class="keyword">in</span> [(<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>), (<span class="number">2</span>, <span class="number">3</span>, <span class="number">5</span>), (<span class="number">0</span>, <span class="number">0</span>, <span class="number">1</span>)]:</span><br><span class="line">            <span class="keyword">with</span> self.subTest(a=a, b=b):</span><br><span class="line">                self.assertEqual(a + b, expected)</span><br></pre></td></tr></table></figure></div>
+
+<h2 id="测试套件与自动发现"><a href="#测试套件与自动发现" class="headerlink" title="测试套件与自动发现"></a>测试套件与自动发现</h2><div class="highlight-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> unittest</span><br><span class="line"></span><br><span class="line">loader = unittest.TestLoader()</span><br><span class="line">suite = unittest.TestSuite()</span><br><span class="line"></span><br><span class="line">suite.addTest(loader.loadTestsFromName(<span class="string">&quot;test_module.TestClass.test_method&quot;</span>))</span><br><span class="line">suite.addTest(loader.loadTestsFromTestCase(TestAdd))</span><br><span class="line">suite.addTests(loader.discover(<span class="string">&quot;tests&quot;</span>, pattern=<span class="string">&quot;test_*.py&quot;</span>))</span><br><span class="line"></span><br><span class="line">runner = unittest.TextTestRunner(verbosity=<span class="number">2</span>)</span><br><span class="line">runner.run(suite)</span><br></pre></td></tr></table></figure></div>
+
+<p><code>discover</code> 会递归查找目录下所有匹配的文件，是项目里最常用的入口方式。</p>
+<h2 id="与-mock-配合"><a href="#与-mock-配合" class="headerlink" title="与 mock 配合"></a>与 mock 配合</h2><p>外部接口、文件读写这类不方便真实调用的部分，用 <code>unittest.mock</code> 替换掉：</p>
+<div class="highlight-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> unittest</span><br><span class="line"><span class="keyword">from</span> unittest.mock <span class="keyword">import</span> patch, MagicMock</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">TestApi</span>(unittest.TestCase):</span><br><span class="line"></span><br><span class="line"><span class="meta">    @patch(<span class="params"><span class="string">&quot;requests.get&quot;</span></span>)</span></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">test_request</span>(<span class="params">self, mock_get</span>):</span><br><span class="line">        mock_get.return_value = MagicMock(status_code=<span class="number">200</span>, json=<span class="keyword">lambda</span>: &#123;<span class="string">&quot;ok&quot;</span>: <span class="literal">True</span>&#125;)</span><br><span class="line">        self.assertEqual(mock_get.return_value.status_code, <span class="number">200</span>)</span><br></pre></td></tr></table></figure></div>
+
+<h2 id="注意事项"><a href="#注意事项" class="headerlink" title="注意事项"></a>注意事项</h2><ul>
+<li>测试方法名必须以 <code>test</code> 开头，否则不会被收集。</li>
+<li>测试类必须继承 <code>unittest.TestCase</code>，普通类不会被识别。</li>
+<li>断言尽量用 <code>assertEqual</code> 等方法，而不是自己写 <code>if ...: raise</code>，这样失败信息更清楚。</li>
+<li>测试之间不要有依赖，每个用例都应该能单独运行。</li>
+<li>测试文件命名建议用 <code>test_*.py</code>，方便 <code>discover</code> 自动识别。</li>
+</ul>
+
         </div>
 
         
@@ -421,7 +547,7 @@
         
             <li>
                 <strong>更新于
-                    :</strong> 2024-09-24 14:31:04
+                    :</strong> 2026-12-12 22:29:38
             </li>
         
         <li>
@@ -545,7 +671,7 @@
     <div class="post-toc">
         <div class="toc-title">此页目录</div>
         <div class="page-title">python unittest 单元测试框架</div>
-        <ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BB%8B%E7%BB%8D"><span class="nav-text">介绍</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BD%BF%E7%94%A8"><span class="nav-text">使用</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%91%BD%E4%BB%A4%E8%A1%8C%E9%80%89%E9%A1%B9"><span class="nav-text">命令行选项</span></a></li></ol>
+        <ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BB%8B%E7%BB%8D"><span class="nav-text">介绍</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BD%BF%E7%94%A8"><span class="nav-text">使用</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%91%BD%E4%BB%A4%E8%A1%8C%E9%80%89%E9%A1%B9"><span class="nav-text">命令行选项</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%89%8D%E7%BD%AE%E4%B8%8E%E5%90%8E%E7%BD%AE%E5%A4%84%E7%90%86"><span class="nav-text">前置与后置处理</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B8%B8%E7%94%A8%E6%96%AD%E8%A8%80"><span class="nav-text">常用断言</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%B7%B3%E8%BF%87%E4%B8%8E%E9%A2%84%E6%9C%9F%E5%A4%B1%E8%B4%A5"><span class="nav-text">跳过与预期失败</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AD%90%E6%B5%8B%E8%AF%95"><span class="nav-text">子测试</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%B5%8B%E8%AF%95%E5%A5%97%E4%BB%B6%E4%B8%8E%E8%87%AA%E5%8A%A8%E5%8F%91%E7%8E%B0"><span class="nav-text">测试套件与自动发现</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%8E-mock-%E9%85%8D%E5%90%88"><span class="nav-text">与 mock 配合</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9"><span class="nav-text">注意事项</span></a></li></ol>
 
     </div>
 </div>
@@ -573,7 +699,7 @@
               <span>2023</span>
               -
             
-            2025&nbsp;&nbsp;<i class="fa-solid fa-heart fa-beat" style="--fa-animation-duration: 0.5s; color: #f54545"></i>&nbsp;&nbsp;<a href="/">Arya</a>
+            2026&nbsp;&nbsp;<i class="fa-solid fa-heart fa-beat" style="--fa-animation-duration: 0.5s; color: #f54545"></i>&nbsp;&nbsp;<a href="/">Arya</a>
         </div>
         
             <script data-swup-reload-script src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>

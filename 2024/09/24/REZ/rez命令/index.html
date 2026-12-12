@@ -18,15 +18,15 @@
     <meta name="googlebot" content="index,follow">
     <meta name="revisit-after" content="1 days">
     
-        <meta name="description" content="1rez-config packages_path            # 查看rez包的搜索路径">
+        <meta name="description" content="前言✨rez 的命令大多以 rez- 开头，下面按用途分类整理。使用某个命令前可以先执行 rez-xxx --help 查看完整参数。 配置与环境123456rez-config packages_path            # 查看 rez 包的搜索路径rez-config local_packages_path      # 查看本地开发包目录rez-config release_pack">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Rez常用命令">
 <meta property="og:url" content="https://aryagala0.github.io/2024/09/24/REZ/rez%E5%91%BD%E4%BB%A4/index.html">
 <meta property="og:site_name" content="AryaGala&#39;s Bolg">
-<meta property="og:description" content="1rez-config packages_path            # 查看rez包的搜索路径">
+<meta property="og:description" content="前言✨rez 的命令大多以 rez- 开头，下面按用途分类整理。使用某个命令前可以先执行 rez-xxx --help 查看完整参数。 配置与环境123456rez-config packages_path            # 查看 rez 包的搜索路径rez-config local_packages_path      # 查看本地开发包目录rez-config release_pack">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2024-09-23T16:00:00.000Z">
-<meta property="article:modified_time" content="2024-12-06T03:19:23.605Z">
+<meta property="article:modified_time" content="2026-12-12T14:28:00.019Z">
 <meta property="article:author" content="AryaGala">
 <meta property="article:tag" content="rez">
 <meta name="twitter:card" content="summary">
@@ -363,8 +363,8 @@
     
         <span class="article-date article-meta-item">
             <i class="fa-regular fa-wrench"></i>&nbsp;
-            <span class="desktop">2024-12-06 11:19:23</span>
-            <span class="mobile">2024-12-06 11:19:23</span>
+            <span class="desktop">2026-12-12 22:28</span>
+            <span class="mobile">2026-12-12 22:28</span>
             <span class="hover-info">更新</span>
         </span>
     
@@ -402,7 +402,20 @@
 
 
         <div class="article-content markdown-body">
-            <div class="highlight-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">rez-config packages_path            # 查看rez包的搜索路径</span><br></pre></td></tr></table></figure></div>
+            <h2 id="前言✨"><a href="#前言✨" class="headerlink" title="前言✨"></a>前言✨</h2><p>rez 的命令大多以 <code>rez-</code> 开头，下面按用途分类整理。使用某个命令前可以先执行 <code>rez-xxx --help</code> 查看完整参数。</p>
+<h2 id="配置与环境"><a href="#配置与环境" class="headerlink" title="配置与环境"></a>配置与环境</h2><div class="highlight-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">rez-config packages_path            # 查看 rez 包的搜索路径</span><br><span class="line">rez-config local_packages_path      # 查看本地开发包目录</span><br><span class="line">rez-config release_packages_path    # 查看发布包目录</span><br><span class="line">rez-config implicit_packages        # 查看隐式包（每个环境都会自动加载）</span><br><span class="line">rez-config --list-fields            # 列出所有可配置字段</span><br><span class="line">rez-config --json                   # 以 json 格式输出配置</span><br></pre></td></tr></table></figure></div>
+
+<div class="highlight-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">rez-env                             # 进入交互式环境（不指定包时使用隐式包）</span><br><span class="line">rez-env maya                        # 进入包含 maya 包的环境</span><br><span class="line">rez-env maya-2023 python-3.9        # 指定版本</span><br><span class="line">rez-env maya --show_bindings        # 只显示绑定命令，不进入 shell</span><br><span class="line">rez-env maya -c &quot;python --version&quot;  # 执行单条命令后退出</span><br><span class="line">rez-env maya -- python script.py    # 直接运行脚本</span><br><span class="line">rez-env maya --shell bash           # 指定 shell（Windows 下一般为 cmd 或 powershell）</span><br></pre></td></tr></table></figure></div>
+
+<h2 id="包的构建与发布"><a href="#包的构建与发布" class="headerlink" title="包的构建与发布"></a>包的构建与发布</h2><div class="highlight-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">rez-build                           # 在当前包目录下构建到本地</span><br><span class="line">rez-build -i                        # 构建并安装到 local_packages_path</span><br><span class="line">rez-build --debug-package           # 构建到临时目录，用于调试</span><br><span class="line">rez-release                         # 发布到 release_packages_path</span><br><span class="line">rez-release --no-message            # 跳过提交信息输入</span><br><span class="line">rez-test                            # 运行包内定义的测试</span><br><span class="line">rez-test mypkg                      # 运行指定包的测试</span><br></pre></td></tr></table></figure></div>
+
+<h2 id="包信息查询"><a href="#包信息查询" class="headerlink" title="包信息查询"></a>包信息查询</h2><div class="highlight-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">rez-search maya                     # 搜索匹配的包</span><br><span class="line">rez-search maya --latest            # 只显示最新版本</span><br><span class="line">rez-search -t python maya           # 按包类型过滤</span><br><span class="line">rez-status maya                     # 查看当前环境里某个包的状态</span><br><span class="line">rez-view maya                       # 查看包元数据</span><br><span class="line">rez-view maya -f version            # 只取某个字段</span><br><span class="line">rez-depends maya                    # 列出包的依赖树</span><br><span class="line">rez-depends maya --depth 1          # 限制依赖层级</span><br><span class="line">rez-graph maya                      # 以 graphviz 格式输出依赖关系</span><br><span class="line">rez-bind maya                       # 把系统中的软件绑定为 rez 包</span><br><span class="line">rez-bind --list-bind-modules        # 列出可用的绑定模块</span><br><span class="line">rez-help                            # 显示所有 rez 命令的帮助</span><br><span class="line">rez-selftest                        # 运行 rez 自检</span><br></pre></td></tr></table></figure></div>
+
+<h2 id="环境与上下文"><a href="#环境与上下文" class="headerlink" title="环境与上下文"></a>环境与上下文</h2><div class="highlight-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">rez-context                         # 查看当前 rez 环境的上下文</span><br><span class="line">rez-context --resolve               # 查看已解析的包</span><br><span class="line">rez-context --tools                 # 查看环境中的命令工具</span><br><span class="line">rez-context -f rxt                  # 导出为 rxt 文件</span><br></pre></td></tr></table></figure></div>
+
+<h2 id="其他工具"><a href="#其他工具" class="headerlink" title="其他工具"></a>其他工具</h2><div class="highlight-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">rez-pip install requests            # 通过 rez 安装 pip 包</span><br><span class="line">rez-pip -i requests                 # 以交互方式安装</span><br><span class="line">rez-python                          # 使用 rez 自带的 python 解释器</span><br><span class="line">rez-bundle mypkg                    # 将包及其依赖打包成单一目录</span><br><span class="line">rez-yaml2py package.yaml            # 将 yaml 包定义转为 package.py</span><br><span class="line">rez-memcache                        # 清理或查看 memcached 缓存</span><br></pre></td></tr></table></figure></div>
+
+<h2 id="常用环境变量"><a href="#常用环境变量" class="headerlink" title="常用环境变量"></a>常用环境变量</h2><div class="highlight-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">REZ_PACKAGES_PATH        包的搜索路径（可用 ; 或 : 分隔多个目录）</span><br><span class="line">REZ_RELEASE_PACKAGES_PATH  发布包目录</span><br><span class="line">REZ_LOCAL_PACKAGES_PATH   本地开发包目录</span><br><span class="line">REZ_CONFIG_FILE          指定自定义 rezconfig 文件</span><br><span class="line">REZ_DISABLE_HOME_CONFIG  设为 1 时忽略用户目录下的 rezconfig</span><br><span class="line">REZ_QUIET               设为 1 时减少终端输出</span><br></pre></td></tr></table></figure></div>
         </div>
 
         
@@ -416,7 +429,7 @@
         
             <li>
                 <strong>更新于
-                    :</strong> 2024-12-06 11:19:23
+                    :</strong> 2026-12-12 22:28:00
             </li>
         
         <li>
@@ -540,7 +553,7 @@
     <div class="post-toc">
         <div class="toc-title">此页目录</div>
         <div class="page-title">Rez常用命令</div>
-        
+        <ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%89%8D%E8%A8%80%E2%9C%A8"><span class="nav-text">前言✨</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%85%8D%E7%BD%AE%E4%B8%8E%E7%8E%AF%E5%A2%83"><span class="nav-text">配置与环境</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8C%85%E7%9A%84%E6%9E%84%E5%BB%BA%E4%B8%8E%E5%8F%91%E5%B8%83"><span class="nav-text">包的构建与发布</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8C%85%E4%BF%A1%E6%81%AF%E6%9F%A5%E8%AF%A2"><span class="nav-text">包信息查询</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%8E%AF%E5%A2%83%E4%B8%8E%E4%B8%8A%E4%B8%8B%E6%96%87"><span class="nav-text">环境与上下文</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%B6%E4%BB%96%E5%B7%A5%E5%85%B7"><span class="nav-text">其他工具</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B8%B8%E7%94%A8%E7%8E%AF%E5%A2%83%E5%8F%98%E9%87%8F"><span class="nav-text">常用环境变量</span></a></li></ol>
 
     </div>
 </div>
@@ -568,7 +581,7 @@
               <span>2023</span>
               -
             
-            2025&nbsp;&nbsp;<i class="fa-solid fa-heart fa-beat" style="--fa-animation-duration: 0.5s; color: #f54545"></i>&nbsp;&nbsp;<a href="/">Arya</a>
+            2026&nbsp;&nbsp;<i class="fa-solid fa-heart fa-beat" style="--fa-animation-duration: 0.5s; color: #f54545"></i>&nbsp;&nbsp;<a href="/">Arya</a>
         </div>
         
             <script data-swup-reload-script src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>

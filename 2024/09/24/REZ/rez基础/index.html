@@ -18,16 +18,16 @@
     <meta name="googlebot" content="index,follow">
     <meta name="revisit-after" content="1 days">
     
-        <meta name="description" content="Rez中的概念Rezrez是一个包管理软件，它既可以管理普通的python包，也可以管理软件安装包，又或者可以只是一些简单的安装代码和一些配置文件（我猜这个应该是补丁也可以）。rez允许你自由地调用不同的包合成不同的配置环境，如果需求合理，它会对你给出的关于包的需求进行分析，然后生成对应的环境，否则会报错。 Rez-Version关于版本号大小的比较，看下面这张图差不多能理解了，这里不多赘述。 R">
+        <meta name="description" content="Rez 中的概念Rezrez 是一款包管理软件：既能管理普通的 Python 包，也能管理软件安装包，或仅是一些安装脚本与配置文件（我理解补丁类内容也应属于此类）。 rez 允许自由地组合不同的包以生成不同的环境配置。只要需求合理，它就会分析你给出的包需求并生成对应环境；若不合理则直接报错。 Rez-Version关于版本号大小的比较，看下图即可理解，此处不再赘述。 Rez-Packagesrez">
 <meta property="og:type" content="article">
 <meta property="og:title" content="rez中的概念">
 <meta property="og:url" content="https://aryagala0.github.io/2024/09/24/REZ/rez%E5%9F%BA%E7%A1%80/index.html">
 <meta property="og:site_name" content="AryaGala&#39;s Bolg">
-<meta property="og:description" content="Rez中的概念Rezrez是一个包管理软件，它既可以管理普通的python包，也可以管理软件安装包，又或者可以只是一些简单的安装代码和一些配置文件（我猜这个应该是补丁也可以）。rez允许你自由地调用不同的包合成不同的配置环境，如果需求合理，它会对你给出的关于包的需求进行分析，然后生成对应的环境，否则会报错。 Rez-Version关于版本号大小的比较，看下面这张图差不多能理解了，这里不多赘述。 R">
+<meta property="og:description" content="Rez 中的概念Rezrez 是一款包管理软件：既能管理普通的 Python 包，也能管理软件安装包，或仅是一些安装脚本与配置文件（我理解补丁类内容也应属于此类）。 rez 允许自由地组合不同的包以生成不同的环境配置。只要需求合理，它就会分析你给出的包需求并生成对应环境；若不合理则直接报错。 Rez-Version关于版本号大小的比较，看下图即可理解，此处不再赘述。 Rez-Packagesrez">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://aryagala0.github.io/images/rez/rez_version.png">
 <meta property="article:published_time" content="2024-09-23T16:00:00.000Z">
-<meta property="article:modified_time" content="2024-12-06T05:30:05.548Z">
+<meta property="article:modified_time" content="2026-12-12T14:31:40.140Z">
 <meta property="article:author" content="AryaGala">
 <meta property="article:tag" content="rez">
 <meta name="twitter:card" content="summary">
@@ -365,8 +365,8 @@
     
         <span class="article-date article-meta-item">
             <i class="fa-regular fa-wrench"></i>&nbsp;
-            <span class="desktop">2024-12-06 13:30:05</span>
-            <span class="mobile">2024-12-06 13:30:05</span>
+            <span class="desktop">2026-12-12 22:31:40</span>
+            <span class="mobile">2026-12-12 22:31:40</span>
             <span class="hover-info">更新</span>
         </span>
     
@@ -404,22 +404,138 @@
 
 
         <div class="article-content markdown-body">
-            <h2 id="Rez中的概念"><a href="#Rez中的概念" class="headerlink" title="Rez中的概念"></a>Rez中的概念</h2><h3 id="Rez"><a href="#Rez" class="headerlink" title="Rez"></a>Rez</h3><p>rez是一个包管理软件，它既可以管理普通的python包，也可以管理软件安装包，又或者可以只是一些简单的安装代码和一些配置文件（我猜这个应该是补丁也可以）。<br><br>rez允许你自由地调用不同的包合成不同的配置环境，如果需求合理，它会对你给出的关于包的需求进行分析，然后生成对应的环境，否则会报错。</p>
-<h3 id="Rez-Version"><a href="#Rez-Version" class="headerlink" title="Rez-Version"></a>Rez-Version</h3><p>关于版本号大小的比较，看下面这张图差不多能理解了，这里不多赘述。<br><img src="/images/rez/rez_version.png" alt="rez-version"></p>
-<h3 id="Rez-Packages"><a href="#Rez-Packages" class="headerlink" title="Rez-Packages"></a>Rez-Packages</h3><p>rez中的包是一个版本化的软件，一个包可能会对其他的包有依赖。对包的定义信息都放在包的根目录中的package.py文件中，这些信息让我们知道如何使用这个rez包。在这些信息中，requires部分定义了这个包需要依赖的包，commands()函数里面描述了当包生成环境的时候，环境中会发生一些什么（通常是添加环境变量和PYTHONPATH）</p>
-<h3 id="Rez-Package-Repositories"><a href="#Rez-Package-Repositories" class="headerlink" title="Rez-Package Repositories"></a>Rez-Package Repositories</h3><p>包仓库是储存在硬盘上的一个目录。在这个目录底下有很多rez包。对于包仓库的结构，一般package.py文件会放到 包仓库&gt;包版本 的目录下，这就是这个rez包的根目录，至于在根目录下的其他文件夹都取决于你构建rez包的那个文件。</p>
-<h3 id="Rez-Packages-Search-Path"><a href="#Rez-Packages-Search-Path" class="headerlink" title="Rez-Packages Search Path"></a>Rez-Packages Search Path</h3><p>rez和python一样，都有自己的搜索路径，python的搜索路径存储在PYTHONPATH中，而rez的搜索路径存储在REZ_PACKAGES_PATH环境变量中。搜索路径第一个通常是在本地的仓库路径，这便于开发人员优先调用正在调试的软件包，而不是已经发布的软件包。</p>
-<h3 id="Rez-Package-Commands"><a href="#Rez-Package-Commands" class="headerlink" title="Rez-Package Commands"></a>Rez-Package Commands</h3><p>在commands()方法是包用于定义需要配置哪些环境的。典型的是通过</p>
+            <h2 id="Rez-中的概念"><a href="#Rez-中的概念" class="headerlink" title="Rez 中的概念"></a>Rez 中的概念</h2><h3 id="Rez"><a href="#Rez" class="headerlink" title="Rez"></a>Rez</h3><p>rez 是一款包管理软件：既能管理普通的 Python 包，也能管理软件安装包，或仅是一些安装脚本与配置文件（我理解补丁类内容也应属于此类）。</p>
+<p>rez 允许自由地组合不同的包以生成不同的环境配置。只要需求合理，它就会分析你给出的包需求并生成对应环境；若不合理则直接报错。</p>
+<h3 id="Rez-Version"><a href="#Rez-Version" class="headerlink" title="Rez-Version"></a>Rez-Version</h3><p>关于版本号大小的比较，看下图即可理解，此处不再赘述。<br><img src="/images/rez/rez_version.png" alt="rez-version"></p>
+<h3 id="Rez-Packages"><a href="#Rez-Packages" class="headerlink" title="Rez-Packages"></a>Rez-Packages</h3><p>rez 中的包是带版本号的软件，一个包可能依赖其他包。包的定义信息放在其根目录下的 <code>package.py</code> 中，这些信息说明了该如何使用该 rez 包。其中 <code>requires</code> 部分定义了本包所依赖的包；<code>commands()</code> 函数则描述了包生成环境时会发生什么（通常是添加环境变量与 PYTHONPATH）。</p>
+<h3 id="Rez-Package-Repositories"><a href="#Rez-Package-Repositories" class="headerlink" title="Rez-Package Repositories"></a>Rez-Package Repositories</h3><p>包仓库是存放在硬盘上的一个目录，其下包含多个 rez 包。仓库结构一般如下：<code>package.py</code> 放在“包仓库 &gt; 包版本”的目录下，该目录即包的根目录；根目录下的其他文件夹则取决于你构建 rez 包时所用的文件。</p>
+<h3 id="Rez-Packages-Search-Path"><a href="#Rez-Packages-Search-Path" class="headerlink" title="Rez-Packages Search Path"></a>Rez-Packages Search Path</h3><p>rez 与 Python 一样拥有自己的搜索路径：Python 的搜索路径存放在 <code>PYTHONPATH</code> 中，rez 的搜索路径则存放在 <code>REZ_PACKAGES_PATH</code> 环境变量中。搜索路径的第一项通常是本地仓库路径，这样开发者可以优先调用正在调试的包，而非已发布的版本。</p>
+<h3 id="Rez-Package-Commands"><a href="#Rez-Package-Commands" class="headerlink" title="Rez-Package Commands"></a>Rez-Package Commands</h3><p><code>commands()</code> 方法用于定义包需要配置哪些环境，典型写法是通过以下方式配置 <code>PATH</code> 与 <code>PYTHONPATH</code>：</p>
 <div class="highlight-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">def commands():</span><br><span class="line">   env.PYTHONPATH.append(&quot;&#123;root&#125;/python&quot;)</span><br><span class="line">   env.PATH.append(&quot;&#123;root&#125;/bin&quot;)</span><br></pre></td></tr></table></figure></div>
-<p>对PATH和PYTHONPATH环境变量进行配置。</p>
-<h3 id="Rez-Package-Requests"><a href="#Rez-Package-Requests" class="headerlink" title="Rez-Package Requests"></a>Rez-Package Requests</h3><p>可以在package.py中定义依赖包，也可以在进行环境配置的时候直接用rez-env使用多个包构建环境。</p>
-<h4 id="反操作符"><a href="#反操作符" class="headerlink" title="反操作符"></a>反操作符</h4><p>! 表示反操作符，当requires中出现这个操作符用于排除不想要的依赖包或者依赖包版本。</p>
+
+<h3 id="Rez-Package-Requests"><a href="#Rez-Package-Requests" class="headerlink" title="Rez-Package Requests"></a>Rez-Package Requests</h3><p>既可以在 <code>package.py</code> 中定义依赖包，也可以在配置环境时直接用 <code>rez-env</code> 使用多个包构建环境。</p>
+<h4 id="反操作符"><a href="#反操作符" class="headerlink" title="反操作符"></a>反操作符</h4><p><code>!</code> 表示反操作符。当它出现在 <code>requires</code> 中时，用于排除不想要的依赖包或其版本。</p>
 <div class="highlight-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">rez-env maya_utils &#x27;!maya-2015.6&#x27;</span><br></pre></td></tr></table></figure></div>
-<h4 id="弱操作符"><a href="#弱操作符" class="headerlink" title="弱操作符"></a>弱操作符</h4><p>~操作符表示弱引用，也就是说，用它操作的包在生成环境的时候不一定是必须的，但如果有这个包，就一定要在对应的版本内。</p>
+<h4 id="弱操作符"><a href="#弱操作符" class="headerlink" title="弱操作符"></a>弱操作符</h4><p><code>~</code> 表示弱引用：被它作用的包在生成环境时并非必需，但若存在该包，则其版本必须落在指定范围内。</p>
 <div class="highlight-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">rez-env foo &#x27;~nuke-9.rc2&#x27;</span><br></pre></td></tr></table></figure></div>
-<h3 id="隐式包"><a href="#隐式包" class="headerlink" title="隐式包"></a>隐式包</h3><p>隐式包就是rez每次请求包的时候会自动添加的包，不用额外再在请求的时候添加。隐式包添加在</p>
+<h3 id="隐式包"><a href="#隐式包" class="headerlink" title="隐式包"></a>隐式包</h3><p>隐式包是 rez 每次请求包时会自动添加的包，无需在请求时额外声明。隐式包配置在以下位置：</p>
 <div class="highlight-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">implicit_packages = [</span><br><span class="line">   &quot;~platform==&#123;system.platform&#125;&quot;,</span><br><span class="line">   &quot;~arch==&#123;system.arch&#125;&quot;,</span><br><span class="line">   &quot;~os==&#123;system.os&#125;&quot;,</span><br><span class="line">]</span><br></pre></td></tr></table></figure></div>
-<p>中</p>
+
+<h2 id="package-py-的结构"><a href="#package-py-的结构" class="headerlink" title="package.py 的结构"></a>package.py 的结构</h2><p>一个最小可用的 <code>package.py</code> 如下，字段不多，但基本覆盖日常需求：</p>
+<div class="highlight-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br></pre></td><td class="code"><pre><span class="line">name = <span class="string">&quot;maya_utils&quot;</span></span><br><span class="line"></span><br><span class="line">version = <span class="string">&quot;1.0.0&quot;</span></span><br><span class="line"></span><br><span class="line">description = <span class="string">&quot;Maya 通用工具集&quot;</span></span><br><span class="line"></span><br><span class="line">authors = [<span class="string">&quot;xxx&quot;</span>]</span><br><span class="line"></span><br><span class="line">requires = [</span><br><span class="line">    <span class="string">&quot;maya-2023&quot;</span>,</span><br><span class="line">    <span class="string">&quot;python-3.9&quot;</span>,</span><br><span class="line">]</span><br><span class="line"></span><br><span class="line">build_requires = [</span><br><span class="line">    <span class="string">&quot;pytest&quot;</span>,</span><br><span class="line">]</span><br><span class="line"></span><br><span class="line">variants = [</span><br><span class="line">    [<span class="string">&quot;maya-2022&quot;</span>],</span><br><span class="line">    [<span class="string">&quot;maya-2023&quot;</span>],</span><br><span class="line">]</span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">commands</span>():</span><br><span class="line">    env.PYTHONPATH.append(<span class="string">&quot;&#123;root&#125;/python&quot;</span>)</span><br><span class="line">    env.MAYA_SCRIPT_PATH.append(<span class="string">&quot;&#123;root&#125;/scripts&quot;</span>)</span><br><span class="line">    env.PATH.append(<span class="string">&quot;&#123;root&#125;/bin&quot;</span>)</span><br><span class="line"></span><br><span class="line">    <span class="comment"># 设置普通环境变量</span></span><br><span class="line">    env.MY_TOOL_DEBUG.<span class="built_in">set</span>(<span class="string">&quot;0&quot;</span>)</span><br><span class="line"></span><br><span class="line">    <span class="comment"># 别名，相当于在环境里注册一个命令</span></span><br><span class="line">    alias(<span class="string">&quot;my_tool&quot;</span>, <span class="string">&quot;python &#123;root&#125;/python/my_tool/main.py&quot;</span>)</span><br></pre></td></tr></table></figure></div>
+
+<p>常用字段说明：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>name</code> &#x2F; <code>version</code></td>
+<td>包名与版本号，必填</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>包的说明，<code>rez-view</code> 会显示</td>
+</tr>
+<tr>
+<td><code>requires</code></td>
+<td>运行时依赖，进入环境时会一并解析</td>
+</tr>
+<tr>
+<td><code>build_requires</code></td>
+<td>仅构建时依赖，不会进入运行环境</td>
+</tr>
+<tr>
+<td><code>private_build_requires</code></td>
+<td>仅本包构建时依赖，不会传递到依赖它的包</td>
+</tr>
+<tr>
+<td><code>variants</code></td>
+<td>变体，同一版本可按不同依赖组合出多个包</td>
+</tr>
+<tr>
+<td><code>commands()</code></td>
+<td>生成环境时的动作</td>
+</tr>
+<tr>
+<td><code>pre_commands()</code></td>
+<td>在父包命令之前执行，用于覆盖父包的设置</td>
+</tr>
+<tr>
+<td><code>post_commands()</code></td>
+<td>在所有命令执行之后执行，用于做收尾处理</td>
+</tr>
+<tr>
+<td><code>tests</code></td>
+<td>定义测试命令，供 <code>rez-test</code> 使用</td>
+</tr>
+<tr>
+<td><code>timestamp</code></td>
+<td>发布时间，发布时自动写入</td>
+</tr>
+<tr>
+<td><code>tools</code></td>
+<td>声明包提供的命令，<code>rez-context --tools</code> 可查</td>
+</tr>
+<tr>
+<td><code>uuid</code></td>
+<td>包的唯一标识，一般不用手写</td>
+</tr>
+</tbody></table>
+<h2 id="变体（variants）"><a href="#变体（variants）" class="headerlink" title="变体（variants）"></a>变体（variants）</h2><p>同一个包在不同软件版本下可能需要不同的依赖，用 <code>variants</code> 可以让 rez 为每种组合生成独立的包：</p>
+<div class="highlight-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">variants = [</span><br><span class="line">    [<span class="string">&quot;maya-2022&quot;</span>],</span><br><span class="line">    [<span class="string">&quot;maya-2023&quot;</span>],</span><br><span class="line">    [<span class="string">&quot;maya-2023&quot;</span>, <span class="string">&quot;python-3.10&quot;</span>],</span><br><span class="line">]</span><br></pre></td></tr></table></figure></div>
+
+<p>使用时 rez 会根据当前请求自动选择匹配的变体，<code>&#123;variant&#125;</code> 变量可以在 <code>commands()</code> 里引用当前变体：</p>
+<div class="highlight-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">commands</span>():</span><br><span class="line">    env.MY_TOOL_VARIANT.<span class="built_in">set</span>(<span class="string">&quot;&#123;variant&#125;&quot;</span>)</span><br></pre></td></tr></table></figure></div>
+
+<h2 id="命令执行顺序"><a href="#命令执行顺序" class="headerlink" title="命令执行顺序"></a>命令执行顺序</h2><p>进入环境时，命令按以下顺序执行：父包的命令 → 本包的 <code>pre_commands()</code> → 本包的 <code>commands()</code> → 本包的 <code>post_commands()</code> → 子包的命令。这个顺序决定了环境变量的最终值，覆盖父包的设置时要用 <code>pre_commands()</code>，需要保证最后生效时用 <code>post_commands()</code>。</p>
+<h2 id="常用配置项"><a href="#常用配置项" class="headerlink" title="常用配置项"></a>常用配置项</h2><p>rez 的配置一般写在 <code>rezconfig</code> 文件中，常见字段：</p>
+<table>
+<thead>
+<tr>
+<th>配置项</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>packages_path</code></td>
+<td>包的搜索路径，对应 <code>REZ_PACKAGES_PATH</code></td>
+</tr>
+<tr>
+<td><code>local_packages_path</code></td>
+<td>本地开发包目录，<code>rez-build -i</code> 的安装位置</td>
+</tr>
+<tr>
+<td><code>release_packages_path</code></td>
+<td>发布包目录，<code>rez-release</code> 的目标位置</td>
+</tr>
+<tr>
+<td><code>implicit_packages</code></td>
+<td>每个环境自动加载的隐式包</td>
+</tr>
+<tr>
+<td><code>package_filter</code></td>
+<td>过滤某些包，常用于屏蔽问题版本</td>
+</tr>
+<tr>
+<td><code>default_shell</code></td>
+<td>默认使用的 shell</td>
+</tr>
+<tr>
+<td><code>warn_on_missing_requires</code></td>
+<td>依赖缺失时是否只警告不报错</td>
+</tr>
+</tbody></table>
+<p>配置文件的位置优先级：<code>REZ_CONFIG_FILE</code> 指定的文件 &gt; 用户目录下的 <code>rezconfig</code> &gt; rez 安装目录下的默认配置。</p>
+<h2 id="包的命名与版本"><a href="#包的命名与版本" class="headerlink" title="包的命名与版本"></a>包的命名与版本</h2><ul>
+<li>包名建议只用小写字母、数字和短横线，避免空格与中文，否则在命令行里需要额外加引号。</li>
+<li>版本号遵循 <code>major.minor.patch</code> 的习惯，发布后的版本不要修改，需要改动就升版本。</li>
+<li>开发中的包可以发布为带时间戳的版本（timestamped package），与正式版本共存，便于回滚。</li>
+<li>包一旦被发布，就应该视为不可变；临时调试请用 <code>rez-build</code> 装到本地仓库，而不是直接改发布目录。</li>
+</ul>
 
         </div>
 
@@ -434,7 +550,7 @@
         
             <li>
                 <strong>更新于
-                    :</strong> 2024-12-06 13:30:05
+                    :</strong> 2026-12-12 22:31:40
             </li>
         
         <li>
@@ -558,7 +674,7 @@
     <div class="post-toc">
         <div class="toc-title">此页目录</div>
         <div class="page-title">rez中的概念</div>
-        <ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#Rez%E4%B8%AD%E7%9A%84%E6%A6%82%E5%BF%B5"><span class="nav-text">Rez中的概念</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Rez"><span class="nav-text">Rez</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Rez-Version"><span class="nav-text">Rez-Version</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Rez-Packages"><span class="nav-text">Rez-Packages</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Rez-Package-Repositories"><span class="nav-text">Rez-Package Repositories</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Rez-Packages-Search-Path"><span class="nav-text">Rez-Packages Search Path</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Rez-Package-Commands"><span class="nav-text">Rez-Package Commands</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Rez-Package-Requests"><span class="nav-text">Rez-Package Requests</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%9A%90%E5%BC%8F%E5%8C%85"><span class="nav-text">隐式包</span></a></li></ol></li></ol>
+        <ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#Rez-%E4%B8%AD%E7%9A%84%E6%A6%82%E5%BF%B5"><span class="nav-text">Rez 中的概念</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Rez"><span class="nav-text">Rez</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Rez-Version"><span class="nav-text">Rez-Version</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Rez-Packages"><span class="nav-text">Rez-Packages</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Rez-Package-Repositories"><span class="nav-text">Rez-Package Repositories</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Rez-Packages-Search-Path"><span class="nav-text">Rez-Packages Search Path</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Rez-Package-Commands"><span class="nav-text">Rez-Package Commands</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Rez-Package-Requests"><span class="nav-text">Rez-Package Requests</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%9A%90%E5%BC%8F%E5%8C%85"><span class="nav-text">隐式包</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#package-py-%E7%9A%84%E7%BB%93%E6%9E%84"><span class="nav-text">package.py 的结构</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%98%E4%BD%93%EF%BC%88variants%EF%BC%89"><span class="nav-text">变体（variants）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%91%BD%E4%BB%A4%E6%89%A7%E8%A1%8C%E9%A1%BA%E5%BA%8F"><span class="nav-text">命令执行顺序</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B8%B8%E7%94%A8%E9%85%8D%E7%BD%AE%E9%A1%B9"><span class="nav-text">常用配置项</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8C%85%E7%9A%84%E5%91%BD%E5%90%8D%E4%B8%8E%E7%89%88%E6%9C%AC"><span class="nav-text">包的命名与版本</span></a></li></ol>
 
     </div>
 </div>
@@ -586,7 +702,7 @@
               <span>2023</span>
               -
             
-            2025&nbsp;&nbsp;<i class="fa-solid fa-heart fa-beat" style="--fa-animation-duration: 0.5s; color: #f54545"></i>&nbsp;&nbsp;<a href="/">Arya</a>
+            2026&nbsp;&nbsp;<i class="fa-solid fa-heart fa-beat" style="--fa-animation-duration: 0.5s; color: #f54545"></i>&nbsp;&nbsp;<a href="/">Arya</a>
         </div>
         
             <script data-swup-reload-script src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>

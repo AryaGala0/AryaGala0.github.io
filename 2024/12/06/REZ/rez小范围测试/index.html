@@ -18,15 +18,15 @@
     <meta name="googlebot" content="index,follow">
     <meta name="revisit-after" content="1 days">
     
-        <meta name="description" content="⏸️前言这时，制片哐哐哐地踩着她的步子走到我跟前，问我说能不能在每次发布之前先小范围测试一下，再发布给全部用户使用。基于现在开发人员只有我一个，用git拉取库的方法是不可能让用户使用的。那怎么办，再弄个测试包放到网盘里？ 后续 其实只要再新建一份rez的配置文件rezconfig_test.py，在配置文件中更改一下release_packages_path和packages_path，再重定向一">
+        <meta name="description" content="⏸️前言这天PM快步走到我面前，问能否在每次发布前先做小范围测试，再开放给全部用户使用。但当前开发只有我一个人，用 Git 拉库的方式显然不适合让用户使用。那该怎么办？再做一个测试包放到网盘？ 后续其实只要新建一份 rez 配置文件 rezconfig_test.py，在其中修改 release_packages_path 与 packages_path，再把 REZ_CONFIG_FILE 环境">
 <meta property="og:type" content="article">
 <meta property="og:title" content="软件内测？">
 <meta property="og:url" content="https://aryagala0.github.io/2024/12/06/REZ/rez%E5%B0%8F%E8%8C%83%E5%9B%B4%E6%B5%8B%E8%AF%95/index.html">
 <meta property="og:site_name" content="AryaGala&#39;s Bolg">
-<meta property="og:description" content="⏸️前言这时，制片哐哐哐地踩着她的步子走到我跟前，问我说能不能在每次发布之前先小范围测试一下，再发布给全部用户使用。基于现在开发人员只有我一个，用git拉取库的方法是不可能让用户使用的。那怎么办，再弄个测试包放到网盘里？ 后续 其实只要再新建一份rez的配置文件rezconfig_test.py，在配置文件中更改一下release_packages_path和packages_path，再重定向一">
+<meta property="og:description" content="⏸️前言这天PM快步走到我面前，问能否在每次发布前先做小范围测试，再开放给全部用户使用。但当前开发只有我一个人，用 Git 拉库的方式显然不适合让用户使用。那该怎么办？再做一个测试包放到网盘？ 后续其实只要新建一份 rez 配置文件 rezconfig_test.py，在其中修改 release_packages_path 与 packages_path，再把 REZ_CONFIG_FILE 环境">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2024-12-05T16:00:00.000Z">
-<meta property="article:modified_time" content="2025-02-26T07:19:18.002Z">
+<meta property="article:modified_time" content="2026-12-12T14:37:07.764Z">
 <meta property="article:author" content="AryaGala">
 <meta property="article:tag" content="rez">
 <meta name="twitter:card" content="summary">
@@ -363,8 +363,8 @@
     
         <span class="article-date article-meta-item">
             <i class="fa-regular fa-wrench"></i>&nbsp;
-            <span class="desktop">2025-02-26 15:19:18</span>
-            <span class="mobile">2025-02-26 15:19:18</span>
+            <span class="desktop">2026-12-12 22:37:07</span>
+            <span class="mobile">2026-12-12 22:37:07</span>
             <span class="hover-info">更新</span>
         </span>
     
@@ -402,9 +402,38 @@
 
 
         <div class="article-content markdown-body">
-            <h2 id="⏸️前言"><a href="#⏸️前言" class="headerlink" title="⏸️前言"></a>⏸️前言</h2><p>这时，制片哐哐哐地踩着她的步子走到我跟前，问我说能不能在每次发布之前先小范围测试一下，再发布给全部用户使用。基于现在开发人员只有我一个，用git拉取库的方法是不可能让用户使用的。那怎么办，再弄个测试包放到网盘里？</p>
-<h2 id="后续"><a href="#后续" class="headerlink" title="后续"></a>后续</h2><p> 其实只要再新建一份rez的配置文件rezconfig_test.py，在配置文件中更改一下release_packages_path和packages_path，再重定向一下REZ_CONFIG_FILE环境变量指向的文件，就可以把新版本的包发布到test_package文件夹中，并且让用户的计算机也重定向此环境变量，他们便可以进入测试环境测试最新版本的插件啦。</p>
-<p> <a class="link"   target="_blank" rel="noopener" href="https://rez.readthedocs.io/en/stable/configuring_rez.html" >参考 <i class="fa-regular fa-arrow-up-right-from-square fa-sm"></i></a></p>
+            <h2 id="⏸️前言"><a href="#⏸️前言" class="headerlink" title="⏸️前言"></a>⏸️前言</h2><p>这天PM快步走到我面前，问能否在每次发布前先做小范围测试，再开放给全部用户使用。但当前开发只有我一个人，用 Git 拉库的方式显然不适合让用户使用。那该怎么办？再做一个测试包放到网盘？</p>
+<h2 id="后续"><a href="#后续" class="headerlink" title="后续"></a>后续</h2><p>其实只要新建一份 rez 配置文件 <code>rezconfig_test.py</code>，在其中修改 <code>release_packages_path</code> 与 <code>packages_path</code>，再把 <code>REZ_CONFIG_FILE</code> 环境变量重定向到该文件，就能把新版本的包发布到 <code>test_package</code> 文件夹；同时让用户机器也重定向该环境变量，他们便可进入测试环境试用最新版插件。</p>
+<p><a class="link"   target="_blank" rel="noopener" href="https://rez.readthedocs.io/en/stable/configuring_rez.html" >参考 <i class="fa-regular fa-arrow-up-right-from-square fa-sm"></i></a></p>
+<h2 id="具体做法"><a href="#具体做法" class="headerlink" title="具体做法"></a>具体做法</h2><h3 id="1-新建测试配置"><a href="#1-新建测试配置" class="headerlink" title="1. 新建测试配置"></a>1. 新建测试配置</h3><div class="highlight-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># rezconfig_test.py</span></span><br><span class="line"></span><br><span class="line">packages_path = [</span><br><span class="line">    <span class="string">&quot;//server/rez/packages_test&quot;</span>,     <span class="comment"># 测试包目录放前面，优先被解析</span></span><br><span class="line">    <span class="string">&quot;//server/rez/packages&quot;</span>,          <span class="comment"># 正式包目录照常可用</span></span><br><span class="line">]</span><br><span class="line"></span><br><span class="line">local_packages_path = <span class="string">&quot;~/rez/packages_local&quot;</span></span><br><span class="line"></span><br><span class="line">release_packages_path = <span class="string">&quot;//server/rez/packages_test&quot;</span></span><br></pre></td></tr></table></figure></div>
+
+<p>关键点：<code>packages_path</code> 里测试目录必须排在正式目录前面，这样同名同版本的包才会优先取测试版；<code>release_packages_path</code> 决定 <code>rez-release</code> 把包发布到哪里，改到测试目录后正式目录就不会被动到。</p>
+<h3 id="2-重定向-REZ-CONFIG-FILE"><a href="#2-重定向-REZ-CONFIG-FILE" class="headerlink" title="2. 重定向 REZ_CONFIG_FILE"></a>2. 重定向 REZ_CONFIG_FILE</h3><p>发布端（我自己的机器）：</p>
+<div class="highlight-container" data-rel="Powershell"><figure class="iseeu highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="variable">$env:REZ_CONFIG_FILE</span> = <span class="string">&quot;D:/rez/rezconfig_test.py&quot;</span></span><br><span class="line">rez<span class="literal">-release</span></span><br></pre></td></tr></table></figure></div>
+
+<p>用户端同样设置这个变量，再正常启动软件：</p>
+<div class="highlight-container" data-rel="Powershell"><figure class="iseeu highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="variable">$env:REZ_CONFIG_FILE</span> = <span class="string">&quot;D:/rez/rezconfig_test.py&quot;</span></span><br><span class="line">rez<span class="literal">-env</span> my_plugin <span class="literal">--</span> maya</span><br></pre></td></tr></table></figure></div>
+
+<p>Windows 下也可以写成一个 <code>.bat</code> 或 <code>.ps1</code> 脚本，用户双击即可进入测试环境，不用记命令：</p>
+<div class="highlight-container" data-rel="Bat"><figure class="iseeu highlight bat"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">set</span> REZ_CONFIG_FILE=D:/rez/rezconfig_test.py</span><br><span class="line">rez-env my_plugin -- maya</span><br></pre></td></tr></table></figure></div>
+
+<p>Linux &#x2F; macOS 用 <code>export REZ_CONFIG_FILE=...</code>。</p>
+<h3 id="3-确认解析结果"><a href="#3-确认解析结果" class="headerlink" title="3. 确认解析结果"></a>3. 确认解析结果</h3><p>进入环境后先确认真的用的是测试包：</p>
+<div class="highlight-container" data-rel="Powershell"><figure class="iseeu highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">rez<span class="literal">-context</span></span><br><span class="line">rez<span class="literal">-env</span> my_plugin <span class="literal">--</span> python <span class="literal">-c</span> <span class="string">&quot;import my_plugin; print(my_plugin.__file__)&quot;</span></span><br></pre></td></tr></table></figure></div>
+
+<p><code>rez-context</code> 会列出解析出的每个包的完整路径，路径里带 <code>packages_test</code> 就说明生效了。这一步很重要，环境变量没设对时，用户会以为自己测的是新版，实际跑的还是正式版。</p>
+<h3 id="4-收回与回滚"><a href="#4-收回与回滚" class="headerlink" title="4. 收回与回滚"></a>4. 收回与回滚</h3><ul>
+<li>测试通过后，用正式配置重新发布一次：清掉 <code>REZ_CONFIG_FILE</code>（或指向正式配置），再执行 <code>rez-release</code>。</li>
+<li>测试包出问题时，直接把 <code>packages_test</code> 里对应的版本目录删掉，正式环境不受任何影响。</li>
+<li>版本号已经存在时 <code>rez-release</code> 会报错，要么升版本号，要么先删掉测试目录里的旧版本再发布。</li>
+</ul>
+<h2 id="注意事项"><a href="#注意事项" class="headerlink" title="注意事项"></a>注意事项</h2><ul>
+<li>测试目录与正式目录最好放在同一台服务器上，避免用户机器上出现两个互不相通的路径。</li>
+<li>两个仓库里包的版本号不要刻意错开，测试通过后直接发布同版本到正式目录，用户无感知切换。</li>
+<li>测试配置里不要改 <code>implicit_packages</code>，否则测试环境与正式环境的平台、架构解析结果可能不一致，问题很难复现。</li>
+<li>参与测试的用户机器上，<code>REZ_CONFIG_FILE</code> 必须指向本地可访问的配置文件路径，网络盘路径偶发读取失败会让环境直接起不来。</li>
+<li>如果不想维护两套仓库，也可以只用一个仓库，把测试版发布为带时间戳的版本，再用 <code>package_filter</code> 控制默认解析到哪个版本，思路是一样的。</li>
+</ul>
 
         </div>
 
@@ -419,7 +448,7 @@
         
             <li>
                 <strong>更新于
-                    :</strong> 2025-02-26 15:19:18
+                    :</strong> 2026-12-12 22:37:07
             </li>
         
         <li>
@@ -543,7 +572,7 @@
     <div class="post-toc">
         <div class="toc-title">此页目录</div>
         <div class="page-title">软件内测？</div>
-        <ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E2%8F%B8%EF%B8%8F%E5%89%8D%E8%A8%80"><span class="nav-text">⏸️前言</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%90%8E%E7%BB%AD"><span class="nav-text">后续</span></a></li></ol>
+        <ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E2%8F%B8%EF%B8%8F%E5%89%8D%E8%A8%80"><span class="nav-text">⏸️前言</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%90%8E%E7%BB%AD"><span class="nav-text">后续</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%B7%E4%BD%93%E5%81%9A%E6%B3%95"><span class="nav-text">具体做法</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E6%96%B0%E5%BB%BA%E6%B5%8B%E8%AF%95%E9%85%8D%E7%BD%AE"><span class="nav-text">1. 新建测试配置</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E9%87%8D%E5%AE%9A%E5%90%91-REZ-CONFIG-FILE"><span class="nav-text">2. 重定向 REZ_CONFIG_FILE</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E7%A1%AE%E8%AE%A4%E8%A7%A3%E6%9E%90%E7%BB%93%E6%9E%9C"><span class="nav-text">3. 确认解析结果</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-%E6%94%B6%E5%9B%9E%E4%B8%8E%E5%9B%9E%E6%BB%9A"><span class="nav-text">4. 收回与回滚</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9"><span class="nav-text">注意事项</span></a></li></ol>
 
     </div>
 </div>
@@ -571,7 +600,7 @@
               <span>2023</span>
               -
             
-            2025&nbsp;&nbsp;<i class="fa-solid fa-heart fa-beat" style="--fa-animation-duration: 0.5s; color: #f54545"></i>&nbsp;&nbsp;<a href="/">Arya</a>
+            2026&nbsp;&nbsp;<i class="fa-solid fa-heart fa-beat" style="--fa-animation-duration: 0.5s; color: #f54545"></i>&nbsp;&nbsp;<a href="/">Arya</a>
         </div>
         
             <script data-swup-reload-script src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>

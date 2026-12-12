@@ -18,15 +18,15 @@
     <meta name="googlebot" content="index,follow">
     <meta name="revisit-after" content="1 days">
     
-        <meta name="description" content="前言✨最近在合作开发工具需要调用一个客户端的api，并且用账号密码登录才能获取数据。为了方便下次登录，我们添加了RemeberMe选项，即将账号密码加密保存在c盘的文件夹下，方便下次用户登录（不用输密码）。为了给账号密码进行加密，项目里用了Fernet这个库，我研究了一下写一些笔记方便记忆。 Fernet类参考文档  cryptography.fernet.Fernet(key) 类key 参数-">
+        <meta name="description" content="前言✨最近在合作开发工具时需要调用一个客户端 API，且必须用账号密码登录才能获取数据。为方便下次登录，我们增加了 RememberMe 选项，将账号密码加密后保存在 C 盘目录下，省去重复输入密码。使用 Fernet 库完成加密，这里记录一些笔记便于回顾。 Fernet 类参考文档  cryptography.fernet.Fernet(key) 类key 参数为 URL 安全的 base64">
 <meta property="og:type" content="article">
 <meta property="og:title" content="加密学习-Fernet库">
 <meta property="og:url" content="https://aryagala0.github.io/2024/01/22/python%E5%9F%BA%E7%A1%80/python%E5%AF%B9%E7%A7%B0%E5%8A%A0%E5%AF%86%E5%BA%93/index.html">
 <meta property="og:site_name" content="AryaGala&#39;s Bolg">
-<meta property="og:description" content="前言✨最近在合作开发工具需要调用一个客户端的api，并且用账号密码登录才能获取数据。为了方便下次登录，我们添加了RemeberMe选项，即将账号密码加密保存在c盘的文件夹下，方便下次用户登录（不用输密码）。为了给账号密码进行加密，项目里用了Fernet这个库，我研究了一下写一些笔记方便记忆。 Fernet类参考文档  cryptography.fernet.Fernet(key) 类key 参数-">
+<meta property="og:description" content="前言✨最近在合作开发工具时需要调用一个客户端 API，且必须用账号密码登录才能获取数据。为方便下次登录，我们增加了 RememberMe 选项，将账号密码加密后保存在 C 盘目录下，省去重复输入密码。使用 Fernet 库完成加密，这里记录一些笔记便于回顾。 Fernet 类参考文档  cryptography.fernet.Fernet(key) 类key 参数为 URL 安全的 base64">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2024-01-22T01:00:00.000Z">
-<meta property="article:modified_time" content="2024-01-25T01:41:02.226Z">
+<meta property="article:modified_time" content="2026-12-12T14:28:55.474Z">
 <meta property="article:author" content="AryaGala">
 <meta property="article:tag" content="python">
 <meta name="twitter:card" content="summary">
@@ -363,8 +363,8 @@
     
         <span class="article-date article-meta-item">
             <i class="fa-regular fa-wrench"></i>&nbsp;
-            <span class="desktop">2024-01-25 09:41:02</span>
-            <span class="mobile">2024-01-25 09:41:02</span>
+            <span class="desktop">2026-12-12 22:28:55</span>
+            <span class="mobile">2026-12-12 22:28:55</span>
             <span class="hover-info">更新</span>
         </span>
     
@@ -402,12 +402,29 @@
 
 
         <div class="article-content markdown-body">
-            <h2 id="前言✨"><a href="#前言✨" class="headerlink" title="前言✨"></a>前言✨</h2><p>最近在合作开发工具需要调用一个客户端的api，并且用账号密码登录才能获取数据。为了方便下次登录，我们添加了RemeberMe选项，即将账号密码加密保存在c盘的文件夹下，方便下次用户登录（不用输密码）。为了给账号密码进行加密，项目里用了Fernet这个库，我研究了一下写一些笔记方便记忆。</p>
-<h2 id="Fernet类"><a href="#Fernet类" class="headerlink" title="Fernet类"></a>Fernet类</h2><p><a class="link"   target="_blank" rel="noopener" href="https://cryptography.io/en/latest/fernet/#cryptography.fernet.Fernet" >参考文档 <i class="fa-regular fa-arrow-up-right-from-square fa-sm"></i></a></p>
-<h3 id="cryptography-fernet-Fernet-key-类"><a href="#cryptography-fernet-Fernet-key-类" class="headerlink" title="cryptography.fernet.Fernet(key) 类"></a>cryptography.fernet.Fernet(key) 类</h3><p>key 参数- URL 安全的 base64 编码的 32 字节密钥。该密钥必须保密，任何拥有此密钥的人都可以创建和读取信息。<br>下面是一些该类的函数</p>
-<h3 id="类函数-generate-key"><a href="#类函数-generate-key" class="headerlink" title="类函数 generate_key()"></a>类函数 generate_key()</h3><p>生成一个新的 fernet 密钥.</p>
-<h3 id="encrypt-data"><a href="#encrypt-data" class="headerlink" title="encrypt(data)"></a>encrypt(data)</h3><p>data:想要加密的信息。<br><br>返回一个没有密钥就无法阅读或者编码的信息。即(Fernet token)</p>
-<h3 id="decrypt-token-ttl-None"><a href="#decrypt-token-ttl-None" class="headerlink" title="decrypt(token,ttl&#x3D;None)"></a>decrypt(token,ttl&#x3D;None)</h3><p>解密Fernet token, 获得明文</p>
+            <h2 id="前言✨"><a href="#前言✨" class="headerlink" title="前言✨"></a>前言✨</h2><p>最近在合作开发工具时需要调用一个客户端 API，且必须用账号密码登录才能获取数据。为方便下次登录，我们增加了 RememberMe 选项，将账号密码加密后保存在 C 盘目录下，省去重复输入密码。使用 Fernet 库完成加密，这里记录一些笔记便于回顾。</p>
+<h2 id="Fernet-类"><a href="#Fernet-类" class="headerlink" title="Fernet 类"></a>Fernet 类</h2><p><a class="link"   target="_blank" rel="noopener" href="https://cryptography.io/en/latest/fernet/#cryptography.fernet.Fernet" >参考文档 <i class="fa-regular fa-arrow-up-right-from-square fa-sm"></i></a></p>
+<h3 id="cryptography-fernet-Fernet-key-类"><a href="#cryptography-fernet-Fernet-key-类" class="headerlink" title="cryptography.fernet.Fernet(key) 类"></a>cryptography.fernet.Fernet(key) 类</h3><p><code>key</code> 参数为 URL 安全的 base64 编码的 32 字节密钥。该密钥必须保密，任何持有它的人都能创建并读取信息。以下是该类的一些常用函数。</p>
+<h3 id="类函数-generate-key"><a href="#类函数-generate-key" class="headerlink" title="类函数 generate_key()"></a>类函数 generate_key()</h3><p>生成一个新的 Fernet 密钥。</p>
+<h3 id="encrypt-data"><a href="#encrypt-data" class="headerlink" title="encrypt(data)"></a>encrypt(data)</h3><p><code>data</code>：待加密的信息。<br><br>返回一段没有密钥就无法阅读或解码的信息，即 Fernet token。</p>
+<h3 id="decrypt-token-ttl-None"><a href="#decrypt-token-ttl-None" class="headerlink" title="decrypt(token, ttl&#x3D;None)"></a>decrypt(token, ttl&#x3D;None)</h3><p>解密 Fernet token，获得明文。</p>
+<p><code>token</code>：<code>encrypt()</code> 返回的密文。<br><code>ttl</code>：有效期（秒）。传入后，若密文的存在时间超过该值，会直接抛出 <code>InvalidToken</code>，不返回明文。默认 <code>None</code> 表示不限制有效期。<br><br>返回原始明文的 <code>bytes</code>，需要字符串时自行 <code>decode()</code>。</p>
+<h3 id="extract-timestamp-token"><a href="#extract-timestamp-token" class="headerlink" title="extract_timestamp(token)"></a>extract_timestamp(token)</h3><p>从 token 中读出加密时间（Unix 时间戳），用于判断密文是否过期。<br><br>返回一个整数时间戳，配合 <code>time.time()</code> 即可算出密文已经存在多久。</p>
+<h3 id="rotate-token"><a href="#rotate-token" class="headerlink" title="rotate(token)"></a>rotate(token)</h3><p>用当前密钥重新加密一个旧 token。返回值是新的 token，解密时不再受旧密钥的 <code>ttl</code> 影响，适合做密钥轮换。</p>
+<h3 id="cryptography-fernet-InvalidToken-异常"><a href="#cryptography-fernet-InvalidToken-异常" class="headerlink" title="cryptography.fernet.InvalidToken 异常"></a>cryptography.fernet.InvalidToken 异常</h3><p>密钥不对、密文被篡改、或者超过 <code>ttl</code> 时，<code>decrypt()</code> 都会抛出该异常。实际使用时务必捕获它，而不是让程序直接崩掉。</p>
+<h2 id="MultiFernet-类"><a href="#MultiFernet-类" class="headerlink" title="MultiFernet 类"></a>MultiFernet 类</h2><p><code>MultiFernet</code> 用来管理多个密钥，可以在不中断旧数据解密的前提下更换新密钥。</p>
+<div class="highlight-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> cryptography.fernet <span class="keyword">import</span> Fernet, MultiFernet</span><br><span class="line"></span><br><span class="line">old_key = Fernet(old_key_bytes)</span><br><span class="line">new_key = Fernet(new_key_bytes)</span><br><span class="line"></span><br><span class="line">multi = MultiFernet([new_key, old_key])   <span class="comment"># 列表第一个是加密使用的密钥</span></span><br><span class="line">token = multi.encrypt(<span class="string">b&quot;secret&quot;</span>)          <span class="comment"># 用 new_key 加密</span></span><br><span class="line">plain = multi.decrypt(token)              <span class="comment"># 依次尝试 new_key、old_key</span></span><br><span class="line">rotated = multi.rotate(token)             <span class="comment"># 把旧密钥加密的数据转成新密钥加密</span></span><br></pre></td></tr></table></figure></div>
+
+<p>密钥列表的顺序很关键：第一个密钥负责加密，其余密钥只用于解密，所以新密钥要放在最前面。</p>
+<h2 id="完整示例"><a href="#完整示例" class="headerlink" title="完整示例"></a>完整示例</h2><div class="highlight-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> os</span><br><span class="line"><span class="keyword">import</span> time</span><br><span class="line"><span class="keyword">from</span> cryptography.fernet <span class="keyword">import</span> Fernet, InvalidToken</span><br><span class="line"></span><br><span class="line">KEY_FILE = os.path.join(os.path.expanduser(<span class="string">&quot;~&quot;</span>), <span class="string">&quot;app_key.dat&quot;</span>)</span><br><span class="line">DATA_FILE = os.path.join(os.path.expanduser(<span class="string">&quot;~&quot;</span>), <span class="string">&quot;app_account.dat&quot;</span>)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">get_key</span>():</span><br><span class="line">    <span class="keyword">if</span> <span class="keyword">not</span> os.path.exists(KEY_FILE):</span><br><span class="line">        key = Fernet.generate_key()</span><br><span class="line">        <span class="keyword">with</span> <span class="built_in">open</span>(KEY_FILE, <span class="string">&quot;wb&quot;</span>) <span class="keyword">as</span> f:</span><br><span class="line">            f.write(key)</span><br><span class="line">        <span class="keyword">return</span> key</span><br><span class="line">    <span class="keyword">with</span> <span class="built_in">open</span>(KEY_FILE, <span class="string">&quot;rb&quot;</span>) <span class="keyword">as</span> f:</span><br><span class="line">        <span class="keyword">return</span> f.read()</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">save_account</span>(<span class="params">username, password</span>):</span><br><span class="line">    f = Fernet(get_key())</span><br><span class="line">    token = f.encrypt(<span class="string">f&quot;<span class="subst">&#123;username&#125;</span>|<span class="subst">&#123;password&#125;</span>&quot;</span>.encode(<span class="string">&quot;utf-8&quot;</span>))</span><br><span class="line">    <span class="keyword">with</span> <span class="built_in">open</span>(DATA_FILE, <span class="string">&quot;wb&quot;</span>) <span class="keyword">as</span> file:</span><br><span class="line">        file.write(token)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">load_account</span>(<span class="params">ttl=<span class="number">7</span> * <span class="number">24</span> * <span class="number">3600</span></span>):</span><br><span class="line">    f = Fernet(get_key())</span><br><span class="line">    <span class="keyword">with</span> <span class="built_in">open</span>(DATA_FILE, <span class="string">&quot;rb&quot;</span>) <span class="keyword">as</span> file:</span><br><span class="line">        token = file.read()</span><br><span class="line">    <span class="keyword">try</span>:</span><br><span class="line">        plain = f.decrypt(token, ttl=ttl)</span><br><span class="line">    <span class="keyword">except</span> InvalidToken:</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">&quot;密钥不匹配、数据被篡改或已过期，需要重新登录&quot;</span>)</span><br><span class="line">        <span class="keyword">return</span> <span class="literal">None</span></span><br><span class="line">    <span class="keyword">return</span> plain.decode(<span class="string">&quot;utf-8&quot;</span>).split(<span class="string">&quot;|&quot;</span>)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> __name__ == <span class="string">&quot;__main__&quot;</span>:</span><br><span class="line">    save_account(<span class="string">&quot;admin&quot;</span>, <span class="string">&quot;123456&quot;</span>)</span><br><span class="line">    <span class="built_in">print</span>(load_account())</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;加密于：&quot;</span>, time.strftime(<span class="string">&quot;%Y-%m-%d %H:%M:%S&quot;</span>,</span><br><span class="line">                                    time.localtime(Fernet(get_key()).extract_timestamp(</span><br><span class="line">                                        <span class="built_in">open</span>(DATA_FILE, <span class="string">&quot;rb&quot;</span>).read())))</span><br></pre></td></tr></table></figure></div>
+
+<h2 id="注意事项"><a href="#注意事项" class="headerlink" title="注意事项"></a>注意事项</h2><ul>
+<li>Fernet 是对称加密，加密和解密用的是同一把密钥，所以密钥文件的权限要收紧，不能随代码一起提交到仓库。</li>
+<li>密钥一旦丢失，之前加密的数据就无法恢复；密钥一旦泄露，数据等于没有加密。</li>
+<li><code>encrypt()</code> 的入参必须是 <code>bytes</code>，字符串要先 <code>encode()</code>；<code>decrypt()</code> 的返回值也是 <code>bytes</code>。</li>
+<li>Fernet 每次加密都会带上随机 IV 和时间戳，所以同样的明文每次加密结果都不同，不能靠比对密文判断内容是否一致。</li>
+<li>需要校验密文是否被篡改时，不需要额外做哈希——Fernet 内部已经使用 HMAC 校验，篡改后 <code>decrypt()</code> 会直接抛出 <code>InvalidToken</code>。</li>
+</ul>
 
         </div>
 
@@ -422,7 +439,7 @@
         
             <li>
                 <strong>更新于
-                    :</strong> 2024-01-25 09:41:02
+                    :</strong> 2026-12-12 22:28:55
             </li>
         
         <li>
@@ -546,7 +563,7 @@
     <div class="post-toc">
         <div class="toc-title">此页目录</div>
         <div class="page-title">加密学习-Fernet库</div>
-        <ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%89%8D%E8%A8%80%E2%9C%A8"><span class="nav-text">前言✨</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Fernet%E7%B1%BB"><span class="nav-text">Fernet类</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#cryptography-fernet-Fernet-key-%E7%B1%BB"><span class="nav-text">cryptography.fernet.Fernet(key) 类</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%B1%BB%E5%87%BD%E6%95%B0-generate-key"><span class="nav-text">类函数 generate_key()</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#encrypt-data"><span class="nav-text">encrypt(data)</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#decrypt-token-ttl-None"><span class="nav-text">decrypt(token,ttl&#x3D;None)</span></a></li></ol></li></ol>
+        <ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%89%8D%E8%A8%80%E2%9C%A8"><span class="nav-text">前言✨</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Fernet-%E7%B1%BB"><span class="nav-text">Fernet 类</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#cryptography-fernet-Fernet-key-%E7%B1%BB"><span class="nav-text">cryptography.fernet.Fernet(key) 类</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%B1%BB%E5%87%BD%E6%95%B0-generate-key"><span class="nav-text">类函数 generate_key()</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#encrypt-data"><span class="nav-text">encrypt(data)</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#decrypt-token-ttl-None"><span class="nav-text">decrypt(token, ttl&#x3D;None)</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#extract-timestamp-token"><span class="nav-text">extract_timestamp(token)</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#rotate-token"><span class="nav-text">rotate(token)</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#cryptography-fernet-InvalidToken-%E5%BC%82%E5%B8%B8"><span class="nav-text">cryptography.fernet.InvalidToken 异常</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#MultiFernet-%E7%B1%BB"><span class="nav-text">MultiFernet 类</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%8C%E6%95%B4%E7%A4%BA%E4%BE%8B"><span class="nav-text">完整示例</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9"><span class="nav-text">注意事项</span></a></li></ol>
 
     </div>
 </div>
@@ -574,7 +591,7 @@
               <span>2023</span>
               -
             
-            2025&nbsp;&nbsp;<i class="fa-solid fa-heart fa-beat" style="--fa-animation-duration: 0.5s; color: #f54545"></i>&nbsp;&nbsp;<a href="/">Arya</a>
+            2026&nbsp;&nbsp;<i class="fa-solid fa-heart fa-beat" style="--fa-animation-duration: 0.5s; color: #f54545"></i>&nbsp;&nbsp;<a href="/">Arya</a>
         </div>
         
             <script data-swup-reload-script src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
